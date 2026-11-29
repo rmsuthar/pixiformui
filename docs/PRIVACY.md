@@ -11,8 +11,8 @@ PixiFormUI and PixiForm Cloud are run by **Ravindrakumar Suthar** ("we", "us"). 
 
 ## The short version
 
-- The website sets **no cookies and loads no trackers unless you accept analytics cookies** (Google Analytics), and
-  the demo and playground never send what you type.
+- The website uses **Google Analytics** to count visits (you can turn it off with **Cookie settings** at the bottom of
+  every page), and the demo and playground never send what you type.
 - If you join the waitlist, we keep the details you give us to tell you about paid plans, and nothing else.
 - In PixiForm Cloud, **form submissions are end-to-end encrypted**: they're encrypted to a key that only the form
   owner holds, so we can't read them.
@@ -24,20 +24,19 @@ PixiFormUI and PixiForm Cloud are run by **Ravindrakumar Suthar** ("we", "us"). 
 
 **What we collect.** Our hosting provider, Cloudflare, processes the technical data every website receives (your IP
 address, browser type and the pages you request) to deliver pages and protect the site from abuse. Cloudflare may
-also record basic, cookieless traffic statistics. Unless you accept analytics cookies (below), the website sets **no
-cookies**; it only remembers your analytics choice in your browser's local storage.
+also record basic, cookieless traffic statistics. Apart from Google Analytics (below), the website sets **no cookies**;
+if you turn analytics off, that choice is remembered in your browser's local storage.
 
 ### Google Analytics
 
-When you first visit, the website asks whether it may use Google Analytics cookies. **Nothing is sent to Google
-unless you press "Accept".** If you accept, the website loads Google Tag Manager, which runs Google Analytics to
-count visits and see which pages are used: Google receives your IP address, browser and device details, the pages you
-view and how you got there, and sets cookies (such as `_ga`) that recognise your browser for up to 2 years. We use
+The website loads Google Tag Manager, which runs Google Analytics to count visits and see which pages are used:
+Google receives your IP address, browser and device details, the pages you view and how you got there, and sets cookies (such as `_ga`) that recognise your browser for up to 2 years. We use
 this only to improve the website, never for advertising, and we don't send Google anything you type into a form,
 the demo or the playground. Google processes this data under its own privacy policy
-([policies.google.com/privacy](https://policies.google.com/privacy)). You can change your mind at any time with
-**Cookie settings** at the bottom of every page; declining removes the Google Analytics cookies. PixiForm Cloud's
-dashboard and form endpoints don't use Google Analytics.
+([policies.google.com/privacy](https://policies.google.com/privacy)). You can turn it off at any time with
+**Turn off analytics** under **Cookie settings** at the bottom of every page, which also removes the Google Analytics
+cookies; browser settings or extensions that block trackers work too. PixiForm Cloud's dashboard and form
+endpoints don't use Google Analytics.
 
 **Demo and playground.** Forms you fill in on the home page demo and in the playground stay in your browser.
 Password fields are encrypted with a key generated in your browser, and nothing is sent to us.
@@ -128,7 +127,7 @@ We use these providers to run the services. Each processes personal data only to
 | Cloudflare, Inc. | Hosting, databases, storage, security, and AI answers (Ask your inbox) | All of the data above, in Cloudflare's global network |
 | Resend (Plus Five Five, Inc.) | Sending email | Your email address and the email content |
 | Anthropic, PBC | Designing forms from a description (playground) | The description you type and the form's configuration |
-| Google LLC (only if you accept analytics cookies) | Website traffic statistics (Google Tag Manager and Google Analytics) | IP address, browser and device details, pages viewed, cookie identifiers |
+| Google LLC (unless you turn analytics off) | Website traffic statistics (Google Tag Manager and Google Analytics) | IP address, browser and device details, pages viewed, cookie identifiers |
 | Stripe, Inc. (when paid plans open) | Payments and invoices | Billing name, email, payment details (held by Stripe) |
 
 These providers may process data in countries other than yours, including the United States, under their own

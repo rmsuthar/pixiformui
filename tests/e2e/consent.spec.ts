@@ -17,7 +17,7 @@ test('the website CSP allows Google Tag Manager, Google Analytics and Cloudflare
   expect(csp).not.toContain('unsafe-eval');
 });
 
-test('Google Tag Manager loads only after Accept; Decline is remembered; Cookie settings reopens the choice', async ({ page }) => {
+test('Google Tag Manager loads for every visitor; Cookie settings turns it off (remembered) and back on', async ({ page }) => {
   await page.route('**/js/consent.js', (route) => route.fulfill({ path: SCRIPT, contentType: 'text/javascript' }));
   const google: string[] = [];
   await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => {
@@ -25,25 +25,23 @@ test('Google Tag Manager loads only after Accept; Decline is remembered; Cookie 
     return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
   });
   await page.goto(URL);
-  const banner = page.getByRole('region', { name: 'Analytics cookies' });
-  await expect(banner).toBeVisible();
-  expect(google).toEqual([]);
-
-  // Decline: the banner goes, nothing is loaded, and it stays that way after a reload.
-  await banner.getByRole('button', { name: 'Decline' }).click();
-  await expect(banner).toBeHidden();
-  await page.reload();
-  await expect(page.locator('#editor-status')).toHaveText(/Valid config/);
-  await expect(banner).toBeHidden();
-  expect(google).toEqual([]);
-
-  // Cookie settings → Accept: GTM loads with the site's container, and again on the next page view.
-  await page.getByRole('link', { name: 'Cookie settings' }).click();
-  await banner.getByRole('button', { name: 'Accept' }).click();
+  const panel = page.getByRole('region', { name: 'Analytics cookies' });
   await expect.poll(() => google.length).toBe(1);
   expect(google[0]).toBe('https://www.googletagmanager.com/gtm.js?id=GTM-NRNFPSN9');
   expect(await page.evaluate(() => (window as unknown as { dataLayer: { event?: string }[] }).dataLayer[0].event)).toBe('gtm.js');
+  await expect(panel).toBeHidden(); // no banner
+
+  // Turn off: the page reloads without Google, and stays that way.
+  await page.getByRole('link', { name: 'Cookie settings' }).click();
+  await expect(panel).toContainText('uses Google Analytics');
+  await Promise.all([page.waitForEvent('load'), panel.getByRole('button', { name: 'Turn off analytics' }).click()]);
   await page.reload();
+  await expect(page.locator('#editor-status')).toHaveText(/Valid config/);
+  expect(google).toHaveLength(1);
+
+  // Turn back on.
+  await page.getByRole('link', { name: 'Cookie settings' }).click();
+  await expect(panel).toContainText('turned off');
+  await panel.getByRole('button', { name: 'Turn on analytics' }).click();
   await expect.poll(() => google.length).toBe(2);
-  await expect(banner).toBeHidden();
 });

@@ -8,9 +8,10 @@ const SCRIPT = new globalThis.URL('../../site/public/js/consent.js', import.meta
 // The dev server's own CSP is the library's strict one; the website's CSP (site/public/_headers) is checked below.
 test.use({ bypassCSP: true });
 
-test('the website CSP allows Google Tag Manager and Analytics, and nothing inline', () => {
+test('the website CSP allows Google Tag Manager, Google Analytics and Cloudflare Web Analytics, and nothing inline', () => {
   const csp = /Content-Security-Policy: (.+)/.exec(readFileSync(new globalThis.URL('../../site/public/_headers', import.meta.url), 'utf8'))![1];
-  expect(csp).toContain("script-src 'self' https://www.googletagmanager.com;");
+  expect(csp).toContain("script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com;");
+  expect(csp).toMatch(/connect-src [^;]*https:\/\/cloudflareinsights\.com/); // Cloudflare Web Analytics (cookieless)
   expect(csp).toMatch(/connect-src [^;]*https:\/\/\*\.google-analytics\.com/);
   expect(csp).not.toContain('unsafe-inline');
   expect(csp).not.toContain('unsafe-eval');

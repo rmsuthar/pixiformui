@@ -41,7 +41,7 @@ test('Google Tag Manager loads only after Accept; Decline is remembered; Cookie 
   await page.getByRole('link', { name: 'Cookie settings' }).click();
   await banner.getByRole('button', { name: 'Accept' }).click();
   await expect.poll(() => google.length).toBe(1);
-  expect(google[0]).toBe('https://www.googletagmanager.com/gtm.js?id=GTM-NRJL22PJ');
+  expect(google[0]).toBe('https://www.googletagmanager.com/gtm.js?id=GTM-NRNFPSN9');
   expect(await page.evaluate(() => (window as unknown as { dataLayer: { event?: string }[] }).dataLayer[0].event)).toBe('gtm.js');
   await page.reload();
   await expect.poll(() => google.length).toBe(2);

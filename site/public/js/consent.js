@@ -2,7 +2,7 @@
 // localStorage. Nothing is sent to Google before that. "Cookie settings" links (data-consent) reopen the choice.
 // An external file, so the strict CSP needs no 'unsafe-inline'.
 (() => {
-  const GTM_ID = 'GTM-NRJL22PJ';
+  const GTM_ID = 'GTM-NRNFPSN9';
   const KEY = 'pf-analytics-consent'; // 'granted' | 'denied'
 
   const read = () => {

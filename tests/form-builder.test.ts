@@ -67,7 +67,7 @@ test('sanitizeConfig keeps known fields and drops everything else', () => {
       { type: 'slider', name: 's', label: 'S', min: 10, max: 5 },
       { type: 'paragraph', text: 'Hello\u0000 world' },
     ],
-  })!;
+  }) as { fields: Record<string, unknown>[] };
   assert.deepEqual(Object.keys(out).sort(), ['fields', 'submitText', 'title']);
   assert.deepEqual(out.fields.map((f) => f.type), ['text', 'text', 'text', 'slider', 'paragraph']);
   assert.deepEqual(out.fields[0], { type: 'text', name: 'a', label: 'A' });
@@ -99,6 +99,37 @@ test('describe a form: sends a constrained request and returns a sanitized confi
   await generate(env, { prompt: 'make email optional', current: { ...config, action: 'https://evil.example' } });
   assert.match((api.calls[1] as { messages: { content: string }[] }).messages[0].content, /^Current form \(JSON\):\n\{"title":"Job application".*Change it as follows: make email optional$/s);
   assert.ok(!JSON.stringify(api.calls[1]).includes('evil.example'));
+});
+
+test('describe a form: long forms come back as steps, names unique across steps, showIf only backwards', async () => {
+  const f = (type: string, name: string, extra: Record<string, unknown> = {}) => ({ type, name, label: name, text: null, required: true, placeholder: null, helperText: null, info: null, maxLength: null, options: null, min: null, max: null, row: null, strengthMeter: null, showIf: null, ...extra });
+  const kind = f('radio', 'kind', { options: [{ value: 'personal', label: 'Personal' }, { value: 'business', label: 'Business' }] });
+  const wizard = {
+    title: 'Open an account', subtitle: null, submitText: 'Open account', fields: [],
+    steps: [
+      { title: 'About you', description: null, showIf: { field: 'company', equals: null, in: null, filled: true }, fields: [f('text', 'fullName'), kind] }, // forward reference: dropped
+      { title: 'Your business', description: 'Only for business accounts', showIf: { field: 'kind', equals: 'business', in: null, filled: null }, fields: [f('text', 'company'), f('text', 'fullName')] },
+      { title: 'Empty', description: null, showIf: null, fields: [] }, // dropped
+      { title: 'Contact', description: null, showIf: null, fields: [f('email', 'email'), f('humancheck', 'human')] },
+    ],
+  };
+  const api = fakeAnthropic(() => ({ text: JSON.stringify(wizard) }));
+  const { env } = makeEnv({ ANTHROPIC_FETCH: api.fetch });
+  const res = await generate(env, { prompt: 'a multi-step account opening wizard' });
+  assert.equal(res.status, 200);
+  const { config } = (await res.json()) as { config: { fields?: unknown; steps: { title: string; description?: string; showIf?: unknown; fields: Record<string, unknown>[] }[] } };
+  assert.equal(config.fields, undefined); // steps or fields, never both
+  assert.deepEqual(config.steps.map((s) => s.title), ['About you', 'Your business', 'Contact']);
+  assert.equal(config.steps[0].showIf, undefined);
+  assert.deepEqual(config.steps[1].showIf, { field: 'kind', equals: 'business' });
+  assert.equal(config.steps[1].description, 'Only for business accounts');
+  assert.deepEqual(config.steps[1].fields.map((x) => x.name), ['company', 'fullName2']);
+  assert.ok((api.calls[0] as { output_config: { format: { schema: { required: string[] } } } }).output_config.format.schema.required.includes('steps'));
+
+  // Refining a wizard sends its steps; a single step becomes a plain form.
+  await generate(env, { prompt: 'add a phone number', current: config });
+  assert.match((api.calls[1] as { messages: { content: string }[] }).messages[0].content, /"steps":\[\{"title":"About you"/);
+  assert.deepEqual(sanitizeConfig({ title: 'T', submitText: 'Go', steps: [{ title: 'Only', fields: [{ type: 'text', name: 'a', label: 'A' }] }] }), { title: 'T', submitText: 'Go', fields: [{ type: 'text', name: 'a', label: 'A' }] });
 });
 
 test('describe a form: off without a key, same-origin only, short prompts, limits, refusals', async () => {

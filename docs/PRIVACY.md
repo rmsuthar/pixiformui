@@ -90,8 +90,9 @@ emails, or write to us.
   how many times the link was opened, and how many different browsers or networks opened it, counted with salted,
   truncated hashes (the IP address and browser are never stored), plus a Low / Medium / High risk score worked out
   from these. To score, the chosen option of each multiple-choice question is read; open answers and everything
-  else in a quiz submission stay end-to-end encrypted. Candidates' links are stored only as one-way hashes. Quiz
-  data is deleted with the form or your account.
+  else in a quiz submission stay end-to-end encrypted. The "similar answers" check runs in your browser, on
+  submissions it decrypts there; nothing from it is sent or stored. Candidates' links are stored only as one-way
+  hashes. Quiz data is deleted with the form or your account.
 - **Ask your inbox** (optional): when you ask a question about submissions, your browser decrypts the submissions you
   have loaded and sends their text (never password fields or files) to Cloudflare Workers AI to answer that one
   question. Neither we nor the feature store the text or the answer, and we don't log them; only a monthly count of

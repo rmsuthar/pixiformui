@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **File fields:** the file picker opens every time in Firefox. Pressing Enter again soon after choosing a file
+  could do nothing, because the same hidden input was reused; each open now uses a fresh one.
+- **Playground:** "Describe a form" can produce multi-step forms (`steps`) for wizards and long forms, and keeps
+  steps when refining one. Names stay unique across steps, and step conditions only refer to earlier fields.
+- **Releases:** `create-pixiformui` publishes from the Release workflow (trusted publishing now allows it).
+
 ## 0.1.16
 
 - **Agent Skill for AI coding assistants:** the package ships `skills/pixiformui/` (a `SKILL.md` with config,

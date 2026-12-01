@@ -6,6 +6,7 @@
  * Claude returns JSON constrained to FORM_SCHEMA (structured outputs), and sanitizeConfig() then
  * rebuilds it from an allowlist, so only known field types and plain strings ever reach the page.
  * `current` (the playground's config) lets a follow-up refine the form ("make phone optional").
+ * Long forms can come back as `steps` (a wizard), the way PixiFormUI's multi-step forms are written.
  *
  * Cost and abuse: same-origin requests only, a short prompt, a per-visitor hourly limit and a
  * site-wide daily cap (KV counters). Without ANTHROPIC_API_KEY the endpoint answers 503.
@@ -32,6 +33,7 @@ export interface BuilderEnv {
 const MODEL = 'claude-opus-5-5';
 const MAX_PROMPT = 600;
 const MAX_FIELDS = 40;
+const MAX_STEPS = 8;
 
 const FIELD_TYPES = ['text', 'email', 'tel', 'url', 'number', 'textarea', 'password', 'otp', 'date', 'phone', 'checkbox', 'switch', 'radio', 'select', 'slider', 'heading', 'paragraph', 'humancheck'] as const;
 type FieldType = (typeof FIELD_TYPES)[number];
@@ -66,30 +68,38 @@ const field = {
     }),
   },
 };
+const item = {
+  anyOf: [
+    { $ref: '#/$defs/field' },
+    {
+      type: 'object',
+      additionalProperties: false,
+      required: ['type', 'title', 'description', 'collapsible', 'fields'],
+      properties: { type: { const: 'group' }, title: str, description: nullable(str), collapsible: { type: 'boolean' }, fields: { type: 'array', items: { $ref: '#/$defs/field' } } },
+    },
+  ],
+};
 export const FORM_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['title', 'subtitle', 'submitText', 'fields'],
+  required: ['title', 'subtitle', 'submitText', 'fields', 'steps'],
   properties: {
     title: str,
     subtitle: nullable(str),
     submitText: str,
-    fields: {
+    fields: { type: 'array', description: 'One-screen form. Empty when steps is used.', items: { $ref: '#/$defs/item' } },
+    steps: nullable({
       type: 'array',
+      description: 'A multi-step form (wizard), one screen per step. null for a one-screen form.',
       items: {
-        anyOf: [
-          { $ref: '#/$defs/field' },
-          {
-            type: 'object',
-            additionalProperties: false,
-            required: ['type', 'title', 'description', 'collapsible', 'fields'],
-            properties: { type: { const: 'group' }, title: str, description: nullable(str), collapsible: { type: 'boolean' }, fields: { type: 'array', items: { $ref: '#/$defs/field' } } },
-          },
-        ],
+        type: 'object',
+        additionalProperties: false,
+        required: ['title', 'description', 'showIf', 'fields'],
+        properties: { title: str, description: nullable(str), showIf: field.properties.showIf, fields: { type: 'array', items: { $ref: '#/$defs/item' } } },
       },
-    },
+    }),
   },
-  $defs: { field },
+  $defs: { field, item },
 };
 
 const SYSTEM = `You design web forms for PixiFormUI, a secure canvas-rendered form library. Turn the user's description into a form config that follows the JSON schema exactly.
@@ -99,11 +109,12 @@ Rules:
 - Labels are short and in sentence case. Mark only truly necessary fields required. Add a placeholder or helperText only when it helps.
 - name: unique camelCase identifiers (letters and digits).
 - Group related fields with a group when the form has more than about 6 fields; put short related pairs (first and last name, city and postcode) in the same row.
+- Use steps (and leave fields empty) when the user asks for a multi-step form or wizard, or the form is long with clear stages (about 12+ fields: e.g. about you, details, review). 2-${MAX_STEPS} steps, each with a short title and 2-8 fields; otherwise set steps to null. A step can have showIf on a field from an earlier step to appear only when it applies. Put a humancheck in the last step.
 - Use showIf for fields that only matter after a choice, e.g. { field: "contactMethod", equals: "phone" }. Reference fields that come earlier.
 - heading and paragraph fields carry their content in text (set label to an empty string).
 - Add a humancheck field (label "Quick check") at the end of public forms such as sign-ups and contact forms.
 - Never add fields for full card numbers, card security codes, bank passwords or government ID numbers; if asked, add a paragraph saying those must be collected by a payment or identity provider.
-- If the user is refining an existing form, keep everything they didn't ask to change.
+- If the user is refining an existing form, keep everything they didn't ask to change (including whether it uses steps), unless they ask to split it into steps or merge it into one screen.
 - Keep it under ${MAX_FIELDS} fields. Write all text in the language of the user's description.`;
 
 // ------------------------------------------------------------------ allowlist rebuild (never trust the model's JSON)
@@ -164,13 +175,20 @@ function cleanShowIf(s: unknown, known: Set<string>): Record<string, unknown> | 
   return undefined;
 }
 
-/** Rebuilds a config from known keys only; anything else (scripts, styles, URLs, handlers) is dropped. */
-export function sanitizeConfig(raw: unknown): { title: string; subtitle?: string; submitText: string; fields: Record<string, unknown>[] } | null {
+type Item = Record<string, unknown>;
+export type BuiltConfig = { title: string; subtitle?: string; submitText: string } & ({ fields: Item[] } | { steps: { title: string; description?: string; showIf?: Item; fields: Item[] }[] });
+
+/**
+ * Rebuilds a config from known keys only; anything else (scripts, styles, URLs, handlers) is dropped.
+ * Names are unique across the whole form, and showIf may only point at fields that come earlier (in an
+ * earlier step too).
+ */
+export function sanitizeConfig(raw: unknown): BuiltConfig | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
   const names = new Set<string>();
   let count = 0;
-  const one = (f: Record<string, unknown>) => {
+  const one = (f: Item) => {
     if (count >= MAX_FIELDS || !f || typeof f !== 'object') return null;
     const before = new Set(names);
     const out = cleanField(f, names);
@@ -179,19 +197,37 @@ export function sanitizeConfig(raw: unknown): { title: string; subtitle?: string
     const showIf = cleanShowIf(f.showIf, before);
     return showIf ? { ...out, showIf } : out;
   };
-  const fields: Record<string, unknown>[] = [];
-  for (const f of Array.isArray(r.fields) ? (r.fields as Record<string, unknown>[]) : []) {
-    if (f?.type === 'group') {
-      const inner = (Array.isArray(f.fields) ? (f.fields as Record<string, unknown>[]) : []).map(one).filter((x): x is Record<string, unknown> => !!x);
-      if (!inner.length) continue;
-      fields.push({ type: 'group', title: clip(f.title, 80) || 'Details', ...(clip(f.description, 200) ? { description: clip(f.description, 200) } : {}), ...(f.collapsible === true ? { collapsible: true } : {}), fields: inner });
-    } else {
-      const out = one(f);
-      if (out) fields.push(out);
+  const items = (list: unknown): Item[] => {
+    const fields: Item[] = [];
+    for (const f of Array.isArray(list) ? (list as Item[]) : []) {
+      if (f?.type === 'group') {
+        const inner = (Array.isArray(f.fields) ? (f.fields as Item[]) : []).map(one).filter((x): x is Item => !!x);
+        if (!inner.length) continue;
+        fields.push({ type: 'group', title: clip(f.title, 80) || 'Details', ...(clip(f.description, 200) ? { description: clip(f.description, 200) } : {}), ...(f.collapsible === true ? { collapsible: true } : {}), fields: inner });
+      } else {
+        const out = one(f);
+        if (out) fields.push(out);
+      }
     }
+    return fields;
+  };
+  const head = { title: clip(r.title, 80) || 'Your form', ...(clip(r.subtitle, 160) ? { subtitle: clip(r.subtitle, 160) } : {}), submitText: clip(r.submitText, 40) || 'Submit' };
+
+  if (Array.isArray(r.steps) && r.steps.length) {
+    const steps: { title: string; description?: string; showIf?: Item; fields: Item[] }[] = [];
+    for (const [i, st] of (r.steps as Item[]).slice(0, MAX_STEPS).entries()) {
+      if (!st || typeof st !== 'object') continue;
+      const showIf = cleanShowIf(st.showIf, new Set(names)); // fields of earlier steps only
+      const fields = items(st.fields);
+      if (!fields.length) continue;
+      steps.push({ title: clip(st.title, 60) || `Step ${i + 1}`, ...(clip(st.description, 200) ? { description: clip(st.description, 200) } : {}), ...(showIf ? { showIf } : {}), fields });
+    }
+    if (steps.length >= 2) return { ...head, steps };
+    if (steps.length === 1) return { ...head, fields: steps[0].fields }; // one step is just a form
+    return null;
   }
-  if (!fields.length) return null;
-  return { title: clip(r.title, 80) || 'Your form', ...(clip(r.subtitle, 160) ? { subtitle: clip(r.subtitle, 160) } : {}), submitText: clip(r.submitText, 40) || 'Submit', fields };
+  const fields = items(r.fields);
+  return fields.length ? { ...head, fields } : null;
 }
 
 // ------------------------------------------------------------------ the endpoint

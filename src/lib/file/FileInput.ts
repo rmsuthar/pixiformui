@@ -128,22 +128,23 @@ export class FileInput extends Control<FileSelection> {
 
   openPicker(): void {
     if (!this._enabled || !this.host) return;
-    if (!this.picker) {
-      const p = document.createElement('input');
-      p.type = 'file';
-      p.tabIndex = -1;
-      p.setAttribute('aria-hidden', 'true');
-      p.style.display = 'none';
-      p.addEventListener('change', () => {
-        if (p.files) this.addFiles(p.files);
-        p.value = ''; // nothing about the files stays in the page
-      });
-      this.host.appendChild(p);
-      this.picker = p;
-    }
-    this.picker.accept = this.accept.join(',');
-    this.picker.multiple = this.maxFiles > 1;
-    this.picker.click();
+    // A fresh <input> each time: Firefox ignores click() on an input whose last picker it still counts as open
+    // (just after it closed), so reusing one could make a second Enter do nothing.
+    this.picker?.remove();
+    const p = document.createElement('input');
+    p.type = 'file';
+    p.tabIndex = -1;
+    p.setAttribute('aria-hidden', 'true');
+    p.style.display = 'none';
+    p.accept = this.accept.join(',');
+    p.multiple = this.maxFiles > 1;
+    p.addEventListener('change', () => {
+      if (p.files) this.addFiles(p.files);
+      p.value = ''; // nothing about the files stays in the page
+    });
+    this.host.appendChild(p);
+    this.picker = p;
+    p.click();
   }
 
   private overZone(e: DragEvent): boolean {

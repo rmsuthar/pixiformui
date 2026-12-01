@@ -75,7 +75,7 @@ function copyDir(src, dest, vars) {
   mkdirSync(dest, { recursive: true });
   for (const name of readdirSync(src)) {
     const from = join(src, name);
-    const to = join(dest, name === '_gitignore' ? '.gitignore' : name);
+    const to = join(dest, name === '_gitignore' ? '.gitignore' : name === '_claude' ? '.claude' : name);
     if (statSync(from).isDirectory()) copyDir(from, to, vars);
     else if (TEXT.test(name)) writeFileSync(to, readFileSync(from, 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m));
     else copyFileSync(from, to);

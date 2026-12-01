@@ -63,6 +63,17 @@ form.on('success', (e) => console.log(e.result.message));
 For production, download the bundle and serve it from your own origin (see the
 [install page](https://pixiformui.lets.gen.in/docs/install/) for versioned files and integrity hashes).
 
+## Use with AI coding assistants
+
+PixiFormUI ships an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that
+teaches assistants such as Claude Code the config format, field types, validation and business rules, encryption,
+multi-step forms, exams, SSR and testing. New projects from `npm create pixiformui` get it in
+`.claude/skills/pixiformui/` automatically. In an existing project, copy it from the package:
+
+```bash
+mkdir -p .claude/skills && cp -r node_modules/pixiformui/skills/pixiformui .claude/skills/
+```
+
 ## Documentation
 
 - [Developer guide](https://pixiformui.lets.gen.in/docs/guide/): setup, controls, theming, validation, server, accessibility, events

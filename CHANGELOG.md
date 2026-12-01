@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.16
+
+- **Agent Skill for AI coding assistants:** the package ships `skills/pixiformui/` (a `SKILL.md` with config,
+  validation, encryption, steps, exams, SSR and testing references). `npm create pixiformui` installs it in new
+  projects as `.claude/skills/pixiformui/`; in existing projects, copy it from `node_modules/pixiformui/skills/`.
+- **Translations:** a field label containing `$&` or `$'` is inserted as written in the translated "is required"
+  message.
+- **Playground:** multi-step presets build again (configs with `steps` and no `fields` were rejected).
+
 ## 0.1.15
 
 - **Exam integrity log:** `examReport.integrity` records rule breaks (leaving the tab or window, with how long;

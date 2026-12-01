@@ -1,7 +1,7 @@
 // Writes dist-lib/package.json, README.md and LICENSE: the publishable npm package `pixiformui`.
 //   npm run build:lib && cd dist-lib && npm publish
 // REPO_URL overrides the repository link (default: the public GitHub repository).
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 const root = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const repo = (process.env.REPO_URL ?? 'https://github.com/rmsuthar/pixiformui').replace(/\/+$/, '');
@@ -35,7 +35,7 @@ const pkg = {
     './file/standalone': { types: './types/src/lib/standalone-file.d.ts', import: './pixiformui-file.standalone.js' },
     './package.json': './package.json',
   },
-  files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'README.md', 'LICENSE'],
+  files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'skills', 'README.md', 'LICENSE'],
   sideEffects: ['./pixiformui.standalone.js', './pixiformui.js', './pixiformui-file.js', './pixiformui-file.standalone.js'],
   engines: { node: '>=18' },
   publishConfig: { access: 'public' },
@@ -46,4 +46,6 @@ writeFileSync(out('package.json'), JSON.stringify(pkg, null, 2) + '\n');
 const sizeKb = Math.round(gzipSync(readFileSync(out('pixiformui.standalone.js'))).length / 1024);
 writeFileSync(out('README.md'), readFileSync(new URL('../docs/NPM_README.md', import.meta.url), 'utf8').replaceAll('__PIXIFORM_SIZE_KB__', String(sizeKb)));
 copyFileSync(new URL('../LICENSE', import.meta.url), out('LICENSE'));
+// The Agent Skill for AI coding assistants (node_modules/pixiformui/skills/pixiformui/SKILL.md).
+cpSync(new URL('../skills', import.meta.url), out('skills'), { recursive: true });
 console.log(`dist-lib ready: ${pkg.name}@${pkg.version}`);

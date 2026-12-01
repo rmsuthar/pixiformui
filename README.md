@@ -88,6 +88,17 @@ They size themselves to their content, so the host page scrolls normally, includ
 You can read and update values directly on the element via `document.querySelector('pixi-form')`:
 `form.values()` returns all values (passwords as opaque `Secret` handles), `form.setValues(data)` fills fields from a record, and `form.get('field').setValue(v)` targets an individual control. (Native `document.querySelector('input')` selectors do not find them because fields are drawn on `<canvas>`, by design.)
 
+## Use with AI coding assistants
+
+PixiFormUI ships an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that
+teaches assistants such as Claude Code the config format, field types, validation and business rules, encryption,
+multi-step forms, exams, SSR and testing. New projects from `npm create pixiformui` get it in
+`.claude/skills/pixiformui/` automatically. In an existing project, copy it from the package:
+
+```bash
+mkdir -p .claude/skills && cp -r node_modules/pixiformui/skills/pixiformui .claude/skills/
+```
+
 ## 2. Project layout
 
 ```

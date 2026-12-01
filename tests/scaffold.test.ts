@@ -28,7 +28,7 @@ test('CLI scaffolds each template with the name filled in', () => {
       const p = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8'));
       assert.equal(p.name, `my-app-${t}`);
       assert.match(p.dependencies.pixiformui, /^\^\d+\.\d+\.\d+$/);
-      for (const f of ['.gitignore', 'server/app.mjs', 'server/lib/pfe.mjs', 'shared/fields.js', 'src/form.ts', 'README.md', ...own[t]]) assert.ok(existsSync(join(app, f)), `${t}: ${f}`);
+      for (const f of ['.gitignore', 'server/app.mjs', 'server/lib/pfe.mjs', 'shared/fields.js', 'src/form.ts', 'README.md', '.claude/skills/pixiformui/SKILL.md', '.claude/skills/pixiformui/reference/config.md', ...own[t]]) assert.ok(existsSync(join(app, f)), `${t}: ${f}`);
       if (t === 'next') assert.ok(!existsSync(join(app, 'server/server.mjs')), 'next uses route handlers, not the Node server');
       for (const f of ['README.md', 'package.json']) assert.ok(!readFileSync(join(app, f), 'utf8').includes('{{'), `${t}: placeholders replaced in ${f}`);
     }

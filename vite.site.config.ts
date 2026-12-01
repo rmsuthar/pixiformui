@@ -16,6 +16,7 @@ export default defineConfig({
         playground: resolve(__dirname, 'site/playground/index.html'),
         pro: resolve(__dirname, 'site/pro/index.html'),
         exam: resolve(__dirname, 'site/exam/index.html'),
+        checkout: resolve(__dirname, 'site/checkout/index.html'),
         notFound: resolve(__dirname, 'site/404.html'),
       },
     },

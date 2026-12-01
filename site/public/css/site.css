@@ -1420,3 +1420,7 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Checkout (PixiForm Cloud via Paddle) */
+.checkout { max-width: 640px; padding: 64px 16px; }
+.checkout h1 { margin-top: 32px; }

@@ -1,6 +1,6 @@
 # Terms of service
 
-**Last updated: 27 November 2026**
+**Last updated: 1 December 2026**
 
 These terms cover your use of PixiForm Cloud (cloud.pixiformui.lets.gen.in) and the PixiFormUI website
 (pixiformui.lets.gen.in). PixiFormUI and PixiForm Cloud are run by **Ravindrakumar Suthar** ("we", "us"). By creating
@@ -37,10 +37,15 @@ service or other people at risk, and we'll tell you why unless the law or safety
 - **Free plan:** available at no cost within its limits (currently 100 submissions a month, 1 form and a 30-day
   history). We may change the Free plan's limits with reasonable notice.
 - **Paid plans** are coming soon. Until they open, we may give accounts more capacity on request, at our discretion.
-- **When paid plans open:** they're billed in advance, monthly, through Stripe. Prices, limits and features are as
-  shown on the billing page when you subscribe. You can change or cancel your plan at any time in the billing portal.
-  A cancellation takes effect at the end of the paid period. Payments are non-refundable, except where the law
-  requires otherwise. We'll give at least 30 days' notice of price changes.
+- **When paid plans open:** they're billed in advance, monthly. Our order process is conducted by our online
+  reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service
+  inquiries and handles returns. Paddle's [buyer terms](https://www.paddle.com/legal/checkout-buyer-terms) apply to
+  your purchase, and prices may include tax that Paddle charges where required. Prices, limits and features are as
+  shown on the billing page when you subscribe.
+- **Changing or cancelling:** you can change plan at any time on the billing page; the difference is charged or
+  credited for the rest of the period. You can cancel in the billing portal; a cancellation takes effect at the end
+  of the paid period. Refunds follow Paddle's buyer terms and the law where you live. We'll give at least 30 days'
+  notice of price changes.
 - **Over a limit:** new submissions are turned away until your quota resets or your plan changes. Submissions you
   already have are kept.
 

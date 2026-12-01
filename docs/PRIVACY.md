@@ -12,7 +12,8 @@ PixiFormUI and PixiForm Cloud are run by **Ravindrakumar Suthar** ("we", "us"). 
 ## The short version
 
 - The website uses **no cookies and no trackers** (only Cloudflare's cookieless visit counts), and the demo and
-  playground never send what you type.
+  playground never send what you type. The one exception is the checkout page, when you buy a plan: it runs
+  Paddle's checkout.
 - If you join the waitlist, we keep the details you give us to tell you about paid plans, and nothing else.
 - In PixiForm Cloud, **form submissions are end-to-end encrypted**: they're encrypted to a key that only the form
   owner holds, so we can't read them.
@@ -26,6 +27,11 @@ PixiFormUI and PixiForm Cloud are run by **Ravindrakumar Suthar** ("we", "us"). 
 address, browser type and the pages you request) to deliver pages and protect the site from abuse. We use Cloudflare
 Web Analytics to count visits and see which pages are used: it's cookieless, doesn't recognise you across visits or
 sites, and isn't used for advertising. The website itself sets **no cookies** and stores **nothing** in your browser.
+
+**Checkout page.** When you buy a PixiForm Cloud plan, you're sent to pixiformui.lets.gen.in/checkout/, which loads
+Paddle's checkout. Paddle, our reseller, collects your payment and billing details there under
+[its privacy policy](https://www.paddle.com/legal/privacy), and may set its own cookies. No other page loads it, and
+it never runs on the PixiForm Cloud dashboard.
 
 **Demo and playground.** Forms you fill in on the home page demo and in the playground stay in your browser.
 Password fields are encrypted with a key generated in your browser, and nothing is sent to us.
@@ -66,7 +72,7 @@ emails, or write to us.
 | Sign-in links | One-time links, stored only as a hash | 15 minutes (cleared within a day) |
 | Your plan and monthly usage count | To apply your plan's limits | While your account exists |
 | API keys | So your own scripts can use the API. Stored only as a hash | Until you revoke them |
-| Billing details (when paid plans open) | Stripe processes payments. We keep only your Stripe customer ID and subscription status, and never see your card details | As required for accounting |
+| Billing details (when paid plans open) | Paddle.com sells the subscriptions as our reseller and merchant of record, and processes payments, tax and invoices. We keep only your Paddle customer and subscription IDs, your plan and the subscription's status and renewal date, and never see your card details | While your account exists, and as required for accounting |
 
 ### Your forms and their submissions
 
@@ -113,14 +119,15 @@ both the copy in your browser and your backup file.
 
 ## 4. Service providers
 
-We use these providers to run the services. Each processes personal data only to provide its service to us.
+We use these providers to run the services. Each processes personal data only to provide its service to us, except
+Paddle: as merchant of record it sells you the subscription and is responsible for the billing data it collects.
 
 | Provider | What for | Data involved |
 | --- | --- | --- |
 | Cloudflare, Inc. | Hosting, databases, storage, security, website visit counts (Web Analytics), and AI answers (Ask your inbox) | All of the data above, in Cloudflare's global network |
 | Resend (Plus Five Five, Inc.) | Sending email | Your email address and the email content |
 | Anthropic, PBC | Designing forms from a description (playground) | The description you type and the form's configuration |
-| Stripe, Inc. (when paid plans open) | Payments and invoices | Billing name, email, payment details (held by Stripe) |
+| Paddle.com Market Limited (when paid plans open) | Selling subscriptions as merchant of record: checkout, payments, tax, invoices and refunds | Your email, billing name and address, payment details and tax information (held by Paddle, under [its privacy policy](https://www.paddle.com/legal/privacy)) |
 
 These providers may process data in countries other than yours, including the United States, under their own
 safeguards (such as the EU Standard Contractual Clauses).

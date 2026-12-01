@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.17
 
 - **File fields:** the file picker opens every time in Firefox. Pressing Enter again soon after choosing a file
   could do nothing, because the same hidden input was reused; each open now uses a fresh one.

@@ -9,7 +9,7 @@ The files follow the AEM Maven archetype layout. Copy each one into the same pla
 ```
 core/        Sling Model (dialog → config JSON), session and submit servlets, stateless tokens, PFE1 decryptor
 ui.apps/     the component: HTL, dialog
-ui.frontend/ the clientlib code that mounts each form (bundled by the archetype's webpack)
+ui.frontend/ the clientlib code that mounts each form, or loads a PixiForm Cloud form by ID (bundled by webpack)
 ui.config/   OSGi configuration (publish), with the key and secret taken from Cloud Manager secrets
 ```
 
@@ -50,17 +50,35 @@ ui.config/   OSGi configuration (publish), with the key and secret taken from Cl
 
 ## Authoring
 
-Drag **Secure Form (PixiFormUI)** onto a page and open its dialog:
+Drag **Secure Form (PixiFormUI)** onto a page and open its dialog. The form comes from one of two places.
+
+### A PixiForm Cloud form, loaded by ID (no Java needed)
+
+1. In the [Cloud dashboard](https://cloud.pixiformui.lets.gen.in), open the form. In **Settings → Sites allowed
+   to post**, add the portal's origin, such as `https://www.example.com`.
+2. In the **Design** tab, paste the config (from the playground, or write it there), preview it and save it.
+3. In the AEM dialog, enter the **PixiForm Cloud form ID**.
+
+The clientlib loads `https://cloud.pixiformui.lets.gen.in/f/<formId>/config` and mounts the form. Submissions go
+end-to-end encrypted to the form's Cloud inbox. Edit the design in Cloud and every page that uses the form updates
+within a minute, with no AEM publish. Title, subtitle, button text and accent set in the dialog override the saved
+design's.
+
+**Only the form's allowed sites can use it.** Cloud checks the `Origin` of every request: the config, the session,
+the submission and uploads. A page on any other site gets a 403 and no CORS header, so it can't load the design or
+post to the form. The form posts only to Cloud, because the config lists Cloud in `submitOptions.allowedOrigins`.
+Allow `https://cloud.pixiformui.lets.gen.in` in the portal's CSP `connect-src`. You don't need the servlets, the keys,
+the OSGi config or the Dispatcher rules above for Cloud forms. A design is JSON: field validators stay in
+`pixiform.ts` if you need them. (The `Origin` header proves which site a *browser* page is on. Scripts outside a
+browser can send any `Origin`, so a design holds labels and options, never secrets.)
+
+### Fields pasted in the dialog
 
 - **Form tab:** title, subtitle, button text, and the **fields JSON**. Design the form in the
   [playground](https://pixiformui.lets.gen.in/playground/) (or describe it there in words) and copy the config.
   A bare `[...]` fields array works, and so does an object with `fields` or `steps`.
-- **Submitting tab:** leave both URLs empty to use this site's servlet. Or point **Submit URL** at your own API, or
-  at a PixiForm Cloud form (`https://cloud.pixiformui.lets.gen.in/f/<formId>`, with
-  `https://cloud.pixiformui.lets.gen.in/f/<formId>/session` as the Session URL). The component lists a different
-  HTTPS origin in `allowedOrigins` for you. With Cloud, you need no servlets, keys or Dispatcher rules: add the
-  site's origin to the form's allowed origins in the Cloud dashboard, and submissions arrive end-to-end encrypted
-  in its inbox.
+- **Submitting tab:** leave both URLs empty to use this site's servlet, or point **Submit URL** at your own API. If
+  it's on another HTTPS origin, the component adds that origin to `allowedOrigins` for you.
 - **Accent:** one of the library's preset colours.
 
 Use **Preview** mode to fill in the form: in Edit mode the editor overlay takes the clicks.

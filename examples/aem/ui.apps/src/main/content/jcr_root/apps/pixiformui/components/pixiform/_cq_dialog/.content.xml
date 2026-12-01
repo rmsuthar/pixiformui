@@ -11,6 +11,10 @@
           <form jcr:primaryType="nt:unstructured" jcr:title="Form"
               sling:resourceType="granite/ui/components/coral/foundation/container" margin="{Boolean}true">
             <items jcr:primaryType="nt:unstructured">
+              <cloudFormId jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                  fieldLabel="PixiForm Cloud form ID" name="./cloudFormId" emptyText="e.g. R2VzqbO11qIR"
+                  fieldDescription="Loads the design saved in the Cloud dashboard's Design tab, and sends submissions to that form's encrypted inbox. Add this site to the form's allowed sites. Leave empty to use the fields JSON below."/>
               <title jcr:primaryType="nt:unstructured"
                   sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                   fieldLabel="Title" name="./title"/>
@@ -22,13 +26,17 @@
                   fieldLabel="Submit button" emptyText="Submit" name="./submitText"/>
               <fields jcr:primaryType="nt:unstructured"
                   sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
-                  fieldLabel="Fields (JSON)" required="{Boolean}true" rows="{Long}14" name="./fieldsJson"
-                  fieldDescription="A fields array, or an object with fields or steps. Design it at pixiformui.lets.gen.in/playground and copy the config."/>
+                  fieldLabel="Fields (JSON)" rows="{Long}14" name="./fieldsJson"
+                  fieldDescription="Without a Cloud form ID: a fields array, or an object with fields or steps. Design it at pixiformui.lets.gen.in/playground and copy the config. With a Cloud form ID, the texts above (when set) override the saved design's."/>
             </items>
           </form>
           <submit jcr:primaryType="nt:unstructured" jcr:title="Submitting"
               sling:resourceType="granite/ui/components/coral/foundation/container" margin="{Boolean}true">
             <items jcr:primaryType="nt:unstructured">
+              <cloudUrl jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                  fieldLabel="PixiForm Cloud address" name="./cloudUrl" emptyText="https://cloud.pixiformui.lets.gen.in"
+                  fieldDescription="Only for a Cloud form ID. The URLs below are not used then."/>
               <action jcr:primaryType="nt:unstructured"
                   sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                   fieldLabel="Submit URL" emptyText="/bin/pixiformui/pixiform/submit" name="./action"

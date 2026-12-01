@@ -190,6 +190,16 @@ mountPixiForm(host, {
 Add the site's origin to the form's allowed origins. Submissions are sealed to the owner's key in the browser and
 decrypted only in the owner's dashboard. Webhooks, retention, files, translations and quizzes are configured there.
 
+Or save the form's design (plain JSON: texts, then `fields` or `steps`) in the dashboard's Design tab, and load it
+by id. The reply already contains `action`, `session` and `submitOptions`, and only the form's allowed sites get it:
+
+```ts
+const res = await fetch('https://cloud.pixiformui.lets.gen.in/f/<formId>/config');
+if (res.ok) mountPixiForm(host, (await res.json()).config);   // edit the design in Cloud, every page updates
+```
+
+An Adobe Experience Manager component that does this is in `examples/aem/`.
+
 ## Testing with Playwright
 
 ```ts

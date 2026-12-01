@@ -1,6 +1,6 @@
 # Privacy policy
 
-**Last updated: 29 November 2026**
+**Last updated: 1 December 2026**
 
 This policy explains what personal data we collect when you use the PixiFormUI website
 (pixiformui.lets.gen.in), join the Pro & Cloud waitlist, or use PixiForm Cloud (cloud.pixiformui.lets.gen.in), why we
@@ -93,6 +93,9 @@ emails, or write to us.
   else in a quiz submission stay end-to-end encrypted. The "similar answers" check runs in your browser, on
   submissions it decrypts there; nothing from it is sent or stored. Candidates' links are stored only as one-way
   hashes. Quiz data is deleted with the form or your account.
+- **Form designs** (optional): if you save a form's design (its texts, fields and options) in the Design tab, it is
+  stored readable so it can be served to the sites you allow, which load the form by its id. A design never holds
+  visitors' answers. It's deleted when you remove it, delete the form or delete your account.
 - **Ask your inbox** (optional): when you ask a question about submissions, your browser decrypts the submissions you
   have loaded and sends their text (never password fields or files) to Cloudflare Workers AI to answer that one
   question. Neither we nor the feature store the text or the answer, and we don't log them; only a monthly count of

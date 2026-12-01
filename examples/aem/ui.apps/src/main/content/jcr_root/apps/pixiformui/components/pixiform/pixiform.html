@@ -2,9 +2,10 @@
 <sly data-sly-use.m="com.pixiformui.aem.models.PixiForm"/>
 <div data-sly-test="${m.configJson}" class="cmp-pixiform"
      data-pixiform-config="${m.configJson}"
+     data-cloud-config="${m.cloudConfigUrl}"
      data-action="${m.action}"
      data-session="${m.session}">
   <noscript>This form needs JavaScript.</noscript>
 </div>
 <div data-sly-test="${wcmmode.edit && !m.configJson}" class="cq-placeholder"
-     data-emptytext="${m.error || 'Secure Form: paste the fields JSON in the dialog'}"></div>
+     data-emptytext="${m.error || 'Secure Form: enter a PixiForm Cloud form id, or paste the fields JSON, in the dialog'}"></div>

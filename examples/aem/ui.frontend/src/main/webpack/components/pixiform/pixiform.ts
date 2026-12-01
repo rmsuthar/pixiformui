@@ -10,7 +10,16 @@ async function mount(el: HTMLElement): Promise<void> {
   if (handles.has(el) || pending.has(el)) return;
   pending.add(el);
   try {
-    const config = JSON.parse(el.dataset.pixiformConfig ?? '{}') as PixiFormConfig;
+    let config = JSON.parse(el.dataset.pixiformConfig ?? '{}') as PixiFormConfig;
+    const cloud = el.dataset.cloudConfig;
+    if (cloud) {
+      // A PixiForm Cloud form: its saved design (with Cloud's submit settings), then the dialog's texts on top.
+      // Cloud only answers this site if it is in the form's allowed sites.
+      const res = await fetch(cloud, { credentials: 'omit' });
+      const body = (await res.json().catch(() => ({}))) as { config?: PixiFormConfig; message?: string };
+      if (!res.ok || !body.config) throw new Error(body.message ?? `Cloud answered ${res.status}`);
+      config = { ...body.config, ...config };
+    }
     const action = el.dataset.action || '';
     const session = el.dataset.session || '';
     if (action) config.action = action;
@@ -26,6 +35,7 @@ async function mount(el: HTMLElement): Promise<void> {
     else handle.destroy(); // removed while loading (the editor re-renders after each dialog save)
   } catch (err) {
     console.error('Secure Form: could not mount', err);
+    if (!handles.has(el)) el.textContent = 'This form couldn’t be loaded. Please try again later.';
   } finally {
     pending.delete(el);
   }

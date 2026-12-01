@@ -116,6 +116,7 @@ src/examples/SearchInput.ts How to customise a built-in control
 examples/html/           Embed in an existing HTML page (<pixi-form>)
 examples/react/          React app + PixiForm.tsx wrapper
 examples/angular/        Angular PixiFormComponent + usage
+examples/aem/            Adobe Experience Manager component, servlets and dialog
 tests/                   Unit tests (npm test)
 docs/                    Developer guide + encryption spec
 ```

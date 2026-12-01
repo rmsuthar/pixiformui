@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Secure Form"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+  <content jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/container">
+    <items jcr:primaryType="nt:unstructured">
+      <tabs jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/tabs" maximized="{Boolean}true">
+        <items jcr:primaryType="nt:unstructured">
+          <form jcr:primaryType="nt:unstructured" jcr:title="Form"
+              sling:resourceType="granite/ui/components/coral/foundation/container" margin="{Boolean}true">
+            <items jcr:primaryType="nt:unstructured">
+              <title jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                  fieldLabel="Title" name="./title"/>
+              <subtitle jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                  fieldLabel="Subtitle" name="./subtitle"/>
+              <submitText jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                  fieldLabel="Submit button" emptyText="Submit" name="./submitText"/>
+              <fields jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                  fieldLabel="Fields (JSON)" required="{Boolean}true" rows="{Long}14" name="./fieldsJson"
+                  fieldDescription="A fields array, or an object with fields or steps. Design it at pixiformui.lets.gen.in/playground and copy the config."/>
+            </items>
+          </form>
+          <submit jcr:primaryType="nt:unstructured" jcr:title="Submitting"
+              sling:resourceType="granite/ui/components/coral/foundation/container" margin="{Boolean}true">
+            <items jcr:primaryType="nt:unstructured">
+              <action jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                  fieldLabel="Submit URL" emptyText="/bin/pixiformui/pixiform/submit" name="./action"
+                  fieldDescription="Where the form posts JSON. Leave empty for this site's servlet, or use your API or a PixiForm Cloud form URL."/>
+              <session jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                  fieldLabel="Session URL" emptyText="/bin/pixiformui/pixiform/session" name="./session"
+                  fieldDescription="Returns the CSRF token and the encryption key. Leave empty with an empty Submit URL."/>
+              <theme jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                  fieldLabel="Accent" name="./theme">
+                <items jcr:primaryType="nt:unstructured">
+                  <indigo jcr:primaryType="nt:unstructured" text="Indigo" value="indigo"/>
+                  <teal jcr:primaryType="nt:unstructured" text="Teal" value="teal"/>
+                  <rose jcr:primaryType="nt:unstructured" text="Rose" value="rose"/>
+                  <amber jcr:primaryType="nt:unstructured" text="Amber" value="amber"/>
+                  <violet jcr:primaryType="nt:unstructured" text="Violet" value="violet"/>
+                  <slate jcr:primaryType="nt:unstructured" text="Slate" value="slate"/>
+                </items>
+              </theme>
+            </items>
+          </submit>
+        </items>
+      </tabs>
+    </items>
+  </content>
+</jcr:root>

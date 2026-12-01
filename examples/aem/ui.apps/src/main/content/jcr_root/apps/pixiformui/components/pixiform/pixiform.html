@@ -1,0 +1,10 @@
+<!--/* Secure Form (PixiFormUI). The clientlib in ui.frontend mounts the form on every [data-pixiform-config]. */-->
+<sly data-sly-use.m="com.pixiformui.aem.models.PixiForm"/>
+<div data-sly-test="${m.configJson}" class="cmp-pixiform"
+     data-pixiform-config="${m.configJson}"
+     data-action="${m.action}"
+     data-session="${m.session}">
+  <noscript>This form needs JavaScript.</noscript>
+</div>
+<div data-sly-test="${wcmmode.edit && !m.configJson}" class="cq-placeholder"
+     data-emptytext="${m.error || 'Secure Form: paste the fields JSON in the dialog'}"></div>

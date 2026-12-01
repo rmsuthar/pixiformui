@@ -1,0 +1,6 @@
+{
+  "privateKeyPem": "$[secret:PIXIFORMUI_PFE_PRIVATE_KEY]",
+  "tokenSecret": "$[secret:PIXIFORMUI_TOKEN_SECRET]",
+  "allowedOrigins": ["$[env:PIXIFORMUI_SITE_ORIGIN;default=https://www.example.com]"],
+  "tokenMinutes": 60
+}

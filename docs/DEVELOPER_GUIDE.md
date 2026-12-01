@@ -1837,6 +1837,7 @@ layout, validation and submit handling.
 | A plain HTML page (no build step) | `<pixi-form>` + `pixiformui.standalone.js` | `examples/html/` |
 | React | `<PixiForm>` wrapper (copy one file) | `examples/react/` |
 | Angular | `PixiFormComponent` (copy one file) | `examples/angular/` |
+| Adobe Experience Manager (Sites) | Secure Form component: dialog, Sling Model, session and submit servlets | `examples/aem/` |
 | Vue, Svelte, Solid, Lit, … | `<pixi-form>` element, or `mountPixiForm()` in a mount hook | §23.6 |
 
 ### 23.1 Install

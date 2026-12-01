@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    jcr:primaryType="cq:Component"
+    jcr:title="Secure Form (PixiFormUI)"
+    jcr:description="A form drawn on a canvas: values stay out of the page, passwords are encrypted in the browser."
+    componentGroup="PixiFormUI"/>

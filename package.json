@@ -26,15 +26,15 @@
     "snyk:report": "snyk monitor --org=6c00c6c3-d03f-4baf-8076-434221c1ddc4 --project-name=pixiform && snyk code test --org=6c00c6c3-d03f-4baf-8076-434221c1ddc4 --report --project-name=pixiform"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "1.5.0",
+    "@anthropic-ai/sdk": "1.14.0",
     "@playwright/test": "1.65.1",
     "@types/node": "^22.20.5",
     "esbuild": "0.28.2",
-    "marked": "18.2.1",
+    "marked": "18.3.0",
     "terser": "^5.51.4",
     "typescript": "5.9.3",
     "vite": "7.3.8",
-    "wrangler": "4.168.0"
+    "wrangler": "4.169.0"
   },
   "engines": {
     "node": ">=22.6"

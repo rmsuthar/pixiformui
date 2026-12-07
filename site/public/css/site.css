@@ -75,6 +75,27 @@ body {
   font: 16px/1.6 var(--font);
   overflow-x: hidden;
 }
+/* Every dropdown on the site: the native arrow ignores padding and sits against the right edge (Safari, Chrome),
+   so draw our own chevron from the theme colour and reserve room for it. Set background-color, not the
+   background shorthand, in later select rules, or the chevron is wiped out. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px !important;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 21px) 50%,
+    calc(100% - 16px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+select:disabled {
+  cursor: not-allowed;
+}
 a {
   color: var(--accent);
   text-underline-offset: 3px;
@@ -1123,7 +1144,7 @@ h1 {
   padding: 0 12px;
   border-radius: 11px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text);
   font: 500 15px var(--font);
 }

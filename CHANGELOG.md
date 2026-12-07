@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.18
 
 - **Preset validations:** `preset: 'in.pan'` on a text field gives it the right characters, length, keyboard and
   case, and checks the value, including check digits. 32 presets: email, URL, international phone, name, username,

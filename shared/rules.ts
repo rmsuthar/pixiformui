@@ -5,9 +5,10 @@
  * (max lengths, allowed characters, keyboards). The server re-applies the
  * exact same rules to every request — client validation is never trusted.
  *
- * This file must stay dependency-free and use only erasable TypeScript
- * (no enums / parameter properties) so Node can run it with type stripping.
+ * This file must stay dependency-free (apart from ./presets) and use only erasable
+ * TypeScript (no enums / parameter properties) so Node can run it with type stripping.
  */
+import { checkPreset, type PresetName } from './presets.ts';
 
 export type FieldType = 'text' | 'secret' | 'boolean' | 'number' | 'choice' | 'date';
 
@@ -36,6 +37,9 @@ export interface FieldRule {
   /** Whole-value pattern. */
   pattern?: RegExp;
   patternMessage?: string;
+  /** A ready-made validation from ./presets, e.g. 'in.pan' or 'us.ssn' (checked after `pattern`). */
+  preset?: PresetName;
+  presetMessage?: string;
   min?: number;
   max?: number;
   step?: number;
@@ -282,6 +286,10 @@ export function validateValue(rule: FieldRule, value: unknown, all: Record<strin
         for (const ch of value) if (ch !== '\n' && !re.test(ch)) return `${rule.label} contains characters that are not allowed.`;
       }
       if (rule.pattern && !rule.pattern.test(value)) return rule.patternMessage ?? `${rule.label} is invalid.`;
+      if (rule.preset) {
+        const r = checkPreset(rule.preset, value, rule.presetMessage);
+        if (r) return r;
+      }
       if (rule.password) {
         const r = checkPassword(value, rule.password, all);
         if (r) return r;

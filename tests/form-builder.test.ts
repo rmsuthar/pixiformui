@@ -156,3 +156,19 @@ test('describe a form: off without a key, same-origin only, short prompts, limit
   const busy = makeEnv({ ANTHROPIC_FETCH: fakeAnthropic(() => ({ status: 429 })).fetch }).env;
   assert.equal((await generate(busy, { prompt: 'contact form' })).status, 429);
 });
+
+test('describe a form: presets are kept on text fields only, and only the non-sensitive ones', () => {
+  const out = sanitizeConfig({
+    title: 'KYC',
+    submitText: 'Go',
+    fields: [
+      { type: 'text', name: 'pin', label: 'PIN code', preset: 'in.pincode', maxLength: 99 },
+      { type: 'text', name: 'ifsc', label: 'IFSC', preset: 'in.ifsc' },
+      { type: 'text', name: 'aadhaar', label: 'Aadhaar', preset: 'in.aadhaar' }, // personal ID: not offered
+      { type: 'textarea', name: 'notes', label: 'Notes', preset: 'name' }, // not a text field
+      { type: 'text', name: 'other', label: 'Other', preset: 'nope' },
+    ],
+  }) as { fields: Record<string, unknown>[] };
+  assert.deepEqual(out.fields.map((f) => f.preset), ['in.pincode', 'in.ifsc', undefined, undefined, undefined]);
+  assert.equal(out.fields[0].maxLength, undefined);
+});

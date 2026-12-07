@@ -2,7 +2,7 @@ import { Control, type ControlOptions } from '../core/Control';
 import type { FormUI } from '../core/FormUI';
 import { Select } from './Select';
 import { TextInput, type TextInputOptions } from './TextInput';
-import { COUNTRIES, flagEmoji, formatNational, type Country } from './countries';
+import { COUNTRIES, flagEmoji, formatNational, phoneNumberError, type Country } from './countries';
 
 export interface PhoneInputOptions extends ControlOptions<string> {
   /** Initial value in E.164 (e.g. '+919876543210'). */
@@ -23,6 +23,8 @@ export interface PhoneInputOptions extends ControlOptions<string> {
    * number like +44 7911 123456 picks the country automatically. Default false.
    */
   autocomplete?: boolean;
+  /** Accept mobile numbers only (checked by leading digits where the country has a rule). Default false. */
+  mobileOnly?: boolean;
 }
 
 const IS_WINDOWS = typeof navigator !== 'undefined' && /Win/.test(navigator.platform || navigator.userAgent || '');
@@ -69,11 +71,13 @@ export class PhoneInput extends Control<string> {
   private readonly initialCountry: string;
   private country: Country;
   private formatting = false;
+  private readonly mobileOnly: boolean;
   private baseLabel = '';
   private width_ = 0;
 
   constructor(ui: FormUI, opts: PhoneInputOptions) {
     super(ui, opts);
+    this.mobileOnly = !!opts.mobileOnly;
     let list = opts.countries ?? COUNTRIES;
     if (opts.onlyCountries?.length) list = list.filter((c) => opts.onlyCountries!.includes(c.iso));
     const pref = opts.preferredCountries ?? [];
@@ -229,14 +233,7 @@ export class PhoneInput extends Control<string> {
 
   private lengthError(value: string): string | null {
     if (!value) return null;
-    const n = this.nationalDigits().length;
-    const c = this.country;
-    if (n < c.min || n > c.max) {
-      const len = c.min === c.max ? `${c.min}` : `${c.min}–${c.max}`;
-      return `Enter a valid ${c.name} number (${len} digits).`;
-    }
-    if (value.length > 16) return 'Phone numbers can have at most 15 digits.';
-    return null;
+    return phoneNumberError(this.country, this.nationalDigits(), { mobileOnly: this.mobileOnly });
   }
 
   /** Live formatting while the caret is at the end of the number. */

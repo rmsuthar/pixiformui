@@ -76,3 +76,87 @@ export function formatNational(digits: string, pattern: string): string {
   while (end > 0 && /[\s\-–(]/.test(out[end - 1])) end--;
   return out.slice(0, end);
 }
+
+/**
+ * Leading-digit rules for national significant numbers (after the trunk prefix): `any` for
+ * every valid number, `mobile` for mobile numbers. Countries without a rule only get the length check.
+ */
+export const PHONE_RULES: Record<string, { any?: RegExp; mobile?: RegExp }> = {
+  IN: { any: /^[1-9]/, mobile: /^[6-9]/ },
+  US: { any: /^[2-9]\d{2}[2-9]/, mobile: /^[2-9]\d{2}[2-9]/ },
+  CA: { any: /^[2-9]\d{2}[2-9]/, mobile: /^[2-9]\d{2}[2-9]/ },
+  GB: { any: /^[1-37-9]/, mobile: /^7[1-57-9]/ },
+  AU: { any: /^[2-478]/, mobile: /^4/ },
+  DE: { any: /^[1-9]/, mobile: /^1[5-7]/ },
+  FR: { any: /^[1-9]/, mobile: /^[67]/ },
+  ES: { any: /^[6-9]/, mobile: /^[67]/ },
+  IT: { any: /^[03]/, mobile: /^3/ },
+  NL: { any: /^[1-9]/, mobile: /^6/ },
+  IE: { any: /^[1-9]/, mobile: /^8[3-9]/ },
+  SE: { any: /^[1-9]/, mobile: /^7[02369]/ },
+  CH: { any: /^[1-9]/, mobile: /^7[5-9]/ },
+  TR: { any: /^[2-58]/, mobile: /^5/ },
+  RU: { any: /^[3489]/, mobile: /^9/ },
+  IL: { any: /^[2-9]/, mobile: /^5/ },
+  AE: { any: /^[2-9]/, mobile: /^5/ },
+  SA: { any: /^[1-9]/, mobile: /^5/ },
+  EG: { any: /^[1-9]/, mobile: /^1[0125]/ },
+  ZA: { any: /^[1-8]/, mobile: /^[6-8]/ },
+  NG: { any: /^[1-9]/, mobile: /^[789]/ },
+  KE: { any: /^[1-9]/, mobile: /^(7|1[01])/ },
+  PK: { any: /^[1-9]/, mobile: /^3/ },
+  BD: { any: /^[1-9]/, mobile: /^1[3-9]/ },
+  LK: { any: /^[1-9]/, mobile: /^7/ },
+  NP: { any: /^[1-9]/, mobile: /^9[78]/ },
+  CN: { any: /^[1-9]/, mobile: /^1[3-9]/ },
+  HK: { any: /^[2-9]/, mobile: /^[4-9]/ },
+  JP: { any: /^[1-9]/, mobile: /^[789]0/ },
+  KR: { any: /^[1-9]/, mobile: /^1\d/ },
+  SG: { any: /^[3689]/, mobile: /^[89]/ },
+  MY: { any: /^[1-9]/, mobile: /^1/ },
+  ID: { any: /^[2-9]/, mobile: /^8/ },
+  PH: { any: /^[2-9]/, mobile: /^9/ },
+  TH: { any: /^[2-9]/, mobile: /^[689]/ },
+  VN: { any: /^[2-9]/, mobile: /^[35789]/ },
+  NZ: { any: /^[2-9]/, mobile: /^2/ },
+  BR: { any: /^[1-9]{2}/, mobile: /^[1-9]{2}9\d{8}$/ },
+  MX: { any: /^[1-9]/ },
+  AR: { any: /^[1-9]/ },
+};
+
+/** null when `national` (digits, no trunk prefix) is a valid number for the country. */
+export function phoneNumberError(country: Country, national: string, opts: { mobileOnly?: boolean } = {}): string | null {
+  const n = national.length;
+  if (!/^\d+$/.test(national) || n < country.min || n > country.max) {
+    const len = country.min === country.max ? `${country.min}` : `${country.min}–${country.max}`;
+    return `Enter a valid ${country.name} number (${len} digits).`;
+  }
+  if (country.dial.length + n > 15) return 'Phone numbers can have at most 15 digits.';
+  const rule = PHONE_RULES[country.iso];
+  if (opts.mobileOnly && rule?.mobile && !rule.mobile.test(national)) return `Enter a mobile number for ${country.name}.`;
+  if (rule?.any && !rule.any.test(national)) return `Enter a valid ${country.name} number.`;
+  return null;
+}
+
+/**
+ * Server-side check of an E.164 number ('+919876543210'): picks the country from the
+ * dial code (`countries` narrows it, e.g. ['IN', 'US']) and applies the same rules as PhoneInput.
+ */
+export function validatePhone(
+  e164: unknown,
+  opts: { countries?: string[]; mobileOnly?: boolean } = {},
+): { ok: true; country: string; national: string } | { ok: false; message: string } {
+  if (typeof e164 !== 'string' || !/^\+[1-9]\d{6,14}$/.test(e164)) return { ok: false, message: 'Enter a phone number in international format, like +14155550123.' };
+  const digits = e164.slice(1);
+  const list = COUNTRIES.filter((c) => digits.startsWith(c.dial) && (!opts.countries || opts.countries.includes(c.iso)));
+  if (!list.length) return { ok: false, message: 'Numbers from this country aren’t accepted here.' };
+  let firstError = '';
+  // Longest dial code first; shared codes (+1 US/CA) accept the first country that passes.
+  for (const c of list.sort((a, b) => b.dial.length - a.dial.length)) {
+    const national = digits.slice(c.dial.length);
+    const err = phoneNumberError(c, national, opts);
+    if (!err) return { ok: true, country: c.iso, national };
+    firstError ||= err;
+  }
+  return { ok: false, message: firstError };
+}

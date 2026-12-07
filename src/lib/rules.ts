@@ -2,6 +2,7 @@ import type { FieldRule, RuleSet } from '../../shared/rules';
 import { validateValue } from '../../shared/rules';
 import type { Validator } from './core/Control';
 import { Secret } from './security/Secret';
+import { PRESETS, type Preset } from '../../shared/presets';
 
 /**
  * Builds a control validator from a shared FieldRule.
@@ -31,14 +32,15 @@ export function ruleValidator(rule: FieldRule): Validator<any> {
 export function fromRule<K extends string>(rules: RuleSet, name: K) {
   const rule = rules[name];
   if (!rule) throw new Error(`No rule for field "${name}"`);
+  const preset: Preset | undefined = rule.preset ? PRESETS[rule.preset] : undefined;
   return {
     name,
     label: rule.label,
     required: !!rule.required,
     requiredMessage: rule.requiredMessage,
-    maxLength: rule.password?.maxLength ?? rule.maxLength,
-    allow: rule.charset,
-    inputMode: rule.inputMode,
+    maxLength: rule.password?.maxLength ?? rule.maxLength ?? preset?.maxLength,
+    allow: rule.charset ?? preset?.allow,
+    inputMode: rule.inputMode ?? preset?.inputMode,
     validators: [ruleValidator(rule)],
     // Date rules also configure a DatePicker (range, time, weekdays).
     ...(rule.type === 'date'

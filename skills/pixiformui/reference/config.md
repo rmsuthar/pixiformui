@@ -19,7 +19,7 @@
 
 | `type` | Value | Extra options |
 | --- | --- | --- |
-| `text`, `email`, `tel`, `url`, `number` | string | `placeholder`, `maxLength`, `allow` (RegExp of allowed characters), `formatters`, `autocomplete`, `inputMode`, `showCounter`, `readOnly` |
+| `text`, `email`, `tel`, `url`, `number` | string | `placeholder`, `maxLength`, `allow` (RegExp of allowed characters), `formatters`, `autocomplete`, `inputMode`, `showCounter`, `readOnly`, `preset`, `presetMessage` (see below) |
 | `textarea` | string | the text options plus `rows` |
 | `password` | `Secret` | `strengthMeter`, `showVisibilityToggle`, `allowPaste`, `capsLockWarning`, `autocomplete` (`'new-password'` / `'current-password'`) |
 | `otp` | string | `length`, `groupSize`, `obscure`, `autoSubmit`, `webOtp` |
@@ -29,13 +29,28 @@
 | `select` | string | `options: [{ value, label }]`, `value`, `placeholder` |
 | `slider` | number | `min`, `max`, `step`, `value`, `showValue`, `format` |
 | `date` | ISO string (`'2026-12-01'`, or with time) or `null` | `min`, `max` (a date or `'today'`), `isDateDisabled`, `time`, `locale`, `firstDayOfWeek`, `clearable`, `placeholder` |
-| `phone` | E.164 string | `defaultCountry: 'IN'`, `preferredCountries`, `onlyCountries`, `showFlags` |
+| `phone` | E.164 string | `defaultCountry: 'IN'`, `preferredCountries`, `onlyCountries`, `showFlags`, `mobileOnly` |
 | `humancheck` | (not submitted) | `prompt`, `maxAttempts` (slide-to-the-mark bot check) |
 | `hidden` | any JSON | `value` |
 | `heading`, `paragraph` | none | `text` |
 | `file` | `[{ id, key }]` | needs `pixiformui/file`; use `fileField({ name, label, accept, maxSize, maxFiles })` |
 | `custom` | yours | `create: (ui) => Control` |
 | `group` | none | `title`, `description`, `collapsible`, `collapsed`, `name`, `fields` |
+
+## Presets (ready-made format checks)
+
+`preset` on a `text` (or `email`, `tel`, `url`) field sets allowed characters, length, keyboard and case, and checks
+the value. `email` and `url` fields use their preset unless `preset: false`. Use these instead of writing regexes:
+
+`email`, `url`, `phone` (E.164 text), `name`, `username`, `card.number`, `card.expiry`, `card.cvc`, `iban`, `bic`,
+`ipv4`, `hexColor`, `in.aadhaar`, `in.pan`, `in.gstin`, `in.ifsc`, `in.pincode`, `in.upi`, `in.voterId`,
+`in.passport`, `in.vehicle`, `us.ssn`, `us.ein`, `us.zip`, `us.routing`, `uk.postcode`, `uk.nino`, `ca.postal`,
+`ca.sin`, `au.postcode`, `de.plz`, `br.cpf`.
+
+Check digits are verified where the format has them (Aadhaar, GSTIN, cards, IBAN, SIN, CPF, routing). On the server:
+`checkPreset(name, value)` returns null or the message; `normalizePreset(name, value)` removes spaces and dashes;
+`validatePhone(e164, { countries, mobileOnly })` checks phone numbers. Presets are plain values, so they work in JSON
+configs (PixiForm Cloud designs, AEM). Collect personal ID numbers (Aadhaar, PAN, SSN) only when needed, and keep them out of logs.
 
 ## showIf conditions
 

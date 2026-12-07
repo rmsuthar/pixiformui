@@ -652,6 +652,7 @@ phone.getParts();   // { country: { iso: 'IN', dial: '91', … }, national: '987
 | `countries` | built-in ~40 | Your own `Country[]` (`iso`, `name`, `dial`, `pattern`, `min`, `max`, `trunk`). |
 | `showFlags` | on, except Windows | Windows has no flag emoji; the ISO code is shown instead. |
 | `value` | `''` | E.164; the country is detected from it. |
+| `mobileOnly` | `false` | Accept mobile numbers only, by their leading digits ("Enter a mobile number for India."). |
 
 Behaviour:
 
@@ -661,12 +662,14 @@ Behaviour:
 - **International input:** pasting or autofilling `+44 7911 123456` / `0044…`, or typing `+44…`, switches the country.
   The longest dial code wins, and the current country is kept for shared codes (+1 US/CA).
 - **Domestic prefix:** a leading trunk `0` (or `8` for Russia) is dropped.
-- **Validation:** national length must fit the country ("Enter a valid India number (10 digits)."), and the result
-  is always valid E.164, matching the shared `phone` rule on the server.
+- **Validation:** national length must fit the country ("Enter a valid India number (10 digits)."), and the
+  leading digits must be possible there (no US area code starting with 1, no Indian number starting with 0). The
+  result is always valid E.164. On the server, `validatePhone(e164, { countries, mobileOnly })` applies the same
+  rules and returns the country.
 - **Screen readers:** the number part is announced with its country ("Mobile, United Kingdom +44").
 
 Members: `countryField` (a `Select`), `numberField` (a `TextInput`), `getParts()`. Exported data:
-`PHONE_COUNTRIES`, `formatNational()`, `flagEmoji()`.
+`PHONE_COUNTRIES`, `PHONE_RULES`, `formatNational()`, `flagEmoji()`, `phoneNumberError()`, `validatePhone()`.
 
 ---
 
@@ -827,6 +830,60 @@ rule.
 
 **Always repeat the rules on the server.** Browser checks give fast feedback, but anyone can skip them. Keep the
 rules in one shared file ([§13](#13-shared-rules)) so the browser and the server can't drift apart.
+
+### 7.5 Preset validations (email, Aadhaar, PAN, SSN, postcodes, cards…)
+
+Set `preset` on a `text` field (also `email`, `tel`, `url`) and the field gets the allowed characters, maximum
+length, keyboard and upper-casing for that format, plus a check of the whole value, including check digits where
+the format has them. `email` and `url` fields use their preset automatically; set `preset: false` to turn it off.
+
+```ts
+fields: [
+  { type: 'email', name: 'email', label: 'Email', required: true },          // checked as an email address
+  { type: 'text', name: 'pan', label: 'PAN', required: true, preset: 'in.pan' },
+  { type: 'text', name: 'aadhaar', label: 'Aadhaar', preset: 'in.aadhaar', presetMessage: 'Check your Aadhaar number.' },
+  { type: 'phone', name: 'mobile', label: 'Mobile', defaultCountry: 'IN', mobileOnly: true },
+]
+```
+
+| Preset | Checks |
+| --- | --- |
+| `email` | Address shape, no `..`, a real top-level domain (`a@x` is refused) |
+| `url` | Full `http(s)://` address with a domain, no user name or password in it |
+| `phone` | E.164 text, `+` and 8–15 digits (for a country picker, use the `phone` field type) |
+| `name`, `username` | Letters, spaces, `'` `.` `-` / lowercase letters, digits and `_`, 3–24 |
+| `card.number`, `card.expiry`, `card.cvc` | 12–19 digits with the Luhn check / `MM/YY`, not expired / 3–4 digits |
+| `iban`, `bic` | IBAN mod-97 check and country length / 8 or 11 character SWIFT code |
+| `ipv4`, `hexColor` | `192.168.0.1` / `#1a73e8` |
+| `in.aadhaar` | 12 digits, not starting 0 or 1, Verhoeff check digit |
+| `in.pan` | `ABCPE1234F`, 4th letter a valid holder type |
+| `in.gstin` | State code, PAN, check character |
+| `in.ifsc`, `in.pincode`, `in.upi` | `SBIN0001234` / 6 digits not starting 0 / `name@bank` |
+| `in.voterId`, `in.passport`, `in.vehicle` | `ABC1234567` / `A1234567` / `MH12AB1234` or Bharat series `22BH1234AA` |
+| `us.ssn` | No 000, 666 or 9xx area, 00 group or 0000 serial; advertised numbers refused |
+| `us.ein`, `us.zip`, `us.routing` | Valid prefix / 5 digits or ZIP+4 / ABA check digit |
+| `uk.postcode`, `uk.nino` | `SW1A 1AA` / National Insurance letters and suffix |
+| `ca.postal`, `ca.sin` | `K1A 0B1` / 9 digits with the Luhn check |
+| `au.postcode`, `de.plz`, `br.cpf` | 4 digits / 5 digits / both CPF check digits |
+
+Spaces and dashes people commonly type (`2345 6789 0124`, `123-45-6789`) are accepted, and the value is
+submitted as typed. On the server, run the same check and store the canonical form:
+
+```ts
+import { checkPreset, normalizePreset, validatePhone } from 'pixiformui';
+const error = checkPreset('in.aadhaar', body.aadhaar);      // null or the message
+const aadhaar = normalizePreset('in.aadhaar', body.aadhaar); // '234567890124'
+const phone = validatePhone(body.mobile, { countries: ['IN'], mobileOnly: true }); // { ok, country, national }
+```
+
+With shared rules, add `preset: 'in.pan'` to a `FieldRule`; `validateValue` and `fromRule` apply it. For your
+own controls: `presetOptions('in.pan', { name, label })` or `presetValidator('us.ssn')`. Failed checks report
+the analytics code `preset`.
+
+A preset checks the format only: it can't tell whether the number was issued to this person, so verify that with
+the issuing service where it matters. Aadhaar, PAN and SSN numbers are personal data. Collect them only when you
+need them, keep them out of logs, and follow the rules for storing them (in India, the Aadhaar Act limits who
+may store full Aadhaar numbers).
 
 ---
 

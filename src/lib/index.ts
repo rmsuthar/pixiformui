@@ -33,7 +33,8 @@ export { PixiFormElement, definePixiFormElement, type PixiFormElementConfig, typ
 export { Tooltip } from './core/Tooltip';
 export { DatePicker, type DatePickerOptions, type DatePickerTimeOptions } from './controls/DatePicker';
 export { PhoneInput, type PhoneInputOptions } from './controls/PhoneInput';
-export { COUNTRIES as PHONE_COUNTRIES, formatNational, flagEmoji, type Country } from './controls/countries';
+export { COUNTRIES as PHONE_COUNTRIES, PHONE_RULES, formatNational, flagEmoji, phoneNumberError, validatePhone, type Country } from './controls/countries';
+export { PRESETS, PRESET_NAMES, checkPreset, normalizePreset, isPresetName, presetValidator, presetOptions, presetValue, luhnValid, verhoeffValid, ibanValid, gstinValid, cpfValid, type Preset, type PresetName } from './presets';
 export { FieldGroup, type FieldGroupOptions, type FieldGroupVariant } from './FieldGroup';
 export { FormAnalytics, type AnalyticsEvent, type AnalyticsEventType, type AnalyticsOptions } from './analytics';
 export { analyticsAdapters, flattenEvent } from './analyticsAdapters';

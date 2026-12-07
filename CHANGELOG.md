@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- **Preset validations:** `preset: 'in.pan'` on a text field gives it the right characters, length, keyboard and
+  case, and checks the value, including check digits. 32 presets: email, URL, international phone, name, username,
+  card number/expiry/CVC, IBAN, SWIFT/BIC, IPv4, hex colour; India (Aadhaar, PAN, GSTIN, IFSC, PIN code, UPI,
+  voter ID, passport, vehicle registration); US (SSN, EIN, ZIP, routing number); UK (postcode, National
+  Insurance); Canada (postal code, SIN); Australia and Germany postcodes; Brazil CPF. Servers run the same check
+  with `checkPreset()`, or `preset` on a shared `FieldRule`.
+- **Email and URL fields check their format.** `type: 'email'` and `type: 'url'` fields used to accept any text;
+  they now use the `email` and `url` presets. Set `preset: false` to keep the old behaviour.
+- **Phone numbers:** the leading digits are checked per country (no US area code starting with 1, no Indian number
+  starting with 0), `mobileOnly: true` accepts mobile numbers only, and `validatePhone()` runs the same check on
+  the server.
+- **Playground:** "Describe a form" uses presets for postcodes, IFSC, GSTIN, UPI IDs and similar fields.
+
 ## 0.1.17
 
 - **File fields:** the file picker opens every time in Firefox. Pressing Enter again soon after choosing a file

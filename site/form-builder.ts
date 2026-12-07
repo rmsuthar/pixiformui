@@ -37,6 +37,8 @@ const MAX_STEPS = 8;
 
 const FIELD_TYPES = ['text', 'email', 'tel', 'url', 'number', 'textarea', 'password', 'otp', 'date', 'phone', 'checkbox', 'switch', 'radio', 'select', 'slider', 'heading', 'paragraph', 'humancheck'] as const;
 type FieldType = (typeof FIELD_TYPES)[number];
+/** Presets the builder may use: formats only, no personal ID or card numbers (see SYSTEM). */
+const BUILDER_PRESETS = ['name', 'username', 'in.pincode', 'in.ifsc', 'in.gstin', 'in.upi', 'us.zip', 'uk.postcode', 'ca.postal', 'au.postcode', 'de.plz', 'bic', 'ipv4', 'hexColor'] as const;
 
 // ------------------------------------------------------------------ the schema Claude must follow
 const str = { type: 'string' };
@@ -44,7 +46,7 @@ const nullable = (s: object) => ({ anyOf: [s, { type: 'null' }] });
 const field = {
   type: 'object',
   additionalProperties: false,
-  required: ['type', 'name', 'label', 'text', 'required', 'placeholder', 'helperText', 'info', 'maxLength', 'options', 'min', 'max', 'row', 'strengthMeter', 'showIf'],
+  required: ['type', 'name', 'label', 'text', 'required', 'placeholder', 'helperText', 'info', 'maxLength', 'options', 'min', 'max', 'row', 'strengthMeter', 'showIf', 'preset'],
   properties: {
     type: { type: 'string', enum: FIELD_TYPES },
     name: { ...str, description: 'camelCase, unique, letters and digits only' },
@@ -55,6 +57,7 @@ const field = {
     helperText: nullable(str),
     info: nullable({ ...str, description: 'Tooltip text shown from an (i) icon' }),
     maxLength: nullable({ type: 'integer' }),
+    preset: nullable({ type: 'string', enum: BUILDER_PRESETS, description: 'Ready-made format check, only on text fields' }),
     options: nullable({ type: 'array', items: { type: 'object', additionalProperties: false, required: ['value', 'label'], properties: { value: str, label: str } } }),
     min: nullable({ type: 'number' }),
     max: nullable({ type: 'number' }),
@@ -106,6 +109,7 @@ const SYSTEM = `You design web forms for PixiFormUI, a secure canvas-rendered fo
 
 Rules:
 - Use the most specific field type: email, tel or phone (phone has a country picker), url, number, date, password (set strengthMeter true on sign-up forms), otp (one-time codes), textarea for long text, select for 6+ choices, radio for 2-5 choices, checkbox for a single consent, switch for on/off settings, slider for a bounded number.
+- On text fields, set preset when the value has a known format: name (a person's name), username, in.pincode (Indian PIN code), in.ifsc, in.gstin, in.upi, us.zip, uk.postcode, ca.postal, au.postcode, de.plz, bic (SWIFT code), ipv4, hexColor. Otherwise null. email and url fields check their format already.
 - Labels are short and in sentence case. Mark only truly necessary fields required. Add a placeholder or helperText only when it helps.
 - name: unique camelCase identifiers (letters and digits).
 - Group related fields with a group when the form has more than about 6 fields; put short related pairs (first and last name, city and postcode) in the same row.
@@ -160,6 +164,10 @@ function cleanField(f: Record<string, unknown>, names: Set<string>): Record<stri
     }
   }
   if (type === 'password' && f.strengthMeter === true) out.strengthMeter = true;
+  if (type === 'text' && (BUILDER_PRESETS as readonly unknown[]).includes(f.preset)) {
+    out.preset = f.preset;
+    delete out.maxLength; // the preset sets the length
+  }
   names.add(name); // reserved only for fields that are kept
   return out;
 }

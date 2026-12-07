@@ -53,6 +53,7 @@ import type { EncryptionKey } from './security/envelope';
 import { secureSubmit, secureUpload, type SecureSubmitOptions } from './security/secureSubmit';
 import { FormProof, type PowChallenge } from './security/proof';
 import { Formatters } from './security/formatters';
+import { presetOptions, type PresetName } from './presets';
 import {
   accentPalettes,
   createFormTheme,
@@ -86,8 +87,15 @@ type WithRow<T> = T & {
   showIf?: ShowIf;
 };
 
+/**
+ * A ready-made validation for a text field, e.g. 'email', 'in.pan', 'in.aadhaar', 'us.ssn',
+ * 'uk.postcode', 'card.number', 'iban' (full list: PRESET_NAMES). `email` and `url` fields use
+ * the matching preset unless you set `preset: false`. `presetMessage` replaces its error text.
+ */
+type PresetConfig = { preset?: PresetName | false; presetMessage?: string };
+
 export type FieldConfig =
-  | WithRow<{ type: 'text' | 'email' | 'tel' | 'url' | 'number' } & TextInputOptions>
+  | WithRow<{ type: 'text' | 'email' | 'tel' | 'url' | 'number' } & TextInputOptions & PresetConfig>
   | WithRow<{ type: 'textarea' } & TextAreaOptions>
   | WithRow<{ type: 'password'; strengthMeter?: boolean } & PasswordInputOptions>
   | WithRow<{ type: 'otp' } & OtpInputOptions>
@@ -424,7 +432,13 @@ async function mountInner(
     };
 
     for (const f of fields) {
-      const { type, row, showIf, ...opts } = f as FieldConfig & Record<string, unknown> & { showIf?: ShowIf };
+      const { type, row, showIf, preset, presetMessage, ...rawOpts } = f as FieldConfig & Record<string, unknown> & { showIf?: ShowIf } & PresetConfig;
+      let opts: Record<string, unknown> = rawOpts;
+      const usePreset = preset ?? (type === 'email' ? 'email' : type === 'url' ? 'url' : undefined);
+      if (usePreset) {
+        if (!['text', 'email', 'tel', 'url'].includes(String(type))) throw new Error(`mountPixiForm: preset needs a text, email, tel or url field (got "${String(type)}")`);
+        opts = presetOptions(usePreset, { ...rawOpts, presetMessage } as Record<string, unknown>);
+      }
       let c: Control<any> | null = null;
       switch (type) {
         case 'group': {

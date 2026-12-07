@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const BUDGETS = {
-  'dist-lib/pixiformui.standalone.js': 70 * 1024, // everything, minified (≈64 KB in 0.1.6: + proof-of-work, human check; +2 KB in 0.1.12 for multi-step forms)
+  'dist-lib/pixiformui.standalone.js': 75 * 1024, // everything, minified (≈64 KB in 0.1.6: + proof-of-work, human check; +2 KB in 0.1.12 for multi-step forms; +5 KB in 0.1.18 for preset validations and phone rules)
   'dist-lib/pixiformui-ssr.js': 8 * 1024, // pixiformui/ssr: skeleton + its CSS
-  'dist-lib/pixiformui-file.standalone.js': 74 * 1024, // standalone + file uploads, minified
+  'dist-lib/pixiformui-file.standalone.js': 78 * 1024, // standalone + file uploads, minified (+4 KB in 0.1.18 for presets)
   'dist-lib/pixiformui-file.js': 8 * 1024,
   'dist-lib/pixiformui-exam.js': 6 * 1024, // pixiformui/exam (the core comes from pixiformui)
   'dist-lib/pixiformui-translate.js': 4 * 1024, // pixiformui/translate (no dependencies) // pixiformui/file: file field + PFF1 encryption (the core comes from pixiformui)
-  'dist-lib/pixiformui.js': 91 * 1024, // ES module, unminified with comments; apps minify it (≈84 KB in 0.1.6; +1 KB budget in 0.1.10 for the pop-out dialog, +2 KB in 0.1.12 for multi-step forms)
+  'dist-lib/pixiformui.js': 98 * 1024, // ES module, unminified with comments; apps minify it (≈84 KB in 0.1.6; +1 KB budget in 0.1.10 for the pop-out dialog, +2 KB in 0.1.12 for multi-step forms; +7 KB in 0.1.18 for preset validations and phone rules)
 };
 let failed = false;
 for (const [file, budget] of Object.entries(BUDGETS)) {

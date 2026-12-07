@@ -15,7 +15,7 @@ ui.config/   OSGi configuration (publish), with the key and secret taken from Cl
 
 ## Install
 
-1. **Library:** `cd ui.frontend && npm install pixiformui`. Then add
+1. **Library:** `cd ui.frontend && npm install pixiformui@^0.1.18` (0.1.18 or later for presets). Then add
    `import '../components/pixiform/pixiform';` to `ui.frontend/src/main/webpack/site/main.ts`, so it is part of
    `clientlib-site`.
 2. **Component and Java:** copy `ui.apps`, `core` and `ui.config`. If your project uses other names, rename
@@ -76,7 +76,11 @@ browser can send any `Origin`, so a design holds labels and options, never secre
 
 - **Form tab:** title, subtitle, button text, and the **fields JSON**. Design the form in the
   [playground](https://pixiformui.lets.gen.in/playground/) (or describe it there in words) and copy the config.
-  A bare `[...]` fields array works, and so does an object with `fields` or `steps`.
+  A bare `[...]` fields array works, and so does an object with `fields` or `steps`. For a known format, add a
+  preset instead of writing a check, e.g. `{ "type": "text", "name": "pan", "label": "PAN", "preset": "in.pan" }`
+  (also `in.aadhaar`, `in.pincode`, `in.ifsc`, `us.ssn`, `uk.postcode`, `iban` and more; see the developer guide
+  §7.5). Email fields check the address format on their own. Browser checks can be skipped, so check the same
+  values again in your servlet's `handle` method.
 - **Submitting tab:** leave both URLs empty to use this site's servlet, or point **Submit URL** at your own API. If
   it's on another HTTPS origin, the component adds that origin to `allowedOrigins` for you.
 - **Accent:** one of the library's preset colours.

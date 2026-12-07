@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.20
 
 - **Playground:** "Add a field" inserts a field with any validation preset (PAN, Aadhaar, SSN, postcodes, IBAN and
   more, grouped by country) or a phone field, with a unique name, and a new "Validation presets (KYC)" example

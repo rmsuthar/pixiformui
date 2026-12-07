@@ -45,7 +45,8 @@ test('email', () => {
 
 test('url and phone (E.164)', () => {
   ok('url', 'https://example.com', 'http://sub.example.co.uk/path?q=1');
-  bad('url', 'example.com', 'ftp://example.com', 'javascript:alert(1)', 'https://localhost', 'https://user:pw@example.com');
+  ok('url', 'http://localhost:8787/hook', 'https://localhost', 'http://app.localhost:3000', 'http://127.0.0.1:8080/x', 'http://[::1]:3000/');
+  bad('url', 'example.com', 'ftp://example.com', 'javascript:alert(1)', 'https://intranet', 'https://example.', 'https://user:pw@example.com', 'https:// example.com');
   ok('phone', '+919876543210', '+1 415 555 0123', '+44-7911-123456');
   bad('phone', '9876543210', '+0123456789', '+1234', '+1234567890123456');
 });

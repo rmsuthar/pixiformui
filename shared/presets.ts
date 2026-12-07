@@ -183,13 +183,17 @@ export const PRESETS = {
     inputMode: 'url',
     placeholder: 'https://example.com',
     test: (v) => {
-      if (!/^https?:\/\/[^\s/?#]+\.[^\s/?#]+/i.test(v)) return false;
+      if (!/^https?:\/\/[^\s]/i.test(v)) return false;
+      let u: URL;
       try {
-        const u = new URL(v);
-        return (u.protocol === 'https:' || u.protocol === 'http:') && !u.username && !u.password;
+        u = new URL(v);
       } catch {
         return false;
       }
+      if (u.username || u.password) return false;
+      const host = u.hostname.toLowerCase();
+      // A domain with a dot (example.com, 192.168.0.1), or a local development address.
+      return /^[^.]+(\.[^.]+)+$/.test(host) || host === 'localhost' || host.endsWith('.localhost') || host === '[::1]';
     },
   },
   phone: {

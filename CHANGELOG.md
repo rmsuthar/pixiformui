@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.19
+
+- **URL fields accept local addresses:** `http://localhost:8787`, `*.localhost` and `[::1]` pass the `url` preset (it
+  used to require a dot in the host name), so forms can be tested against a local server.
+
 ## 0.1.18
 
 - **Preset validations:** `preset: 'in.pan'` on a text field gives it the right characters, length, keyboard and

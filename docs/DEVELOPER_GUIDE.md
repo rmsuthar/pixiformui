@@ -849,7 +849,7 @@ fields: [
 | Preset | Checks |
 | --- | --- |
 | `email` | Address shape, no `..`, a real top-level domain (`a@x` is refused) |
-| `url` | Full `http(s)://` address with a domain, no user name or password in it |
+| `url` | Full `http(s)://` address with a domain (or `localhost` for development), no user name or password in it |
 | `phone` | E.164 text, `+` and 8–15 digits (for a country picker, use the `phone` field type) |
 | `name`, `username` | Letters, spaces, `'` `.` `-` / lowercase letters, digits and `_`, 3–24 |
 | `card.number`, `card.expiry`, `card.cvc` | 12–19 digits with the Luhn check / `MM/YY`, not expired / 3–4 digits |

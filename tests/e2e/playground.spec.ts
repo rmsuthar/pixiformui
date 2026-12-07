@@ -96,3 +96,47 @@ test('every preset in the dropdown builds a working form', async ({ page }) => {
   }
   expect(errors).toEqual([]);
 });
+
+test('"Add a field" inserts a field with a validation preset, with a unique name, before the human check', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(URL);
+  const status = page.locator('#editor-status');
+  await expect(status).toHaveText(/Valid config/);
+  await page.selectOption('#preset', 'humancheck'); // email + human check
+  await expect(status).toHaveText(/Valid config/);
+
+  // Every format is offered, plus the phone field.
+  const values = await page.locator('#add-field option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value).filter(Boolean));
+  expect(values).toEqual(expect.arrayContaining(['in.pan', 'in.aadhaar', 'us.ssn', 'uk.postcode', 'iban', 'mobile-field']));
+  expect(values.length).toBe(34);
+
+  const fields = async () => (JSON.parse(await page.locator('#editor').inputValue()) as { fields: Record<string, unknown>[] }).fields;
+  await page.selectOption('#add-field', 'in.pan');
+  await expect(status).toHaveText('✓ Added “PAN” (name: pan)');
+  await page.selectOption('#add-field', 'in.pan');
+  await expect(status).toHaveText('✓ Added “PAN” (name: inPan)');
+  await page.selectOption('#add-field', 'email'); // 'email' is taken by the preset form
+  await expect(status).toHaveText('✓ Added “Email address” (name: email2)');
+  await page.selectOption('#add-field', 'mobile-field');
+  await expect(status).toHaveText(/Added “Mobile”/);
+  expect((await fields()).map((f) => [f.type, f.name, f.preset ?? f.mobileOnly ?? null])).toEqual([
+    ['email', 'email', null],
+    ['text', 'pan', 'in.pan'],
+    ['text', 'inPan', 'in.pan'],
+    ['email', 'email2', null],
+    ['phone', 'mobile', true],
+    ['humancheck', 'human', null],
+  ]);
+  await expect(page.locator('#preset')).toHaveValue('custom');
+  await expect(page.locator('#preview-meta')).toHaveText(/6 fields/);
+  await expect(page.locator('#add-field')).toHaveValue('');
+
+  // A broken config isn't touched.
+  await setConfig(page, '{ "fields": [');
+  await expect(status).toHaveText(/⚠/);
+  await page.selectOption('#add-field', 'us.zip');
+  await expect(status).toHaveText(/Fix the config first/);
+  expect(await page.locator('#editor').inputValue()).toBe('{ "fields": [');
+  expect(errors).toEqual([]);
+});

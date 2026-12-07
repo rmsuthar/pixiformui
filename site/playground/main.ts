@@ -9,6 +9,9 @@ import {
   b64uDecode,
   b64uEncode,
   mountPixiForm,
+  PRESETS as VALIDATIONS,
+  PRESET_NAMES,
+  type PresetName,
   type EncryptionKey,
   type PixiFormConfig,
   type PixiFormEventType,
@@ -178,6 +181,25 @@ const PRESETS: Record<string, { label: string; config: Record<string, unknown> }
       ],
     },
   },
+  validations: {
+    label: 'Validation presets (KYC)',
+    config: {
+      title: 'Verify your details',
+      subtitle: 'Each field checks its format as you go, including check digits. Try a wrong digit.',
+      theme: 'teal',
+      submitText: 'Continue',
+      fields: [
+        { type: 'email', name: 'email', label: 'Email', required: true },
+        { type: 'phone', name: 'mobile', label: 'Mobile', required: true, defaultCountry: 'IN', mobileOnly: true },
+        { type: 'text', name: 'pan', label: 'PAN', required: true, preset: 'in.pan', row: 'id' },
+        { type: 'text', name: 'aadhaar', label: 'Aadhaar number', preset: 'in.aadhaar', row: 'id', info: 'Example: 2345 6789 0124' },
+        { type: 'text', name: 'ifsc', label: 'IFSC code', preset: 'in.ifsc', row: 'bank' },
+        { type: 'text', name: 'pincode', label: 'PIN code', preset: 'in.pincode', row: 'bank' },
+        { type: 'text', name: 'gstin', label: 'GSTIN (businesses)', preset: 'in.gstin', info: 'Example: 27AAPFU0939F1ZV' },
+        { type: 'text', name: 'iban', label: 'IBAN (international transfers)', preset: 'iban' },
+      ],
+    },
+  },
   otp: {
     label: 'One-time code',
     config: {
@@ -292,10 +314,10 @@ editor.addEventListener('keydown', (e) => {
   } else if (e.key !== 'Tab') escaped = false;
 });
 
-function load(cfg: Record<string, unknown>): void {
+function load(cfg: Record<string, unknown>): Promise<void> {
   editor.value = JSON.stringify(cfg, null, 2);
   lastText = '';
-  void rebuild();
+  return rebuild();
 }
 
 // ------------------------------------------------------------------ describe a form (Claude designs the config)
@@ -341,6 +363,101 @@ presetSelect.addEventListener('change', () => {
   const p = PRESETS[presetSelect.value];
   if (p) load(structuredClone(p.config));
 });
+// ------------------------------------------------------------------ add a field with a validation preset
+const addField = $<HTMLSelectElement>('#add-field');
+const REGIONS: [string, string][] = [['in.', 'India'], ['us.', 'United States'], ['uk.', 'United Kingdom'], ['ca.', 'Canada'], ['au.', 'Australia'], ['de.', 'Germany'], ['br.', 'Brazil']];
+/** Extra choices that aren't text presets: the phone field with its country picker. */
+const PHONE_CHOICES: Record<string, Record<string, unknown>> = {
+  'phone-field': { type: 'phone', name: 'phone', label: 'Phone' },
+  'mobile-field': { type: 'phone', name: 'mobile', label: 'Mobile', mobileOnly: true },
+};
+{
+  addField.append(new Option('Choose a format…', ''));
+  const group = (label: string, options: [string, string][]) => {
+    const g = document.createElement('optgroup');
+    g.label = label;
+    for (const [value, text] of options) g.append(new Option(text, value));
+    addField.append(g);
+  };
+  const region = (n: string) => REGIONS.find(([p]) => n.startsWith(p));
+  group('Phone', [['phone-field', 'Phone with country picker'], ['mobile-field', 'Mobile only, with country picker']]);
+  group('General', PRESET_NAMES.filter((n) => !region(n)).map((n) => [n, VALIDATIONS[n].label]));
+  for (const [prefix, name] of REGIONS) {
+    group(name, PRESET_NAMES.filter((n) => n.startsWith(prefix)).map((n) => [n, VALIDATIONS[n].label.replace(/ \([^)]*\)$/, '')]));
+  }
+}
+
+/** Every field name in the config, including inside groups and steps. */
+function fieldNames(cfg: Record<string, unknown>): Set<string> {
+  const names = new Set<string>();
+  const walk = (list: unknown) => {
+    for (const f of Array.isArray(list) ? list : []) {
+      if (f && typeof f === 'object') {
+        if (typeof (f as { name?: unknown }).name === 'string') names.add((f as { name: string }).name);
+        walk((f as { fields?: unknown }).fields);
+      }
+    }
+  };
+  walk(cfg.fields);
+  for (const s of Array.isArray(cfg.steps) ? cfg.steps : []) walk((s as { fields?: unknown })?.fields);
+  return names;
+}
+
+/** The new field for a choice: email/url presets use their own field types, the rest are text fields. */
+function fieldFor(choice: string, taken: Set<string>): Record<string, unknown> {
+  let field: Record<string, unknown>;
+  // 'card.number' → 'cardNumber'; 'in.pan' → 'pan' (or 'inPan' if 'pan' is taken).
+  const camel = (s: string) => s.split('.').map((p, i) => (i ? p[0].toUpperCase() + p.slice(1) : p)).join('');
+  const candidates: string[] = [];
+  if (PHONE_CHOICES[choice]) {
+    field = { ...PHONE_CHOICES[choice] };
+    candidates.push(field.name as string);
+  } else {
+    const name = choice as PresetName;
+    const label = VALIDATIONS[name].label.replace(/ \([^)]*\)$/, '');
+    if (name === 'email' || name === 'url') field = { type: name, label };
+    else field = { type: 'text', label, preset: name };
+    const regional = REGIONS.some(([p]) => name.startsWith(p));
+    if (name === 'url') candidates.push('website');
+    else if (regional) candidates.push(name.split('.')[1], camel(name));
+    else candidates.push(camel(name));
+  }
+  let pick = candidates.find((c) => !taken.has(c));
+  for (let i = 2; !pick; i++) if (!taken.has(`${candidates[0]}${i}`)) pick = `${candidates[0]}${i}`;
+  return { type: field.type, name: pick, ...field };
+}
+
+addField.addEventListener('change', async () => {
+  const choice = addField.value;
+  addField.value = '';
+  if (!choice) return;
+  let cfg: Record<string, unknown>;
+  try {
+    cfg = parseConfig(editor.value);
+  } catch (e) {
+    setStatus(`⚠ Fix the config first: ${(e as Error).message}`, 'error');
+    return;
+  }
+  const field = fieldFor(choice, fieldNames(cfg));
+  // Add to the form (or the last step), before a closing human check.
+  const steps = Array.isArray(cfg.steps) && cfg.steps.length ? (cfg.steps as { fields: Record<string, unknown>[] }[]) : null;
+  const list = steps ? steps[steps.length - 1].fields : (cfg.fields as Record<string, unknown>[]);
+  const at = list.length && list[list.length - 1].type === 'humancheck' ? list.length - 1 : list.length;
+  list.splice(at, 0, field);
+  presetSelect.value = 'custom';
+  await load(cfg);
+  if (status.dataset.kind === 'error') return; // the preview reported a problem; keep its message
+  // Select the new field's name in the editor (shown when you move to it) and scroll it into view.
+  const needle = `"name": "${field.name as string}"`;
+  const i = editor.value.indexOf(needle);
+  if (i >= 0) {
+    editor.setSelectionRange(i + 9, i + needle.length - 1);
+    const lineHeight = parseFloat(getComputedStyle(editor).lineHeight) || 18;
+    editor.scrollTop = Math.max(0, (editor.value.slice(0, i).split('\n').length - 4) * lineHeight);
+  }
+  setStatus(`✓ Added “${field.label as string}” (name: ${field.name as string})`, 'ok');
+});
+
 $('#format').addEventListener('click', () => {
   try {
     editor.value = JSON.stringify(JSON.parse(editor.value), null, 2);

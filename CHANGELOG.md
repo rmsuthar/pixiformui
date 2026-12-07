@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Playground:** "Add a field" inserts a field with any validation preset (PAN, Aadhaar, SSN, postcodes, IBAN and
+  more, grouped by country) or a phone field, with a unique name, and a new "Validation presets (KYC)" example
+  shows them working. The example picker is now labelled "Example form".
+
 ## 0.1.19
 
 - **URL fields accept local addresses:** `http://localhost:8787`, `*.localhost` and `[::1]` pass the `url` preset (it

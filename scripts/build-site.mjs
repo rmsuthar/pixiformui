@@ -308,9 +308,12 @@ pages.push({
 <h2 id="starter">Start a new project</h2>
 <p><a href="https://www.npmjs.com/package/create-pixiformui" rel="noopener noreferrer"><code>create-pixiformui</code></a> scaffolds a working app with a demo form and a secure server (sessions, CSRF, encrypted passwords, proof-of-work, duplicate protection and validation with the same rules as the browser):</p>
 ${code('npm create pixiformui@latest my-app\ncd my-app && npm install && npm run dev')}
-<p>Templates: <code>vanilla</code> (TypeScript and Vite), <code>react</code> (React 19) and <code>next</code> (Next.js with server-side rendering), e.g. <code>npm create pixiformui@latest my-app -- --template next</code>. Prefer not to run a server? Use <a href="https://cloud.pixiformui.lets.gen.in/">PixiForm Cloud</a>.</p>
+<p>Templates: <code>vanilla</code> (TypeScript and Vite), <code>react</code> (React 19) and <code>next</code> (Next.js with server-side rendering), e.g. <code>npm create pixiformui@latest my-app -- --template next</code>.</p>
+<p>pnpm, Yarn and Bun work the same way, without the <code>--</code>; the starter prints the next commands for the one you used:</p>
+${code('pnpm create pixiformui my-app --template react\nyarn create pixiformui my-app --template react\nbun create pixiformui my-app --template react')}
+<p>Prefer not to run a server? Use <a href="https://cloud.pixiformui.lets.gen.in/">PixiForm Cloud</a>.</p>
 <h2 id="npm">npm (React, Angular, Vue, Svelte, any bundler)</h2>
-${code('npm install pixiformui')}
+${code('npm install pixiformui\n# or\npnpm add pixiformui\nyarn add pixiformui\nbun add pixiformui')}
 ${code(`import { mountPixiForm } from 'pixiformui';\n\nconst form = await mountPixiForm(document.getElementById('signup'), {\n  fields: [{ type: 'email', name: 'email', label: 'Email', required: true }],\n  onSubmit: async (values) => ({ ok: true, message: 'Saved' }),\n});`)}
 <p>TypeScript types are included. The <a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/">embedding guide</a> has React and Angular wrappers.</p>
 <h2 id="self-host">Self-hosted (recommended without a bundler)</h2>

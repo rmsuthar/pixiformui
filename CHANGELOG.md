@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.21
 
 - **`create-pixiformui` with pnpm, Yarn or Bun:** the starter prints the install and dev commands for the package
   manager that ran it (`pnpm create pixiformui`, `yarn create`, `bun create`), and new apps' READMEs list them.

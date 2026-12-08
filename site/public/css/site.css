@@ -337,6 +337,73 @@ h1 {
 #hero-form {
   padding: 4px 6px 8px;
 }
+/* Home hero: invite developers to inspect the demo form with DevTools. */
+.debug-challenge {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.debug-challenge p {
+  margin: 0 0 8px;
+}
+.debug-challenge .debug-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent-strong);
+}
+.debug-challenge kbd {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+}
+.debug-snippet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+.debug-snippet code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 0;
+  background: none;
+  color: var(--code-text);
+  font-size: 12.5px;
+}
+.debug-copy {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--code-text);
+  font: 600 12px var(--font);
+  cursor: pointer;
+}
+.debug-copy:hover,
+.debug-copy:focus-visible {
+  background: rgb(255 255 255 / 12%);
+}
+.debug-challenge .debug-more {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
 .hint {
   font-size: 14px;
   color: var(--muted);

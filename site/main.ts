@@ -271,7 +271,26 @@ function selectTab(id: string): void {
   document.getElementById(id)?.click();
 }
 
+/** "Developers: try to read what you type": copies the Console snippet. */
+function setupDebugChallenge(): void {
+  const button = document.getElementById('debug-copy');
+  const code = document.getElementById('debug-code');
+  if (!button || !code) return;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent ?? '');
+      button.textContent = 'Copied';
+    } catch {
+      // No clipboard access (insecure context or denied): select the text so it can be copied by hand.
+      getSelection()?.selectAllChildren(code);
+      button.textContent = 'Selected';
+    }
+    setTimeout(() => (button.textContent = 'Copy'), 2000);
+  });
+}
+
 setupTabs($('.panels'));
 setupTabs($('.code-tabs'));
+setupDebugChallenge();
 void hero();
 void demo();

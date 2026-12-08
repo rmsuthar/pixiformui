@@ -76,6 +76,18 @@
             </ul>
           </div>
           <div class="hero-demo">
+            <div class="debug-challenge">
+              <p class="debug-title"><span aria-hidden="true">🔍</span> Developers: try to read what you type</p>
+              <p>
+                Open DevTools (<kbd>F12</kbd>, or <kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd> on a Mac), type in the form below, then
+                search the Elements panel for it, or run this in the Console:
+              </p>
+              <div class="debug-snippet">
+                <code id="debug-code">[...document.querySelectorAll('input, textarea')].map((el) =&gt; el.value)</code>
+                <button type="button" id="debug-copy" class="debug-copy">Copy</button>
+              </div>
+              <p class="debug-more"><a href="/docs/guide/security-model/">Why you won't find it →</a></p>
+            </div>
             <div class="window" aria-label="Example sign-in form">
               <div class="window-bar"><i></i><i></i><i></i><span>sign-in · rendered on canvas</span></div>
               <div id="hero-form" class="form-host"></div>

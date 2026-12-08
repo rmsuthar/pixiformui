@@ -38,6 +38,30 @@ test('CLI scaffolds each template with the name filled in', () => {
   }
 });
 
+test('CLI prints the next steps for the package manager that ran it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cpf-'));
+  const cases: [string, string, string][] = [
+    ['npm/10.9.0 node/v22.0.0 darwin arm64', 'npm install', 'npm run dev'],
+    ['pnpm/9.12.0 npm/? node/v22.0.0 darwin arm64', 'pnpm install', 'pnpm dev'],
+    ['yarn/1.22.22 npm/? node/v22.0.0 darwin arm64', 'yarn', 'yarn dev'],
+    ['bun/1.1.30 npm/? node/v22.0.0 darwin arm64', 'bun install', 'bun run dev'],
+    ['', 'npm install', 'npm run dev'],
+  ];
+  try {
+    cases.forEach(([ua, install, dev], i) => {
+      const out = execFileSync(process.execPath, [cli, join(dir, `a${i}`), '--template', 'vanilla'], {
+        encoding: 'utf8',
+        env: { ...process.env, npm_config_user_agent: ua },
+      });
+      const lines = out.split('\n').map((l) => l.trim());
+      assert.ok(lines.includes(install), `${ua || '(none)'}: "${install}" in\n${out}`);
+      assert.ok(lines.some((l) => l.startsWith(`${dev} `)), `${ua || '(none)'}: "${dev}" in\n${out}`);
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('CLI refuses a non-empty folder and an unknown template', () => {
   const dir = mkdtempSync(join(tmpdir(), 'cpf-'));
   try {

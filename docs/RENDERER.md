@@ -7,7 +7,7 @@ PixiForm draws with its own small scene graph on the browser's built-in **Canvas
 
 | | |
 | --- | --- |
-| Size | The standalone bundle with every control is about 57 KB gzipped. |
+| Size | The standalone bundle with every control is about 74 KB gzipped. |
 | Many forms per page | No WebGL contexts, so there's no per-page limit: 20 forms on one page mount in about half a second. |
 | Compatibility | Works wherever `<canvas>` does, including browsers or devices with WebGL disabled. |
 | Content Security Policy | Needs only `script-src 'self'`: no `'unsafe-eval'`, no workers (`worker-src 'none'`), no `blob:` URLs. |

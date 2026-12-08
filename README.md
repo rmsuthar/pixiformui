@@ -9,7 +9,7 @@ painted on a `<canvas>`, so **field values never exist in the page DOM**. Browse
 and injected scripts can't read them with `querySelector`.
 
 ```bash
-npm install pixiformui
+npm install pixiformui    # or: pnpm add · yarn add · bun add pixiformui
 ```
 
 Docs, live demo and downloads: **https://pixiformui.lets.gen.in** · Source: **https://github.com/rmsuthar/pixiformui** · MIT licence

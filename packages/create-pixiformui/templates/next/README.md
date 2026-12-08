@@ -9,6 +9,8 @@ npm run dev                 # http://localhost:3000
 npm run build && npm start  # production
 ```
 
+pnpm, Yarn and Bun work too: `pnpm install` then `pnpm dev`, `yarn` then `yarn dev`, or `bun install` then `bun run dev`.
+
 ## Server-side rendering
 
 The page is rendered on the server. PixiFormUI draws the form on a canvas in the browser, so the server sends a

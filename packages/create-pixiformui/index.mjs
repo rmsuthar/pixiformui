@@ -5,6 +5,7 @@
  *   npm create pixiformui@latest my-app
  *   npm create pixiformui@latest my-app -- --template react
  *   npm create pixiformui@latest my-app -- --template next
+ *   (or pnpm create / yarn create / bun create pixiformui my-app --template react)
  *
  * No dependencies: Node's built-ins only.
  */
@@ -52,12 +53,23 @@ function help() {
 
   Usage:
     npm create pixiformui@latest [directory] [-- --template <name>]
+    pnpm create pixiformui [directory] [--template <name>]   ${dim('(also yarn create, bun create)')}
 
   Templates:
 ${Object.entries(TEMPLATES).map(([k, v]) => `    ${k.padEnd(9)} ${v}`).join('\n')}
 
   Docs: https://pixiformui.lets.gen.in/docs/
 `);
+}
+
+/** The package manager that ran us (npm, pnpm, yarn or bun, from npm_config_user_agent) and its commands. */
+function packageManager(userAgent = process.env.npm_config_user_agent ?? '') {
+  const name = /^(pnpm|yarn|bun)\//.exec(userAgent)?.[1] ?? 'npm';
+  return {
+    name,
+    install: name === 'yarn' ? 'yarn' : `${name} install`,
+    dev: name === 'npm' ? 'npm run dev' : name === 'bun' ? 'bun run dev' : `${name} dev`,
+  };
 }
 
 /** A valid npm package name from a directory name. */
@@ -111,13 +123,14 @@ async function main() {
     const vars = { name: packageName(dir), pixiformuiVersion: process.env.PIXIFORMUI_VERSION ?? `^${pkg.version}`, template };
     for (const layer of ['_shared', ...LAYERS[template], template]) copyDir(join(here, 'templates', layer), target, vars);
 
+    const pm = packageManager();
     const cd = dir === '.' ? '' : `    cd ${dir.includes(' ') ? JSON.stringify(dir) : dir}\n`;
     console.log(`
   ${bold('Done.')} Created ${vars.name} (${template}) in ${target}
 
   Next:
-${cd}    npm install
-    npm run dev          ${dim(`# http://localhost:${template === 'next' ? 3000 : 5173}`)}
+${cd}    ${pm.install}
+    ${pm.dev.padEnd(20)} ${dim(`# http://localhost:${template === 'next' ? 3000 : 5173}`)}
 
   The demo form is in src/form.ts, its fields in shared/fields.js (used by the
   browser and the server), and the API in server/app.mjs. See README.md.

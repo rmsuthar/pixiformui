@@ -89,6 +89,9 @@ npm create pixiformui@latest my-app -- --template react
 npm create pixiformui@latest my-app -- --template next   # server-side rendering
 ```
 
+pnpm, Yarn and Bun work the same way, without the `--`: `pnpm create pixiformui my-app --template react` (or
+`yarn create`, `bun create`). The starter prints the install and dev commands for whichever one you used.
+
 The rest of this chapter is about running this repository (the library, its reference server and demo).
 
 ### Prerequisites
@@ -1902,7 +1905,7 @@ layout, validation and submit handling.
 From npm (bundlers: React, Angular, Vue, Svelte, Vite, webpack…):
 
 ```bash
-npm install pixiformui
+npm install pixiformui    # or: pnpm add pixiformui · yarn add pixiformui · bun add pixiformui
 ```
 
 ```ts
@@ -1916,13 +1919,13 @@ origin so a strict `script-src 'self'` policy keeps working. Pin the version and
 
 ```html
 <script type="module" src="/vendor/pixiformui.standalone.js"></script>
-<!-- or: https://cdn.jsdelivr.net/npm/pixiformui@0.1.1/pixiformui.standalone.js -->
+<!-- or: https://cdn.jsdelivr.net/npm/pixiformui@VERSION/pixiformui.standalone.js (the install page has the current version) -->
 ```
 
 | File | Contents | For |
 | --- | --- | --- |
 | `pixiformui.js` | ESM, no dependencies (your bundler minifies it) | Apps with a bundler |
-| `pixiformui.standalone.js` | Minified ESM (≈57 KB gzip); registers `<pixi-form>` | Plain HTML pages |
+| `pixiformui.standalone.js` | Minified ESM (about 74 KB gzipped; the install page has the exact size); registers `<pixi-form>` | Plain HTML pages |
 | `types/` | TypeScript declarations | Editors and type checking |
 
 To build it yourself from the repository: `npm run build:lib` writes the same package to `dist-lib/`.

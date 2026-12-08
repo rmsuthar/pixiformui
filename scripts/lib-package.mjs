@@ -42,9 +42,9 @@ const pkg = {
 };
 const out = (f) => new URL(`../dist-lib/${f}`, import.meta.url);
 writeFileSync(out('package.json'), JSON.stringify(pkg, null, 2) + '\n');
-// The README quotes the standalone bundle's gzipped size, measured now so it never goes stale.
+// The README quotes the standalone bundle's gzipped size, measured now, and this version, so neither goes stale.
 const sizeKb = Math.round(gzipSync(readFileSync(out('pixiformui.standalone.js'))).length / 1024);
-writeFileSync(out('README.md'), readFileSync(new URL('../docs/NPM_README.md', import.meta.url), 'utf8').replaceAll('__PIXIFORM_SIZE_KB__', String(sizeKb)));
+writeFileSync(out('README.md'), readFileSync(new URL('../docs/NPM_README.md', import.meta.url), 'utf8').replaceAll('__PIXIFORM_SIZE_KB__', String(sizeKb)).replaceAll('__PIXIFORM_VERSION__', pkg.version));
 copyFileSync(new URL('../LICENSE', import.meta.url), out('LICENSE'));
 // The Agent Skill for AI coding assistants (node_modules/pixiformui/skills/pixiformui/SKILL.md).
 cpSync(new URL('../skills', import.meta.url), out('skills'), { recursive: true });

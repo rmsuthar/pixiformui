@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **`create-pixiformui` with pnpm, Yarn or Bun:** the starter prints the install and dev commands for the package
+  manager that ran it (`pnpm create pixiformui`, `yarn create`, `bun create`), and new apps' READMEs list them.
+- **Docs:** install commands for pnpm, Yarn and Bun; the CDN example and bundle size were out of date (the npm README
+  now fills in the current version when it's built).
+
 ## 0.1.20
 
 - **Playground:** "Add a field" inserts a field with any validation preset (PAN, Aadhaar, SSN, postcodes, IBAN and

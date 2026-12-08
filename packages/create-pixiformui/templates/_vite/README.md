@@ -8,6 +8,8 @@ npm run dev                 # http://localhost:5173 (app + API, hot reload)
 npm run build && npm start  # production: http://localhost:3000
 ```
 
+pnpm, Yarn and Bun work too: `pnpm install` then `pnpm dev`, `yarn` then `yarn dev`, or `bun install` then `bun run dev`.
+
 ## What's in the demo
 
 - **Conditional fields:** the phone field appears for "Contact me by: Phone", and the whole Company group for

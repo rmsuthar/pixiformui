@@ -23,7 +23,7 @@ wipeable memory, not in the page DOM. Browser extensions, session-replay scripts
 ## Install
 
 ```bash
-npm install pixiformui
+npm install pixiformui    # or: pnpm add · yarn add · bun add pixiformui
 ```
 
 ## Quick start
@@ -50,7 +50,7 @@ form.on('success', (e) => console.log(e.result.message));
 ### Plain HTML
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/pixiformui@0.1.1/pixiformui.standalone.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/pixiformui@__PIXIFORM_VERSION__/pixiformui.standalone.js"></script>
 <pixi-form id="contact"></pixi-form>
 <script type="module">
   document.getElementById('contact').config = {

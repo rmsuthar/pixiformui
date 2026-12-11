@@ -198,6 +198,13 @@ export interface PixiFormConfig {
   card?: boolean;
   /** Transparent canvas so the host page shows through. Default true in 'auto' layout. */
   transparent?: boolean;
+  /**
+   * Highest canvas pixel density (1–3). The canvas stores 4 bytes per pixel, so density sets its memory: at 2 a form
+   * uses 4× the pixel memory of 1. Unset: up to 2 when the form loads and up to 3 after the browser is zoomed in (text
+   * stays sharp at any zoom). Set e.g. 1.5 to save about 44% on Retina screens (text is slightly softer), or 1 for the
+   * least memory; the cap then applies at every zoom level.
+   */
+  maxPixelRatio?: number;
   /** Cover the form when the window loses focus. Default true. */
   privacyScreen?: boolean;
   /** Show toasts for success/failure messages. Default true. */
@@ -268,6 +275,13 @@ export interface PixiFormHandle {
   popIn(): void;
   readonly poppedOut: boolean;
   destroy(): void;
+}
+
+/** `maxPixelRatio` checked and kept within 1–3 (undefined: the defaults, 2 on load and 3 after zooming). */
+function pixelRatioCap(v: number | undefined): number | undefined {
+  if (v === undefined) return undefined;
+  if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error('maxPixelRatio must be a number from 1 to 3.');
+  return Math.min(3, Math.max(1, v));
 }
 
 // ------------------------------------------------------------------ theme resolution
@@ -354,6 +368,7 @@ async function mountInner(
   const currentMode = (): 'light' | 'dark' => (modeSetting === 'auto' ? (mq.matches ? 'dark' : 'light') : modeSetting);
   let theme = resolveTheme(themeInput, currentMode());
   const transparent = config.transparent ?? autoHeight;
+  const maxPixelRatio = pixelRatioCap(config.maxPixelRatio);
 
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   const app = new Application();
@@ -366,7 +381,7 @@ async function mountInner(
     backgroundAlpha: transparent ? 0 : 1,
     antialias: true,
     autoDensity: true,
-    resolution: Math.min(window.devicePixelRatio || 1, 2),
+    resolution: Math.min(window.devicePixelRatio || 1, maxPixelRatio ?? 2),
   });
   app.renderer.background.alpha = transparent ? 0 : 1;
   const canvas = app.canvas;
@@ -387,6 +402,7 @@ async function mountInner(
     theme,
     host,
     fitVisualViewport: !autoHeight,
+    maxPixelRatio,
     a11y: { label: config.title, ...(config.a11y ?? {}) },
   });
   app.stage.addChild(ui);

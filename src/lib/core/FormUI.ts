@@ -21,6 +21,8 @@ export interface FormUIOptions {
   fitVisualViewport?: boolean;
   /** Accessibility preferences (system settings are followed by default). */
   a11y?: A11yOptions;
+  /** Highest canvas pixel density after a zoom change (default 3, so zoomed text stays sharp). */
+  maxPixelRatio?: number;
 }
 
 /**
@@ -45,6 +47,7 @@ export class FormUI extends Container {
   private prefs: ActivePrefs;
   private readonly unwatchPrefs: () => void;
   private dprQuery: MediaQueryList | null = null;
+  private readonly maxPixelRatio: number;
   private readonly startGuard: HTMLElement;
   private readonly endGuard: HTMLElement;
   /** Hidden DOM outline for screen readers (null when `a11y.outline` is false). */
@@ -56,6 +59,7 @@ export class FormUI extends Container {
   constructor(app: Application, opts: FormUIOptions = {}) {
     super();
     this.app = app;
+    this.maxPixelRatio = opts.maxPixelRatio ?? 3;
     this.a11yOpts = { ...(opts.a11y ?? {}) };
     this.prefs = readPrefs(this.a11yOpts);
     this.baseTheme = createTheme(opts.theme ?? lightTheme, opts.themeOverrides);
@@ -214,7 +218,7 @@ export class FormUI extends Container {
   }
 
   private onZoom = (): void => {
-    const r = Math.min(window.devicePixelRatio || 1, 3);
+    const r = Math.min(window.devicePixelRatio || 1, this.maxPixelRatio);
     if (r === this.app.resolution) return;
     this.app.setResolution(r);
     this.watchZoom();

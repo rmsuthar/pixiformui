@@ -1972,6 +1972,7 @@ Fields with the same `row` key sit side by side and stack below 520 px.
 | `layout` | `'auto'` | `'auto'`: the host takes the form's height and the page scrolls natively (`touch-action: pan-y`). Forms taller than about two screens use a canvas "window" that follows the page scroll, so any length stays within mobile canvas limits. `'fill'`: the canvas fills the host and scrolls internally, so give the host a height. |
 | `transparent` | `true` in `auto` | The page background shows through around the card. |
 | `card` | `true` | Rounded surface behind the form. |
+| `maxPixelRatio` | — | Highest canvas pixel density, 1–3. The canvas holds 4 bytes per pixel, so this sets its memory. Unset: up to 2 when the form loads and up to 3 after the browser is zoomed in, so text is sharp at any zoom. `1.5` uses about 44% less canvas memory on Retina screens, with slightly softer text; `1` uses the least. When set, it caps every zoom level too. |
 | `privacyScreen` | `true` | Covers the form when the window loses focus. |
 | `popout` | `false` | `true` adds a button at the form's top-right corner that opens it in a larger dialog over the page and puts it back, keeping everything typed ([below](#pop-out-a-larger-view-without-losing-anything)). `{ label }` names the dialog for screen readers (default: the title). |
 | `toasts` | `true` | Built-in success/failure toasts. Set `false` to show messages in your own UI via events. |

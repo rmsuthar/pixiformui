@@ -80,6 +80,7 @@ from code.
 | `theme`, `mode` | Preset accent (`'indigo'`, `'teal'`, `'rose'`, `'amber'`, `'violet'`, `'slate'`), palette or full theme; `'auto' \| 'light' \| 'dark'`. |
 | `layout` | `'auto'` (page scrolls, default) or `'fill'` (fills a sized host). |
 | `maxWidth`, `card`, `transparent` | Width (default 640), card behind the form, transparent canvas. |
+| `maxPixelRatio` | Highest canvas pixel density, 1–3 (default: 2 on load, 3 when zoomed). `1.5` saves about 44% canvas memory on Retina screens; text is slightly softer. |
 | `privacyScreen` | Cover the form when the window loses focus (default true). |
 | `toasts` | Show success and failure toasts (default true). |
 | `popout` | Corner button that opens the form in a dialog and back, keeping everything. |

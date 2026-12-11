@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **`maxPixelRatio`:** caps the canvas pixel density (1–3) to save memory. The canvas holds 4 bytes per pixel, so on a
+  Retina screen `maxPixelRatio: 1.5` uses about 44% less canvas memory (a sign-in form: 3.3 MB → 1.9 MB) with slightly
+  softer text, and `1` uses 75% less. Unset, nothing changes: up to 2 on load and up to 3 after zooming in.
+
 ## 0.1.21
 
 - **`create-pixiformui` with pnpm, Yarn or Bun:** the starter prints the install and dev commands for the package

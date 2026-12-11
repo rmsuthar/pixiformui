@@ -16,6 +16,33 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist-site');
 const today = new Date().toISOString().slice(0, 10);
 
+/** Dates from git history (YYYY-MM-DD), so dateModified and sitemap lastmod change only when a page's source does. */
+const gitDate = (file, first = false) => {
+  try {
+    const out = execSync(`git log ${first ? '--diff-filter=A --follow ' : '-1 '}--format=%cs -- "${file}"`, { cwd: root, encoding: 'utf8' }).trim().split('\n');
+    return (first ? out[out.length - 1] : out[0]) || today;
+  } catch {
+    return today; // not a git checkout (e.g. a tarball build)
+  }
+};
+
+// Linked-data entities shared by every page (schema.org, by @id), so search engines see one publisher, one site and
+// one product rather than a loose copy per page.
+const ORG_ID = `${SITE}/#organization`;
+const WEBSITE_ID = `${SITE}/#website`;
+const SOFTWARE_ID = `${SITE}/#software`;
+const ORG = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'PixiFormUI',
+  url: `${SITE}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png`, width: 512, height: 512 },
+  sameAs: ['https://github.com/rmsuthar/pixiformui', 'https://www.npmjs.com/package/pixiformui'],
+};
+/** A reference to the product that still names it, for pages that don't carry the full SoftwareApplication. */
+const SOFTWARE_REF = { '@type': 'SoftwareApplication', '@id': SOFTWARE_ID, name: 'PixiFormUI', url: `${SITE}/` };
+const WEBSITE = { '@type': 'WebSite', '@id': WEBSITE_ID, name: 'PixiFormUI', url: `${SITE}/`, inLanguage: 'en', publisher: { '@id': ORG_ID } };
+
 execSync('npx vite build --config vite.site.config.ts', { cwd: root, stdio: 'inherit' });
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -88,7 +115,7 @@ const CHAPTER_DESCRIPTIONS = {
   "autofill-and-passkeys": "Opt-in browser autofill and password managers for PixiFormUI fields, plus passkey (WebAuthn) sign-up and sign-in with server verification.",
   "events-and-loading": "PixiFormUI events: load lifecycle, change, dirty, validate and cancelable beforesubmit, plus lazy loading with a placeholder state."
 };
-/** @type {{ url: string, title: string, nav: string, description: string, html: string, toc: {id:string,text:string}[], kind: 'article'|'index', prev?: any, next?: any, crumbs: {name:string,url:string}[] }[]} */
+/** @type {{ url: string, title: string, nav: string, description: string, html: string, toc: {id:string,text:string}[], kind: 'article'|'index'|'legal', src?: string, parts?: {name:string,url:string}[], prev?: any, next?: any, crumbs: {name:string,url:string}[] }[]} */
 const pages = [];
 /** heading id → page url (for cross-page #anchor links) */
 const anchorPage = new Map();
@@ -193,6 +220,8 @@ function buildGuide() {
     html: `${introHtml}\n<h2 id="chapters">Chapters</h2>\n<ol class="chapter-list">${list}</ol>`,
     toc: [],
     kind: 'index',
+    src: 'docs/DEVELOPER_GUIDE.md',
+    parts: chapters.map((c) => ({ name: strip(renderer(ids, '', null).parseInline(c.name)), url: c.url })),
     crumbs: [{ name: 'Docs', url: '/docs/' }, { name: 'Developer guide', url: '/docs/guide/' }],
   });
 
@@ -214,6 +243,7 @@ function buildGuide() {
       html,
       toc,
       kind: 'article',
+      src: 'docs/DEVELOPER_GUIDE.md',
       prev: chapters[i - 1] ? { url: chapters[i - 1].url, name: strip(renderer(ids, '', null).parseInline(chapters[i - 1].name)) } : null,
       next: chapters[i + 1] ? { url: chapters[i + 1].url, name: strip(renderer(ids, '', null).parseInline(chapters[i + 1].name)) } : null,
       crumbs: [{ name: 'Docs', url: '/docs/' }, { name: 'Developer guide', url: '/docs/guide/' }, { name: nameText, url: ch.url }],
@@ -240,7 +270,8 @@ function buildSingle(src, url, nav, title, opts = {}) {
       description: describeTokens(tokens.filter((t) => !(t.type === 'heading' && t.depth === 1)), marked, nav),
       html,
       toc: h2toc.length ? h2toc : toc,
-      kind: 'article',
+      kind: opts.kind ?? 'article',
+      src,
       crumbs: opts.crumbs ?? [{ name: 'Docs', url: '/docs/' }, { name: nav, url }],
     });
   };
@@ -249,8 +280,8 @@ function buildSingle(src, url, nav, title, opts = {}) {
 const chapters = buildGuide();
 const encryption = buildSingle('docs/ENCRYPTION.md', '/docs/encryption/', 'Encryption (PFE1)', 'PFE1 Encryption Spec: Encrypted Password Fields · PixiFormUI');
 const rendererDoc = buildSingle('docs/RENDERER.md', '/docs/renderer/', 'Renderer', 'Canvas 2D renderer · PixiFormUI');
-const privacyDoc = buildSingle('docs/PRIVACY.md', '/privacy/', 'Privacy policy', 'Privacy policy · PixiFormUI and PixiForm Cloud', { raw: true, crumbs: [{ name: 'Privacy policy', url: '/privacy/' }] });
-const termsDoc = buildSingle('docs/TERMS.md', '/terms/', 'Terms of service', 'Terms of service · PixiForm Cloud', { raw: true, crumbs: [{ name: 'Terms of service', url: '/terms/' }] });
+const privacyDoc = buildSingle('docs/PRIVACY.md', '/privacy/', 'Privacy policy', 'Privacy policy · PixiFormUI and PixiForm Cloud', { raw: true, kind: 'legal', crumbs: [{ name: 'Privacy policy', url: '/privacy/' }] });
+const termsDoc = buildSingle('docs/TERMS.md', '/terms/', 'Terms of service', 'Terms of service · PixiForm Cloud', { raw: true, kind: 'legal', crumbs: [{ name: 'Terms of service', url: '/terms/' }] });
 encryption();
 rendererDoc();
 privacyDoc();
@@ -349,6 +380,7 @@ ${olderHtml}
     { id: 'licence', text: 'Licence and support' },
   ],
   kind: 'article',
+  src: 'package.json', // the page changes with each version
   crumbs: [{ name: 'Docs', url: '/docs/' }, { name: 'Install', url: '/docs/install/' }],
 });
 console.log(`install page + /v/${version}/ downloads`);
@@ -356,7 +388,150 @@ console.log(`install page + /v/${version}/ downloads`);
 for (const f of ['index.html', '404.html', 'playground/index.html', 'pro/index.html', 'exam/index.html']) {
   const file = join(out, f);
   // The size quoted on the home page is measured from the standalone bundle on every build.
-  writeFileSync(file, readFileSync(file, 'utf8').replaceAll('__PIXIFORM_VERSION__', version).replaceAll('__PIXIFORM_SIZE_KB__', String(standalone.kb)));
+  let html = readFileSync(file, 'utf8').replaceAll('__PIXIFORM_VERSION__', version).replaceAll('__PIXIFORM_SIZE_KB__', String(standalone.kb));
+  const ld = staticJsonLd(f, html);
+  if (ld) html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld);
+  writeFileSync(file, html);
+}
+
+/** JSON-LD for the Vite-built pages, from the shared entities. The home page keeps its hand-written FAQ. */
+function staticJsonLd(f, html) {
+  const urlPath = { 'index.html': '/', 'playground/index.html': '/playground/', 'pro/index.html': '/pro/', 'exam/index.html': '/exam/' }[f];
+  if (!urlPath) return null;
+  const url = SITE + urlPath;
+  const title = strip(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? 'PixiFormUI');
+  const description = strip(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+  const src = { '/': 'site/index.html', '/playground/': 'site/playground', '/pro/': 'site/pro', '/exam/': 'site/exam' }[urlPath];
+  const free = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
+  const crumbName = { '/playground/': 'Playground', '/pro/': 'Pro & Cloud', '/exam/': 'Exam demo' }[urlPath];
+  const graph = [ORG, WEBSITE];
+  const page = {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    dateModified: gitDate(src),
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-image.png`, width: 1200, height: 630 },
+  };
+  if (crumbName) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: crumbName, item: url },
+      ],
+    });
+    page.breadcrumb = { '@id': `${url}#breadcrumb` };
+  }
+  if (urlPath === '/') {
+    graph.push({ ...page, about: { '@id': SOFTWARE_ID }, mainEntity: { '@id': SOFTWARE_ID } });
+    graph.push({
+      '@type': 'SoftwareApplication',
+      '@id': SOFTWARE_ID,
+      name: 'PixiFormUI',
+      alternateName: 'pixiformui',
+      applicationCategory: 'DeveloperApplication',
+      applicationSubCategory: 'JavaScript form library',
+      operatingSystem: 'Any (web browser)',
+      url: `${SITE}/`,
+      description,
+      image: `${SITE}/og-image.png`,
+      screenshot: `${SITE}/og-image.png`,
+      softwareVersion: version,
+      ...(npmTimes[version] ? { dateModified: npmTimes[version].slice(0, 10) } : {}),
+      ...(npmTimes.created ? { datePublished: npmTimes.created.slice(0, 10) } : {}),
+      offers: free,
+      isAccessibleForFree: true,
+      license: 'https://opensource.org/licenses/MIT',
+      downloadUrl: 'https://www.npmjs.com/package/pixiformui',
+      installUrl: `${SITE}/docs/install/`,
+      releaseNotes: `${SITE}/releases/`,
+      softwareHelp: { '@type': 'CreativeWork', url: `${SITE}/docs/guide/` },
+      fileSize: `${standalone.kb} KB (gzipped, standalone bundle)`,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      sameAs: ['https://www.npmjs.com/package/pixiformui', 'https://github.com/rmsuthar/pixiformui'],
+      featureList: [
+        'Canvas-rendered fields: typed values never enter the DOM',
+        'End-to-end encrypted password fields (ECDH P-256, AES-256-GCM), decrypted in Node.js, Python, Go, C#, Ruby, PHP and Java',
+        'Shared validation rules for browser, server and AI agents',
+        '32 validation presets with check digits: Aadhaar, PAN, GSTIN, IFSC, SSN, IBAN, card numbers, postcodes',
+        'Phone numbers checked per country, with a mobile-only option',
+        'Multi-step forms, conditional fields, encrypted file uploads and translation',
+        'Screen-reader outline, high contrast, reduced motion and zoom',
+        'Privacy-safe analytics adapters',
+        'Bot and duplicate-submission protection',
+        'Web component, React, Next.js and Angular integration',
+        'MCP server and Agent Skill for AI assistants',
+      ],
+    });
+    graph.push({
+      '@type': 'SoftwareSourceCode',
+      '@id': `${SITE}/#source`,
+      name: 'PixiFormUI source code',
+      codeRepository: 'https://github.com/rmsuthar/pixiformui',
+      programmingLanguage: ['TypeScript', 'JavaScript'],
+      runtimePlatform: 'Web browser, Node.js',
+      license: 'https://opensource.org/licenses/MIT',
+      targetProduct: { '@id': SOFTWARE_ID },
+      author: { '@id': ORG_ID },
+    });
+    // Keep the FAQ written in the page (its answers match the visible FAQ section).
+    const old = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    const faq = old ? (JSON.parse(old)['@graph'] ?? []).find((x) => x['@type'] === 'FAQPage') : null;
+    if (faq) graph.push({ ...faq, '@id': `${url}#faq`, isPartOf: { '@id': WEBSITE_ID } });
+  } else if (urlPath === '/playground/') {
+    graph.push({ ...page, mainEntity: { '@id': `${url}#app` } });
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      name: 'PixiFormUI Playground',
+      url,
+      description,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (web browser)',
+      browserRequirements: 'Requires JavaScript and Canvas 2D',
+      offers: free,
+      isAccessibleForFree: true,
+      publisher: { '@id': ORG_ID },
+      isBasedOn: SOFTWARE_REF,
+    });
+  } else if (urlPath === '/exam/') {
+    graph.push({ ...page, mainEntity: { '@id': `${url}#app` } });
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      name: 'PixiFormUI exam demo',
+      url,
+      description,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Any (web browser)',
+      offers: free,
+      isAccessibleForFree: true,
+      publisher: { '@id': ORG_ID },
+      isBasedOn: SOFTWARE_REF,
+    });
+  } else if (urlPath === '/pro/') {
+    const cloud = 'https://cloud.pixiformui.lets.gen.in/';
+    graph.push({ ...page, about: [{ '@id': `${cloud}#app` }, SOFTWARE_REF] });
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${cloud}#app`,
+      name: 'PixiForm Cloud',
+      url: cloud,
+      description: 'Hosted, end-to-end encrypted form backend for PixiFormUI: encrypted submissions only you can decrypt, server-checked bot and duplicate protection, webhooks, email alerts and an inbox with exports.',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any (web browser)',
+      // Only the free plan is on sale today; paid plans are announced as "coming soon".
+      offers: { ...free, name: 'Free plan', description: '100 encrypted submissions a month, no card needed', url: cloud },
+      publisher: { '@id': ORG_ID },
+    });
+  }
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
 
 // ------------------------------------------------------------------ release notes (from CHANGELOG.md)
@@ -406,6 +581,7 @@ ${r.html}
   .join('\n')}`,
   toc: releases.map((r) => ({ id: r.id, text: r.version })),
   kind: 'article',
+  src: 'CHANGELOG.md',
   crumbs: [{ name: 'Release notes', url: '/releases/' }],
 });
 
@@ -423,6 +599,13 @@ pages.push({
 </ul>`,
   toc: [],
   kind: 'index',
+  src: 'docs/DEVELOPER_GUIDE.md', // the page lists the guide's chapter count
+  parts: [
+    { name: 'Install', url: '/docs/install/' },
+    { name: 'Developer guide', url: '/docs/guide/' },
+    { name: 'Encryption spec (PFE1)', url: '/docs/encryption/' },
+    { name: 'Renderer', url: '/docs/renderer/' },
+  ],
   crumbs: [{ name: 'Docs', url: '/docs/' }],
 });
 
@@ -456,23 +639,53 @@ function sidebar(current) {
 }
 
 function jsonLd(p) {
+  const url = SITE + p.url;
   const crumbs = {
     '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
     itemListElement: [{ name: 'Home', url: '/' }, ...p.crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + c.url })),
   };
-  const graph = [crumbs];
+  const page = {
+    '@id': `${url}#webpage`,
+    url,
+    name: p.title,
+    description: p.description,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+    ...(p.src ? { datePublished: gitDate(p.src, true), dateModified: gitDate(p.src) } : {}),
+  };
+  const graph = [ORG, WEBSITE, crumbs];
   if (p.kind === 'article') {
+    graph.push({ '@type': 'WebPage', ...page, mainEntity: { '@id': `${url}#article` } });
     graph.push({
       '@type': 'TechArticle',
+      '@id': `${url}#article`,
       headline: p.nav,
       description: p.description,
-      url: SITE + p.url,
+      url,
+      mainEntityOfPage: { '@id': `${url}#webpage` },
       inLanguage: 'en',
-      dateModified: today,
+      ...(p.src ? { datePublished: gitDate(p.src, true), dateModified: gitDate(p.src) } : {}),
       image: `${SITE}/og-image.png`,
-      isPartOf: { '@type': 'WebSite', name: 'PixiFormUI', url: `${SITE}/` },
-      about: { '@type': 'SoftwareApplication', name: 'PixiFormUI' },
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      isPartOf: { '@id': WEBSITE_ID },
+      about: SOFTWARE_REF,
     });
+  } else if (p.kind === 'index') {
+    // A table of contents: the pages it lists, in order.
+    graph.push({
+      '@type': 'CollectionPage',
+      ...page,
+      about: SOFTWARE_REF,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: (p.parts ?? []).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: SITE + x.url })),
+      },
+    });
+  } else {
+    graph.push({ '@type': 'WebPage', ...page, publisher: { '@id': ORG_ID } }); // legal pages
   }
   // A data block, not executed, so the strict CSP (no inline scripts) still applies to real scripts.
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
@@ -617,12 +830,14 @@ writeFileSync(
 );
 
 // ------------------------------------------------------------------ sitemap + robots
+const STATIC_SRC = { '/': 'site/index.html', '/playground/': 'site/playground', '/pro/': 'site/pro', '/exam/': 'site/exam' };
+const lastmod = Object.fromEntries([...Object.entries(STATIC_SRC).map(([u, f]) => [u, gitDate(f)]), ...pages.map((p) => [p.url, p.src ? gitDate(p.src) : today])]);
 const urls = ['/', '/playground/', '/pro/', '/exam/', ...pages.map((p) => p.url)];
 writeFileSync(
   join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.split('/').length > 4 ? '0.6' : '0.8'}</priority></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod[u] ?? today}</lastmod><priority>${u === '/' ? '1.0' : u.split('/').length > 4 ? '0.6' : '0.8'}</priority></url>`).join('\n')}
 </urlset>
 `,
 );

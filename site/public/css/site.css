@@ -17,6 +17,7 @@
   --radius: 14px;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --headline-end: #9333ea;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -34,6 +35,7 @@
     --code-bg: #0a0d14;
     --inline-code: #222838;
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 30px rgb(0 0 0 / 35%);
+    --headline-end: #c084fc;
     color-scheme: dark;
   }
 }
@@ -51,6 +53,7 @@
   --code-bg: #0a0d14;
   --inline-code: #222838;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 30px rgb(0 0 0 / 35%);
+  --headline-end: #c084fc;
   color-scheme: dark;
 }
 
@@ -221,6 +224,21 @@ h1 {
   letter-spacing: -0.025em;
   margin: 0 0 18px;
   text-wrap: balance;
+}
+/* Home headline: the text colour shading into the accent and violet. */
+.hero h1 {
+  background: linear-gradient(115deg, var(--text) 10%, var(--accent) 55%, var(--headline-end) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .hero h1 {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
 }
 .lead {
   font-size: 18px;

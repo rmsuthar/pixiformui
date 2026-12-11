@@ -101,31 +101,37 @@
       <section id="features" class="section">
         <div class="wrap">
           <h2>Everything a sensitive form needs</h2>
-          <p class="section-lead">Security, accessibility and integration features you'd otherwise assemble from a dozen packages.</p>
+          <p class="section-lead">Security, validation, accessibility and integration you'd otherwise assemble from a dozen packages, in one dependency-free library.</p>
           <div class="grid">
             <article class="card">
               <span class="ico" aria-hidden="true">◧</span>
               <h3>Values never touch the DOM</h3>
-              <p>Controls are painted on a canvas. A single hidden input relays keystrokes and is reset after every one, and only trusted events are accepted.</p>
+              <p>Controls are painted on a canvas. A single hidden input relays keystrokes and is reset after every one, only trusted events are accepted, and secrets are wiped from memory after use.</p>
               <a class="more" href="/docs/guide/security-model/">Security model →</a>
             </article>
             <article class="card">
-              <span class="ico" aria-hidden="true">📝</span>
-              <h3>Exams, quizzes and multi-step forms</h3>
-              <p>One question per screen with a countdown, a question navigator and mark for review. Questions are drawn on the canvas, and the answer key stays on your server.</p>
-              <a class="more" href="/exam/">Try the exam demo →</a>
+              <span class="ico" aria-hidden="true">🔐</span>
+              <h3>Encrypted passwords and files</h3>
+              <p>Passwords and uploaded files are encrypted in the browser (ECDH P-256, AES-256-GCM), bound to a single-use challenge. Decryptors for Node, Python, Go, C#, Ruby, PHP and Java.</p>
+              <a class="more" href="/docs/encryption/">Encryption spec →</a>
             </article>
             <article class="card">
-              <span class="ico" aria-hidden="true">🔐</span>
-              <h3>End-to-end encrypted passwords</h3>
-              <p>ECDH P-256, HKDF and AES-256-GCM, bound to a single-use challenge and the field name. Decryptors for Node, Python, Go, C#, Ruby, PHP and Java.</p>
-              <a class="more" href="/docs/encryption/">Encryption spec →</a>
+              <span class="ico" aria-hidden="true">🪪</span>
+              <h3>Validation presets with check digits</h3>
+              <p>One line, <code>preset: 'in.pan'</code>, gives a field the right keyboard, length and checks. 32 presets: Aadhaar, PAN, GSTIN, SSN, IBAN, card numbers, postcodes, plus phone numbers per country.</p>
+              <a class="more" href="/docs/guide/validation/#75-preset-validations-email-aadhaar-pan-ssn-postcodes-cards">Preset validations →</a>
             </article>
             <article class="card">
               <span class="ico" aria-hidden="true">⚖︎</span>
               <h3>One set of rules</h3>
-              <p>The same rule file validates in the browser, on your server and in AI-agent tools, with JSON Schema generated from it. No drift.</p>
+              <p>The same rule file validates in the browser, on your server and in AI-agent tools, with JSON Schema generated from it. Skipping the browser check gets around nothing.</p>
               <a class="more" href="/docs/guide/shared-rules/">Shared rules →</a>
+            </article>
+            <article class="card">
+              <span class="ico" aria-hidden="true">🛡️</span>
+              <h3>Bots and duplicates stopped</h3>
+              <p>Invisible proof-of-work checked by your server, a timing check, optional Turnstile or hCaptcha, a slide-to-the-mark human check, and idempotency keys so a double click never submits twice.</p>
+              <a class="more" href="/docs/guide/protecting-forms-from-bots/">Bot protection →</a>
             </article>
             <article class="card">
               <span class="ico" aria-hidden="true">♿︎</span>
@@ -134,10 +140,16 @@
               <a class="more" href="/docs/guide/accessibility/">Accessibility →</a>
             </article>
             <article class="card">
-              <span class="ico" aria-hidden="true">🎨</span>
-              <h3>Fully themeable</h3>
-              <p>Describe a palette (theme, text and accent colours) and every token is derived, with contrast checks. Six presets, light and dark.</p>
-              <a class="more" href="/docs/guide/styling-and-theming/">Theming →</a>
+              <span class="ico" aria-hidden="true">📱</span>
+              <h3>Mobile first</h3>
+              <p>Native keyboards, SMS code autofill, touch scrolling with momentum, and fields that stay visible above the on-screen keyboard.</p>
+              <a class="more" href="/docs/guide/mobile/">Mobile →</a>
+            </article>
+            <article class="card">
+              <span class="ico" aria-hidden="true">📝</span>
+              <h3>Multi-step forms and exams</h3>
+              <p>Wizards with a progress bar and steps that appear only when they apply. Exams with a countdown, a question navigator and mark for review, while the answer key stays on your server.</p>
+              <a class="more" href="/exam/">Try the exam demo →</a>
             </article>
             <article class="card">
               <span class="ico" aria-hidden="true">📊</span>
@@ -147,20 +159,20 @@
             </article>
             <article class="card">
               <span class="ico" aria-hidden="true">🤖</span>
-              <h3>Ready for AI agents</h3>
-              <p>An MCP server lets assistants validate and prefill a registration. The person sets the password themselves via a single-use link.</p>
+              <h3>Ready for AI</h3>
+              <p>An MCP server lets assistants validate and prefill a form while the person sets the password, and an Agent Skill teaches coding assistants the library.</p>
               <a class="more" href="/docs/guide/serialization-ajax-and-mcp/">MCP →</a>
             </article>
             <article class="card">
-              <span class="ico" aria-hidden="true">📱</span>
-              <h3>Mobile first</h3>
-              <p>Native keyboards, SMS code autofill, touch scrolling with momentum, and fields that stay visible above the on-screen keyboard.</p>
-              <a class="more" href="/docs/guide/mobile/">Mobile →</a>
+              <span class="ico" aria-hidden="true">🎨</span>
+              <h3>Fully themeable</h3>
+              <p>Describe a palette (theme, text and accent colours) and every token is derived, with contrast checks. Six presets, light and dark.</p>
+              <a class="more" href="/docs/guide/styling-and-theming/">Theming →</a>
             </article>
             <article class="card">
               <span class="ico" aria-hidden="true">🧩</span>
               <h3>Works anywhere</h3>
-              <p>A <code>&lt;pixi-form&gt;</code> web component for plain HTML, wrappers for React and Angular, and a config-only API for everything else.</p>
+              <p>A <code>&lt;pixi-form&gt;</code> web component for plain HTML, React, Next.js (with server-side rendering) and Angular, and a starter app for npm, pnpm, Yarn or Bun.</p>
               <a class="more" href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/">Embedding guide →</a>
             </article>
           </div>

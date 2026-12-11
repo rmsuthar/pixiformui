@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.22
 
 - **`maxPixelRatio`:** caps the canvas pixel density (1–3) to save memory. The canvas holds 4 bytes per pixel, so on a
   Retina screen `maxPixelRatio: 1.5` uses about 44% less canvas memory (a sign-in form: 3.3 MB → 1.9 MB) with slightly

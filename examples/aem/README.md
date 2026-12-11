@@ -15,7 +15,7 @@ ui.config/   OSGi configuration (publish), with the key and secret taken from Cl
 
 ## Install
 
-1. **Library:** `cd ui.frontend && npm install pixiformui@^0.1.21` (presets need 0.1.18 or later). Then add
+1. **Library:** `cd ui.frontend && npm install pixiformui@^0.1.22` (presets need 0.1.18 or later). Then add
    `import '../components/pixiform/pixiform';` to `ui.frontend/src/main/webpack/site/main.ts`, so it is part of
    `clientlib-site`.
 2. **Component and Java:** copy `ui.apps`, `core` and `ui.config`. If your project uses other names, rename

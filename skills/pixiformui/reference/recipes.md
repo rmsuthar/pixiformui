@@ -137,25 +137,49 @@ Only the form's own texts are sent, never answers. On failure or after 4 s the o
 
 ## React
 
-Copy `examples/react/src/PixiForm.tsx` from the repository, or:
+Use the published `pixiformui/react` entrypoint (`PixiForm` and `usePixiForm`, `'use client'` built in):
 
 ```tsx
-import { useEffect, useRef } from 'react';
-import { mountPixiForm, type PixiFormConfig, type PixiFormHandle } from 'pixiformui';
+import { useMemo, useRef } from 'react';
+import type { PixiFormConfig, PixiFormHandle } from 'pixiformui';
+import { PixiForm } from 'pixiformui/react';
 
-export function PixiForm({ config }: { config: PixiFormConfig }) {   // memoise config: a new object rebuilds
-  const host = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let cancelled = false;
-    let handle: PixiFormHandle | null = null;
-    mountPixiForm(host.current!, config).then((h) => (cancelled ? h.destroy() : (handle = h)));
-    return () => { cancelled = true; handle?.destroy(); };           // safe under StrictMode
-  }, [config]);
-  return <div ref={host} />;
+export function SignupForm({ accent }: { accent: 'indigo' | 'teal' }) {
+  const handle = useRef<PixiFormHandle | null>(null);
+  const config = useMemo<PixiFormConfig>(() => ({ // memoise config: a new object rebuilds
+    fields: [{ type: 'email', name: 'email', label: 'Email', required: true }],
+    onSubmit: async (values) => save(values),
+  }), []);
+
+  return <PixiForm config={config} theme={accent} onReady={(h) => (handle.current = h)} />;
 }
 ```
 
 Keep form values out of React state; read them in `onSubmit` or with `handle.values()`.
+
+## Signature pad
+
+```ts
+import { mountPixiForm } from 'pixiformui';
+import { signatureField } from 'pixiformui/signature';
+
+mountPixiForm(host, {
+  fields: [signatureField({ name: 'signature', label: 'Signature', required: true, format: 'svg' })],
+  onSubmit: async (values) => save(values), // SVG string (or data URL / JSON strokes)
+});
+```
+
+## Encrypted drafts & locales
+
+```ts
+import { applyLocale } from 'pixiformui/locales';
+import { enableDraftAutosave } from 'pixiformui/drafts';
+
+const localized = applyLocale(config, 'es'); // built-in packs: en, es, fr, de, pt, hi, ja, zh
+const handle = await mountPixiForm(host, localized);
+// Restores any saved non-secret draft on mount, autosaves on changes, and clears on `success`.
+await enableDraftAutosave(handle, { storageKey: 'my-form', storage: localStorage });
+```
 
 ## Vue, Svelte, Angular
 

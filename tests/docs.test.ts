@@ -106,6 +106,8 @@ test('built site (when present) includes llms.txt, search-index.json and SRI int
   assert.ok(Array.isArray(searchIndex) && searchIndex.length >= 40);
   assert.ok(existsSync(join(distSite, 'docs/accessibility/index.html')), 'VPAT page built');
   assert.ok(existsSync(join(distSite, 'docs/stability/index.html')), 'Stability policy page built');
+  assert.ok(existsSync(join(distSite, 'docs/migrations/index.html')), 'Migration guides page built');
+  assert.ok(existsSync(join(distSite, 'docs/cookbook/index.html')), 'Cookbook page built');
   assert.ok(existsSync(join(distSite, 'js/control-playgrounds.js')), 'Per-control playground bundle built');
   const controlsHtml = readFileSync(join(distSite, 'docs/guide/controls-reference/index.html'), 'utf8');
   assert.ok(controlsHtml.includes('/js/control-playgrounds.js'), 'Controls reference loads live playground module');
@@ -113,9 +115,13 @@ test('built site (when present) includes llms.txt, search-index.json and SRI int
   assert.ok(releasesHtml.includes('class="release-metrics"') && releasesHtml.includes('class="chart-svg"'), 'Releases page includes bundle size chart');
 });
 
-test('VPAT and API stability policy docs exist and are indexed', () => {
+test('VPAT, stability, migration and cookbook docs exist', () => {
   const vpat = readFileSync(join(root, 'docs/VPAT.md'), 'utf8');
   assert.ok(vpat.includes('WCAG 2.2 Level A') && vpat.includes('WCAG 2.2 Level AA') && vpat.includes('Partially Supports'));
   const stability = readFileSync(join(root, 'docs/STABILITY.md'), 'utf8');
   assert.ok(stability.includes('Semantic Versioning') && stability.includes('Deprecation Policy') && stability.includes('PFE1'));
+  const migrations = readFileSync(join(root, 'docs/MIGRATIONS.md'), 'utf8');
+  assert.ok(migrations.includes('Formik') && migrations.includes('React Hook Form'));
+  const cookbook = readFileSync(join(root, 'docs/COOKBOOK.md'), 'utf8');
+  assert.ok(cookbook.includes('enableDraftAutosave') && cookbook.includes('signatureField'));
 });

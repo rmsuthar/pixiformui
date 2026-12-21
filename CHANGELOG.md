@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.24
+
+- **RTL layout support (`dir: 'ltr' | 'rtl' | 'auto'`):** Automatically detects `dir="rtl"` from the host element,
+  document, or computed styles (or accepts explicit `dir` / `handle.setDir()`), syncing `.pixiform-a11y[dir]` and
+  mirroring multi-column `Row`s, action buttons, labels, info icons, `FieldGroup` headers/chevrons, `Checkbox`,
+  `Switch`, `RadioGroup`, `Select`, `Slider`, `TextField` placeholders, and `SignaturePad` chrome.
+- **Migration guides & Cookbook:** Added side-by-side migrations from native HTML forms, Formik, and React Hook Form
+  ([`docs/MIGRATIONS.md`](docs/MIGRATIONS.md), `/docs/migrations/`) plus copy-paste recipes for passkeys, encrypted
+  files + signatures, encrypted draft autosave, and localized/translated forms ([`docs/COOKBOOK.md`](docs/COOKBOOK.md),
+  `/docs/cookbook/`), and refreshed Agent Skill recipes.
+- **Interactive docs & release metrics:** Added live per-control mini-playgrounds under Guide §5 (`/docs/guide/controls-reference/`)
+  and an SVG bundle size & metrics chart on `/releases/`.
+
 ## 0.1.23
 
 - **`pixiformui/react` (`PixiForm`, `usePixiForm`):** Published React component and hook with StrictMode mount cancellation,

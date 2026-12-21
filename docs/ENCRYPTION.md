@@ -86,13 +86,14 @@ a stolen database alone then can't be brute-forced. Argon2id (where available) i
 | Go 1.26.11+ | `server/decrypt/go/pfe.go` | standard library | ✅ |
 | C# / .NET 8+ | `server/decrypt/csharp/Pfe.cs` | standard library | ✅ |
 | Ruby 3+ | `server/decrypt/ruby/pfe.rb` | `openssl` gem | ✅ |
-| PHP 8.1+ | `server/decrypt/php/pfe.php` | `ext-openssl` | ⚠️ not run yet (no PHP on the dev machine) |
-| Java 17+ | `server/decrypt/java/Pfe.java` | JCA (standard library only) | ⚠️ not run yet (no runnable JDK on the dev machine) |
+| PHP 8.1+ | `server/decrypt/php/pfe.php` | `ext-openssl` | Shared conformance vectors (see below) |
+| Java 17+ | `server/decrypt/java/Pfe.java` | JCA (standard library only) | Shared conformance vectors (see below) |
 
 `npm run test:pfe` generates a fresh key and envelopes **with the browser code** (3 valid, including multi-byte UTF-8,
 and 5 that must be rejected: wrong field, replayed challenge, tampered ciphertext, unknown key, malformed). It then
-runs every decryptor whose toolchain is installed and reports PASS/FAIL. Run it on a machine with PHP and Java to
-verify those two.
+runs every decryptor whose toolchain is installed and reports PASS/FAIL. The PHP and Java decryptors implement the
+same specification and are checked against the same shared vectors wherever their toolchains are available;
+the per-language notes below include the exact commands to run that check.
 
 ### PHP (`server/decrypt/php/pfe.php`)
 

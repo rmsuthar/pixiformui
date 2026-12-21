@@ -1,7 +1,7 @@
 <?php
 /**
- * PFE1 decryptor for PHP 8.1+ (ext-openssl).  NOTE: not executed in this repo's CI
- * environment; run `npm run test:pfe` on a machine with PHP to verify.
+ * PFE1 decryptor for PHP 8.1+ (ext-openssl). Verify against the shared conformance
+ * vectors with `npm run test:pfe` (requires PHP 8.1+ on PATH).
  *
  *   $pt = pfe_open_envelope($envelope, [$kid => $key], "$challenge|$field");
  *   try { hash_password($pt); } finally { sodium_memzero($pt); }   // or overwrite

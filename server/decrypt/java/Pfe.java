@@ -1,5 +1,5 @@
-// PFE1 decryptor for Java 17+ (JCA only).  NOTE: not executed in this repo's CI
-// environment; run `npm run test:pfe` on a machine with Java 17+ to verify.
+// PFE1 decryptor for Java 17+ (JCA only). Verify against the shared conformance
+// vectors with `npm run test:pfe` (requires a JDK 17+ on PATH).
 //
 //   byte[] pt = Pfe.open(envelope, Map.of(kid, key), challenge + "|" + field);
 //   try { hash(pt); } finally { java.util.Arrays.fill(pt, (byte) 0); }

@@ -26,10 +26,11 @@ PixiFormUI follows **Semantic Versioning (`MAJOR.MINOR.PATCH`)**:
 | `pixiformui/standalone` (`<pixi-form>`) | **Stable candidate** | Custom element tag `<pixi-form>`, `.config`, `.handle`, and `pixiform-*` DOM events. |
 | `pixiformui/ssr` (`pixiformSkeleton`, `PIXIFORM_SKELETON_CSS`) | **Stable candidate** | SSR HTML string contract (specific CSS class internals `.pf-skel-*` are matched to `PIXIFORM_SKELETON_CSS`). |
 | `pixiformui/file`, `pixiformui/file/standalone` | **Stable candidate** | `FileInput`, `fileField()`, `sealFile()`, and `{ type: 'file' }` field config. |
-| `pixiformui/translate`, `pixiformui/locales` | **Stable candidate** | Chrome locale pack keys (`PixiFormLocalePack`), `applyLocale()`, `translateConfig()`. Missing keys in custom packs fall back cleanly. |
-| `pixiformui/drafts` | **Stable candidate** | Encrypted `localStorage` autosave (`enableDraftAutosave`, `sealDraftSnapshot`, `loadEncryptedDraft`). |
+| `pixiformui/translate` | **Stable candidate** | `translateConfig()`. Missing keys in custom packs fall back cleanly. |
+| `pixiformui/locales` | **Experimental** (until 1.0) | Chrome locale pack keys (`PixiFormLocalePack`), `applyLocale()`. Pack keys and wording may still change while the packs soak. |
+| `pixiformui/drafts` | **Experimental** (until 1.0) | Encrypted `localStorage` autosave (`enableDraftAutosave`, `sealDraftSnapshot`, `loadEncryptedDraft`). The `PFDR1` storage format stays readable, but options may still change. |
 | `pixiformui/react` | **Stable candidate** | `<PixiForm>` and `usePixiForm()` hook; supports React `>= 18`. |
-| `pixiformui/signature` | **Additive** | `SignaturePad`, `signatureField()`, `strokesToSvg()`, and `{ type: 'signature' }`. |
+| `pixiformui/signature` | **Experimental** (until 1.0) | `SignaturePad`, `signatureField()`, `strokesToSvg()`, and `{ type: 'signature' }`. Export shapes stay stable; control options may still change. |
 | `pixiformui/exam` | **Additive** | Timed exam UI (`examConfig`, step navigation, timer display). |
 | Scene-graph renderer primitives (`Application`, `Container`, `Graphics`, `Text`, etc.) | **Low-level public** | Publicly exported for building custom controls ([Renderer notes](/docs/renderer/)); minor internal canvas layout additions stay backwards-compatible. |
 | Internal / unexported files (`src/lib/core/*` private helpers, internal scene nodes) | **Internal** | Only exports exposed via `package.json` `"exports"` and top-level index files are covered by SemVer guarantees. |

@@ -99,6 +99,7 @@ function withDomStubs<T>(fn: () => T | Promise<T>): T | Promise<T> {
 function makeMockUI() {
   const listeners = new Map<string, Set<{ fn: (...a: unknown[]) => void; ctx: unknown }>>();
   const announcements: string[] = [];
+  const touch = { claims: 0, releases: 0 };
   const ui = {
     theme: lightTheme,
     focus: {
@@ -112,6 +113,10 @@ function makeMockUI() {
       sync() {},
     },
     tooltip: { isOpen: false, anchor: null, show() {}, hide() {}, toggle() {} },
+    ownTouch: () => {
+      touch.claims++;
+      return () => touch.releases++;
+    },
     announcer: { announce: (msg: string) => announcements.push(msg) },
     on(ev: string, fn: (...a: unknown[]) => void, ctx?: unknown) {
       let set = listeners.get(ev);
@@ -126,7 +131,7 @@ function makeMockUI() {
       }
     },
   };
-  return { ui, announcements };
+  return { ui, announcements, touch };
 }
 
 function ptrEvent(x: number, y: number, pointerId = 1): FederatedPointerEvent {
@@ -164,9 +169,11 @@ test('strokesToSvg and parseSignatureValue round-trip smoothly', () => {
 
 test('SignaturePad captures pointer drawing, undo, clear, keyboard shortcuts and validation', async () => {
   await withDomStubs(async () => {
-    const { ui, announcements } = makeMockUI();
+    const { ui, announcements, touch } = makeMockUI();
     const pad = new sigMod.SignaturePad(ui, { name: 'sig', label: 'Signature', required: true });
 
+    // The pad claims touch for its lifetime (signing must never scroll the page), released on destroy.
+    assert.equal(touch.claims, 1);
     assert.equal(pad.isEmpty(), true);
     assert.equal(pad.getValue(), '');
     assert.equal(await pad.validate(), 'Signature is required.');
@@ -207,6 +214,7 @@ test('SignaturePad captures pointer drawing, undo, clear, keyboard shortcuts and
     assert.equal(pad.toDataURL('image/png'), 'data:image/png;base64,FAKE');
 
     pad.destroy();
+    assert.equal(touch.releases, 1);
   });
 });
 

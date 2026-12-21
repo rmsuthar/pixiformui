@@ -1785,6 +1785,10 @@ const form = await mountPixiForm(host, {
 form.setDir('ltr'); // flip direction live at runtime
 ```
 
+In `'auto'` mode the form also follows live changes: if your app flips `dir` on the host element or the
+document when the language switches, the form re-mirrors itself (and its accessibility outline) without
+being remounted.
+
 ---
 
 ## 19. Testing
@@ -2643,6 +2647,11 @@ const autosave = await enableDraftAutosave(handle, {
 - Passwords, OTPs, and `HumanCheck` values are never persisted.
 - When no explicit `key` is passed, a non-extractable AES-GCM `CryptoKey` is generated and kept in IndexedDB so
   reading Web Storage alone cannot decrypt the draft.
+- Threat model, honestly: this protects a saved draft against offline theft of Web Storage and against other
+  origins. It does **not** protect against a script running on your own origin (including an XSS): such a script
+  can ask WebCrypto to decrypt with the IndexedDB key, exactly as the form itself does. Draft encryption is a
+  storage-confidentiality layer, not a boundary against same-origin code — the same boundary as the rest of the
+  library (see §16).
 - Use `sealDraftSnapshot(handle, encryptionKey)` when saving drafts to your own server with PFE1.
 
 ---

@@ -52,6 +52,7 @@ export class FormUI extends Container {
   private readonly maxPixelRatio: number;
   private _dirMode: 'ltr' | 'rtl' | 'auto';
   private _rtl: boolean;
+  private dirObserver: MutationObserver | null = null;
   private readonly startGuard: HTMLElement;
   private readonly endGuard: HTMLElement;
   /** Hidden DOM outline for screen readers (null when `a11y.outline` is false). */
@@ -120,6 +121,7 @@ export class FormUI extends Container {
 
     this.outline = this.a11yOpts.outline === false ? null : new A11yTree(this, this.host, () => this.formLabel());
     this.outline?.root.setAttribute('dir', this.dir);
+    this.watchDir();
     this.unwatchPrefs = watchPrefs(this.applyPrefs);
     this.watchZoom();
 
@@ -143,7 +145,22 @@ export class FormUI extends Container {
 
   setDir(dir: 'ltr' | 'rtl' | 'auto'): void {
     this._dirMode = dir;
-    const next = this.resolveRtl(dir);
+    this.watchDir();
+    this.applyRtl(this.resolveRtl(dir));
+  }
+
+  /** In 'auto' mode, follow live `dir` changes (SPAs flip it when the language switches). */
+  private watchDir(): void {
+    this.dirObserver?.disconnect();
+    this.dirObserver = null;
+    if (this._dirMode !== 'auto' || typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
+    this.dirObserver = new MutationObserver(() => this.applyRtl(this.resolveRtl('auto')));
+    const opts: MutationObserverInit = { attributes: true, attributeFilter: ['dir'] };
+    this.dirObserver.observe(this.host, opts);
+    if (document.documentElement !== this.host) this.dirObserver.observe(document.documentElement, opts);
+  }
+
+  private applyRtl(next: boolean): void {
     if (next === this._rtl) return;
     this._rtl = next;
     this.outline?.root.setAttribute('dir', this.dir);
@@ -333,6 +350,8 @@ export class FormUI extends Container {
     this.app.stage.off('pointerdown', this.onStagePointerDown);
     window.visualViewport?.removeEventListener('resize', this.onVisualViewport);
     this.unwatchPrefs();
+    this.dirObserver?.disconnect();
+    this.dirObserver = null;
     this.dprQuery?.removeEventListener('change', this.onZoom);
     window.removeEventListener('resize', this.onZoom);
     this.outline?.destroy();

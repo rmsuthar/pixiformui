@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.25
+
+Hardening release — no new features.
+
+- **Fixed: signing on mobile scrolled the page instead of drawing.** `SignaturePad` now claims touch gestures
+  that start on the pad (the same `ownTouch` mechanism popups use), so a signing drag — which travels vertically
+  as much as horizontally — can no longer be taken over by page scrolling mid-stroke.
+- **RTL follows live direction changes:** in `dir: 'auto'` (the default) a form now re-mirrors itself and its
+  accessibility outline when the host element or document `dir` flips at runtime (e.g. an SPA switching language),
+  without remounting or calling `setDir()`.
+- **Docs, honestly scoped:** the encrypted-draft threat model is now stated where `pixiformui/drafts` is documented
+  (storage confidentiality, not a boundary against same-origin scripts), `pixiformui/locales`, `pixiformui/drafts`
+  and `pixiformui/signature` are marked **Experimental until 1.0** in the stability policy, and the 0.1.23 entry
+  below now points at the repo-root `Dockerfile` it actually shipped.
+- **Bundle budgets, decided deliberately:** RTL mirroring (0.1.24) left the standalone bundle 0.8 KB from its
+  75 KB gzip budget. The standalone and file-standalone budgets rise by 2 KB with the rationale recorded in
+  `scripts/size-check.mjs`, which now also warns within 10% of any budget; the next size growth must come from
+  dieting (externalizing phone/preset data), not another raise.
+
 ## 0.1.24
 
 - **RTL layout support (`dir: 'ltr' | 'rtl' | 'auto'`):** Automatically detects `dir="rtl"` from the host element,
@@ -26,7 +45,7 @@
   `sealDraftSnapshot()`, `loadEncryptedDraft()`).
 - **Package & supply chain:** Tree-shakeable main entry (`sideEffects` updated), exported `./skills/*` and `./integrity.json`
   (SHA-384 SRI manifest), NodeNext `.d.ts` relative `.js` imports verified by `publint` and `@arethetypeswrong/cli`, plus a
-  `server/Dockerfile` for self-hosting the reference server.
+  `Dockerfile` (repo root) for self-hosting the reference server.
 - **Security & accessibility:** WebAuthn `authData` bounds fix, randomized fuzz tests for `PFE1`/`PFF1`/CBOR, and new
   [VPAT 2.5 accessibility conformance report](docs/VPAT.md) (`/docs/accessibility/`) and
   [API stability & deprecation policy](docs/STABILITY.md) (`/docs/stability/`).

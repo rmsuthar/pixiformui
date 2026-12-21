@@ -98,3 +98,7 @@ const form = await mountPixiForm(host, {
 });
 form.setDir('ltr'); // flip direction live at runtime
 ```
+
+In `'auto'` mode the form also follows live changes: if your app flips `dir` on the host element or the
+document when the language switches, the form re-mirrors itself (and its accessibility outline) without
+being remounted.

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signature pad test</title>
+  </head>
+  <body>
+    <div id="f"></div>
+    <!-- Filler so the page can actually scroll: signing must not move it. -->
+    <div style="height: 200vh"></div>
+    <script type="module">
+      // Test page for tests/e2e/signature.spec.ts.
+      import { mountPixiForm } from '/src/lib/index.ts';
+      import '/src/lib/signature.ts';
+      window.__handle = await mountPixiForm(document.getElementById('f'), {
+        title: 'Sign',
+        form: { botGuard: false, rateLimit: false },
+        fields: [
+          { type: 'text', name: 'name', label: 'Name', required: true },
+          { type: 'signature', name: 'sig', label: 'Signature', required: true },
+        ],
+        onSubmit: async () => ({ ok: true }),
+      });
+    </script>
+  </body>
+</html>

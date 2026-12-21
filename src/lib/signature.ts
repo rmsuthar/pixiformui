@@ -167,6 +167,7 @@ export class SignaturePad extends Control<string> {
   private strokeStartMs = 0;
   private padWidth: number;
 
+  private readonly releaseTouch: () => void;
   private readonly bg = new Graphics();
   private readonly guide = new Graphics();
   private readonly ink = new Graphics();
@@ -208,6 +209,10 @@ export class SignaturePad extends Control<string> {
     });
 
     this.body.addChild(this.bg, this.guide, this.placeholderText, this.ink, this.undoBtn, this.clearBtn);
+    // Signing is a drag, not a scroll: claim touches that start on the pad for its whole
+    // lifetime, so the browser never takes the gesture over to scroll the page (which
+    // would cancel the pointer mid-stroke). Released in destroy().
+    this.releaseTouch = ui.ownTouch(this.body);
     this.body.eventMode = 'static';
     this.body.cursor = this._enabled ? 'crosshair' : 'not-allowed';
 
@@ -607,6 +612,7 @@ export class SignaturePad extends Control<string> {
   }
 
   override destroy(options?: Parameters<Control<string>['destroy']>[0]): void {
+    this.releaseTouch();
     this.ui.off('gesturecancel', this.onCancel, this);
     super.destroy(options);
   }

@@ -2,16 +2,16 @@
 
 **Secure JavaScript forms rendered on canvas.** Every field is drawn on a `<canvas>`, so what people type lives in
 wipeable memory, not in the page DOM. Browser extensions, session-replay scripts and injected code can't read it with
-`querySelector`. Passwords leave the browser encrypted.
+`querySelector`. Passwords and uploaded files leave the browser encrypted.
 
-- 🔐 End-to-end encrypted password fields (ECDH P-256 + AES-256-GCM), with server decryptors for Node, Python, Go, C#, Ruby, PHP and Java
-- ⚖️ One set of validation rules for browser, server and AI agents (with JSON Schema)
-- ♿ Screen-reader outline, keyboard support, high contrast, forced colors, reduced motion, zoom
-- 🎨 Palette theming with presets, light and dark
-- 📊 Privacy-safe analytics (GA4, Tag Manager, Segment, PostHog…) and typed lifecycle/form events
-- 📱 Mobile keyboards, SMS code autofill, touch scrolling
-- 🧩 `<pixi-form>` web component, React and Angular wrappers, or `mountPixiForm()` anywhere
-- 📦 ≈__PIXIFORM_SIZE_KB__ KB gzipped, **zero dependencies**, runs under a strict CSP (no `unsafe-eval`, no workers)
+- 🔐 End-to-end encrypted passwords (`PFE1`: ECDH P-256 + AES-256-GCM) & files (`PFF1`), with server decryptors for Node, Python, Go, C#, Ruby, PHP and Java
+- 🔑 WebAuthn **passkeys** (`createPasskey` / `getPasskey` conditional UI) + opt-in browser autofill
+- ⚖️ Shared validation rules for browser, server and AI agents (JSON Schema) + **32 built-in presets** (PAN, Aadhaar, SSN, IBAN, cards, postcodes…)
+- ✍️ Modular add-ons: handwritten **`SignaturePad`** (`pixiformui/signature`), AES-GCM **encrypted draft autosave** (`pixiformui/drafts`), and timed **exams** (`pixiformui/exam`)
+- 🌍 **RTL layout** (`dir: 'rtl' | 'auto'`), **8 chrome locale packs** (`pixiformui/locales`), and dynamic translation (`pixiformui/translate`)
+- ♿ WCAG 2.2 AA accessibility outline ([VPAT](https://pixiformui.lets.gen.in/docs/accessibility/)), keyboard operation, high contrast, forced colors, reduced motion, zoom
+- 🧩 Published **React** component & hook (`pixiformui/react`), **SSR skeleton** (`pixiformui/ssr`), `<pixi-form>` web component (`pixiformui/standalone`), Angular, or `mountPixiForm()` anywhere
+- 📦 ≈__PIXIFORM_SIZE_KB__ KB gzipped standalone, **zero runtime dependencies**, tree-shakeable ESM, SHA-384 `integrity.json`, strict CSP (no `unsafe-eval`, no workers)
 
 **Docs and live demo:** https://pixiformui.lets.gen.in · **Source:** https://github.com/rmsuthar/pixiformui
 
@@ -49,6 +49,22 @@ const form = await mountPixiForm(document.getElementById('signup')!, {
 form.on('success', (e) => console.log(e.result.message));
 ```
 
+### React / Next.js (`pixiformui/react`)
+
+```tsx
+import { useMemo } from 'react';
+import type { PixiFormConfig } from 'pixiformui';
+import { PixiForm } from 'pixiformui/react';
+
+export function SignupForm() {
+  const config = useMemo<PixiFormConfig>(() => ({
+    fields: [{ type: 'email', name: 'email', label: 'Email', required: true }],
+    onSubmit: async (values) => ({ ok: true, message: `Saved ${values.email}` }),
+  }), []);
+  return <PixiForm config={config} skeleton />; // StrictMode-safe; `'use client'` built in
+}
+```
+
 ### Plain HTML
 
 ```html
@@ -65,6 +81,22 @@ form.on('success', (e) => console.log(e.result.message));
 For production, download the bundle and serve it from your own origin (see the
 [install page](https://pixiformui.lets.gen.in/docs/install/) for versioned files and integrity hashes).
 
+## Subpath exports
+
+| Import | Purpose |
+| --- | --- |
+| `pixiformui` | Core ESM runtime, controls, rules, presets, `mountPixiForm()`, security & passkeys |
+| `pixiformui/react` | `<PixiForm>` component & `usePixiForm()` hook (`react >= 18` optional peer) |
+| `pixiformui/standalone` | Minified all-in-one bundle; auto-registers `<pixi-form>` |
+| `pixiformui/ssr` | `pixiformSkeleton()` + `PIXIFORM_SKELETON_CSS` (zero DOM required) |
+| `pixiformui/file` | `FileInput`, `fileField()`, and `PFF1` encrypted file uploads (`pixiformui/file/standalone` for HTML) |
+| `pixiformui/signature` | `SignaturePad` & `signatureField()` handwritten canvas signatures (SVG / PNG / JSON) |
+| `pixiformui/drafts` | `enableDraftAutosave()` & `sealDraftSnapshot()` AES-256-GCM save-and-resume drafts |
+| `pixiformui/locales` | `applyLocale()` & 8 built-in chrome locale packs (`en`, `es`, `fr`, `de`, `pt`, `hi`, `ja`, `zh`) |
+| `pixiformui/translate` | `translateConfig()` dynamic form translation |
+| `pixiformui/exam` | `mountExam()` timed exams & integrity logging |
+| `pixiformui/integrity.json` | Machine-readable SHA-384 Subresource Integrity hashes |
+
 ## Use with AI coding assistants
 
 PixiFormUI ships an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that
@@ -79,8 +111,11 @@ mkdir -p .claude/skills && cp -r node_modules/pixiformui/skills/pixiformui .clau
 ## Documentation
 
 - [Developer guide](https://pixiformui.lets.gen.in/docs/guide/): setup, controls, theming, validation, server, accessibility, events
+- [Cookbook](https://pixiformui.lets.gen.in/docs/cookbook/): passkeys, encrypted uploads, signatures, drafts, locales, SSR
+- [Migration guides](https://pixiformui.lets.gen.in/docs/migrations/): migrating from HTML `<form>`, Formik, or React Hook Form
 - [Encryption spec (PFE1)](https://pixiformui.lets.gen.in/docs/encryption/)
-- [Using it in React, Angular and HTML](https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/)
+- [Accessibility VPAT (WCAG 2.2 AA)](https://pixiformui.lets.gen.in/docs/accessibility/) · [API stability policy](https://pixiformui.lets.gen.in/docs/stability/)
+- [Release notes & bundle sizes](https://pixiformui.lets.gen.in/releases/)
 
 ## PixiForm Cloud
 

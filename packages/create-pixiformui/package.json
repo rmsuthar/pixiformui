@@ -1,6 +1,6 @@
 {
   "name": "create-pixiformui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Start a PixiFormUI app: a demo form and a secure Node server (CSRF, encrypted passwords, proof-of-work, idempotency, shared validation)",
   "keywords": [
     "create",
@@ -11,8 +11,10 @@
     "react",
     "scaffold",
     "secure",
+    "ssr",
     "starter",
     "template",
+    "typescript",
     "vite"
   ],
   "type": "module",

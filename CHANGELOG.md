@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- **npm package listings (`pixiformui` & `create-pixiformui`):** Updated npm READMEs with the `pixiformui/react`
+  quick-start snippet, subpath exports table (`react`, `signature`, `drafts`, `locales`, `file`, `ssr`, `exam`,
+  `translate`, `integrity.json`, `skills/*`), RTL/passkey/VPAT highlights, and expanded npm search keywords.
+- **CI & tests:** Added Playwright E2E coverage for the React wrapper (`examples/react` built cleanly in CI before
+  `test:e2e`), plus the `PFE1`/`PFF1` external security review packet (`docs/SECURITY-REVIEW.md`).
+
 ## 0.2.0
 
 - **Standalone diet (−5.6 KB gzip):** `pixiformui.standalone.js` (74.3 → 68.7 KB) and

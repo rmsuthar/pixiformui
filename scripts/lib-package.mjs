@@ -14,7 +14,9 @@ const pkg = {
   description: root.description,
   keywords: [
     'form', 'forms', 'secure', 'security', 'canvas', 'password', 'encryption', 'validation',
-    'accessibility', 'web-component', 'react', 'angular', 'typescript', 'otp', 'date-picker', 'phone-input', 'csp',
+    'accessibility', 'wcag', 'vpat', 'web-component', 'react', 'nextjs', 'ssr', 'angular', 'typescript',
+    'otp', 'date-picker', 'phone-input', 'signature', 'signature-pad', 'passkeys', 'webauthn',
+    'file-upload', 'multi-step', 'drafts', 'autosave', 'rtl', 'i18n', 'locales', 'csp', 'tree-shaking',
     'form-backend', 'encrypted-forms', 'end-to-end-encryption', 'cloud', 'webhooks',
   ],
   homepage: 'https://pixiformui.lets.gen.in',

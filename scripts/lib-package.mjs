@@ -37,16 +37,19 @@ const pkg = {
     './translate': { types: './types/src/lib/translate.d.ts', import: './pixiformui-translate.js' },
     './locales': { types: './types/src/lib/locales/index.d.ts', import: './pixiformui-locales.js' },
     './drafts': { types: './types/src/lib/drafts.d.ts', import: './pixiformui-drafts.js' },
+    './react': { types: './types/src/lib/react.d.ts', import: './pixiformui-react.js' },
     './file/standalone': { types: './types/src/lib/standalone-file.d.ts', import: './pixiformui-file.standalone.js' },
     './skills/*': './skills/*',
     './integrity.json': './integrity.json',
     './package.json': './package.json',
   },
-  files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-locales.js', 'pixiformui-locales.js.map', 'pixiformui-drafts.js', 'pixiformui-drafts.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'skills', 'integrity.json', 'README.md', 'LICENSE'],
+  files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-locales.js', 'pixiformui-locales.js.map', 'pixiformui-drafts.js', 'pixiformui-drafts.js.map', 'pixiformui-react.js', 'pixiformui-react.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'skills', 'integrity.json', 'README.md', 'LICENSE'],
   // Only bundles that act on import: standalone (registers <pixi-form>), file (registers the
   // 'file' field type) and file/standalone (both). The main entry only defines classes, so
   // leaving it out lets bundlers tree-shake `pixiformui`.
   sideEffects: ['./pixiformui.standalone.js', './pixiformui-file.js', './pixiformui-file.standalone.js'],
+  peerDependencies: { react: '>=18' },
+  peerDependenciesMeta: { react: { optional: true } },
   engines: { node: '>=18' },
   publishConfig: { access: 'public' },
 };

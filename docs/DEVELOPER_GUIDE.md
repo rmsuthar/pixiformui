@@ -2083,6 +2083,14 @@ sealDraftSnapshot(handle, encryptionKey, field?) → Promise<string>
 // types: DraftAutosaveHandle, DraftAutosaveOptions, DraftOptions, DraftStorage, StoredDraft
 ```
 
+#### `pixiformui/react` (2 exports, 4 types)
+
+```ts
+PixiForm(__0) → unknown
+usePixiForm(config, options?) → UsePixiFormResult
+// types: PixiFormEventProps, PixiFormProps, UsePixiFormOptions, UsePixiFormResult
+```
+
 #### `pixiformui/exam` (1 exports, 5 types)
 
 ```ts
@@ -2101,7 +2109,7 @@ layout, validation and submit handling.
 | You have | Use | Example |
 | --- | --- | --- |
 | A plain HTML page (no build step) | `<pixi-form>` + `pixiformui.standalone.js` | `examples/html/` |
-| React | `<PixiForm>` wrapper (copy one file) | `examples/react/` |
+| React | `<PixiForm>` & `usePixiForm` (`pixiformui/react`) | `examples/react/` |
 | Angular | `PixiFormComponent` (copy one file) | `examples/angular/` |
 | Adobe Experience Manager (Sites) | Secure Form component: dialog, Sling Model, session and submit servlets | `examples/aem/` |
 | Vue, Svelte, Solid, Lit, … | `<pixi-form>` element, or `mountPixiForm()` in a mount hook | §23.6 |
@@ -2305,9 +2313,13 @@ DOM destroys it. Run the example with `npm run build:lib && npm run dev`, then o
 
 ### 23.4 React
 
-Copy `examples/react/src/PixiForm.tsx` into your app:
+Import the published `<PixiForm>` component (or `usePixiForm()` hook) from `pixiformui/react`:
 
 ```tsx
+import { useMemo, useRef } from 'react';
+import type { PixiFormConfig, PixiFormHandle } from 'pixiformui';
+import { PixiForm } from 'pixiformui/react';
+
 const config = useMemo<PixiFormConfig>(() => ({
   fields: [/* … */],
   onSubmit: async (values) => { await api.save(values); return { ok: true }; },
@@ -2316,12 +2328,12 @@ const config = useMemo<PixiFormConfig>(() => ({
 <PixiForm config={config} theme={accent} mode="auto" onReady={(h) => (handleRef.current = h)} />
 ```
 
-- Safe under `<StrictMode>`: the double mount leaves exactly one canvas (verified in the example).
+- Safe under `<StrictMode>`: the double mount leaves exactly one canvas (verified in [examples/react/](examples/react/)).
 - Changing `theme`/`mode` props re-themes live; only a new `config` object rebuilds.
+- Event props (`onLoad`, `onChange`, `onSuccess`, `onFailure`, `onInvalid`, `onBlocked`, `onError`, `onReset`, `onStep`) stay reactive without rebuilding the canvas.
 - Keep form values out of React state. Read them in `onSubmit`, or call `handle.values()` when needed.
   Secrets stay `Secret` handles.
-- Next.js / SSR: render the wrapper on the client only (`'use client'` plus `dynamic(() => import(...), { ssr: false })`),
-  because the renderer needs `window` and `document`.
+- Next.js / SSR: `pixiformui/react` includes `'use client'` and accepts `skeleton` for SSR placeholders (§31).
 
 ### 23.5 Angular
 
@@ -3003,13 +3015,13 @@ form needs it.
 
 ### React and Next.js
 
-The React wrapper (`examples/react/src/PixiForm.tsx`) takes a `skeleton` prop. In Next.js, mark it as a client
-component (`'use client'` at the top) and render it from any page:
+`<PixiForm>` from `pixiformui/react` includes `'use client'` at the top of the bundle and takes a `skeleton` prop.
+Import it directly from any client or Next.js Server Component:
 
 ```tsx
 // app/SignupForm.tsx
 'use client';
-import { PixiForm } from './PixiForm';
+import { PixiForm } from 'pixiformui/react';
 import { formConfig } from '../src/form';
 
 export function SignupForm() {

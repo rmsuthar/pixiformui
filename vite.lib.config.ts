@@ -11,6 +11,7 @@ import { resolve } from 'node:path';
  *   dist-lib/pixiformui-translate.js   pixiformui/translate: show a form in the visitor's language (no dependencies)
  *   dist-lib/pixiformui-locales.js     pixiformui/locales: built-in chrome locale packs (no dependencies)
  *   dist-lib/pixiformui-drafts.js      pixiformui/drafts: encrypted save-and-resume drafts (imports the core)
+ *   dist-lib/pixiformui-react.js       pixiformui/react: React component & usePixiForm hook (react peer, imports core + ssr)
  *   dist-lib/pixiformui-exam.js        pixiformui/exam: timed exams, one question per screen; imports the core from 'pixiformui'
  */
 export default defineConfig(({ mode }) => {
@@ -21,12 +22,29 @@ export default defineConfig(({ mode }) => {
   const translate = mode === 'translate';
   const locales = mode === 'locales';
   const drafts = mode === 'drafts';
+  const react = mode === 'react';
   const exam = mode === 'exam';
-  // pixiformui/file shares the app's copy of the core (one Control class, one renderer).
-  const isCore = (id: string) => id === '../index' || /[\\/]src[\\/]lib[\\/]index(\.ts)?$/.test(id);
+  // pixiformui/file, pixiformui/exam and pixiformui/react share the app's copy of the core (one Control class, one renderer).
+  const isCore = (id: string) => id === '../index' || id === './index' || /[\\/]src[\\/]lib[\\/]index(\.ts)?$/.test(id);
+  const isSsr = (id: string) => id === './ssr' || /[\\/]src[\\/]lib[\\/]ssr(\.ts)?$/.test(id);
+  const externalPlugin =
+    file || exam || react
+      ? [
+          {
+            name: 'pixiformui-core-external',
+            enforce: 'pre' as const,
+            resolveId: (id: string) => {
+              if (isCore(id)) return { id: 'pixiformui', external: true };
+              if (react && isSsr(id)) return { id: 'pixiformui/ssr', external: true };
+              if (react && (id === 'react' || id.startsWith('react/'))) return { id, external: true };
+              return null;
+            },
+          },
+        ]
+      : [];
   return {
     publicDir: false,
-    plugins: file || exam ? [{ name: 'pixiformui-core-external', enforce: 'pre' as const, resolveId: (id: string) => (isCore(id) ? { id: 'pixiformui', external: true } : null) }] : [],
+    plugins: externalPlugin,
     build: {
       outDir: 'dist-lib',
       emptyOutDir: false,
@@ -37,12 +55,15 @@ export default defineConfig(({ mode }) => {
       minify: 'terser',
       terserOptions: standalone ? { compress: { passes: 2, ecma: 2022 } } : { compress: false, mangle: false, format: { comments: /@__PURE__|#__PURE__/ } },
       lib: {
-        entry: resolve(__dirname, exam ? 'src/lib/exam/index.ts' : locales ? 'src/lib/locales/index.ts' : drafts ? 'src/lib/drafts.ts' : translate ? 'src/lib/translate.ts' : file ? 'src/lib/file/index.ts' : ssr ? 'src/lib/ssr.ts' : standaloneFile ? 'src/lib/standalone-file.ts' : standalone ? 'src/lib/standalone.ts' : 'src/lib/index.ts'),
+        entry: resolve(__dirname, exam ? 'src/lib/exam/index.ts' : react ? 'src/lib/react.ts' : locales ? 'src/lib/locales/index.ts' : drafts ? 'src/lib/drafts.ts' : translate ? 'src/lib/translate.ts' : file ? 'src/lib/file/index.ts' : ssr ? 'src/lib/ssr.ts' : standaloneFile ? 'src/lib/standalone-file.ts' : standalone ? 'src/lib/standalone.ts' : 'src/lib/index.ts'),
         formats: ['es'],
-        fileName: () => (exam ? 'pixiformui-exam.js' : locales ? 'pixiformui-locales.js' : drafts ? 'pixiformui-drafts.js' : translate ? 'pixiformui-translate.js' : file ? 'pixiformui-file.js' : ssr ? 'pixiformui-ssr.js' : standaloneFile ? 'pixiformui-file.standalone.js' : standalone ? 'pixiformui.standalone.js' : 'pixiformui.js'),
+        fileName: () => (exam ? 'pixiformui-exam.js' : react ? 'pixiformui-react.js' : locales ? 'pixiformui-locales.js' : drafts ? 'pixiformui-drafts.js' : translate ? 'pixiformui-translate.js' : file ? 'pixiformui-file.js' : ssr ? 'pixiformui-ssr.js' : standaloneFile ? 'pixiformui-file.standalone.js' : standalone ? 'pixiformui.standalone.js' : 'pixiformui.js'),
       },
       rollupOptions: {
-        output: { inlineDynamicImports: true },
+        output: {
+          inlineDynamicImports: true,
+          ...(react ? { banner: "'use client';" } : {}),
+        },
       },
     },
   };

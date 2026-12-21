@@ -32,13 +32,13 @@ form needs it.
 
 ### React and Next.js
 
-The React wrapper (`examples/react/src/PixiForm.tsx`) takes a `skeleton` prop. In Next.js, mark it as a client
-component (`'use client'` at the top) and render it from any page:
+`<PixiForm>` from `pixiformui/react` includes `'use client'` at the top of the bundle and takes a `skeleton` prop.
+Import it directly from any client or Next.js Server Component:
 
 ```tsx
 // app/SignupForm.tsx
 'use client';
-import { PixiForm } from './PixiForm';
+import { PixiForm } from 'pixiformui/react';
 import { formConfig } from '../src/form';
 
 export function SignupForm() {

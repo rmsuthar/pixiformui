@@ -229,6 +229,14 @@ sealDraftSnapshot(handle, encryptionKey, field?) → Promise<string>
 // types: DraftAutosaveHandle, DraftAutosaveOptions, DraftOptions, DraftStorage, StoredDraft
 ```
 
+#### `pixiformui/react` (2 exports, 4 types)
+
+```ts
+PixiForm(__0) → unknown
+usePixiForm(config, options?) → UsePixiFormResult
+// types: PixiFormEventProps, PixiFormProps, UsePixiFormOptions, UsePixiFormResult
+```
+
 #### `pixiformui/exam` (1 exports, 5 types)
 
 ```ts

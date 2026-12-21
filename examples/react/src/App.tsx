@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { sealSecret, secureSubmit, type PixiFormConfig, type PixiFormHandle, type Secret } from 'pixiformui';
-import { PixiForm } from './PixiForm';
+import { PixiForm } from 'pixiformui/react';
 
 type Accent = 'indigo' | 'teal' | 'rose' | 'amber' | 'violet' | 'slate';
 

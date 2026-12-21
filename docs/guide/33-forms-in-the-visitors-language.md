@@ -29,6 +29,21 @@ mountPixiForm(host, await translateConfig(config, { url: 'https://cloud.pixiform
   translated label. A translation that drops `{label}` is ignored.
 - **PixiForm Cloud** translates with Workers AI and caches each text per language, so a form is translated once and
   then served from the cache. A form can add a limited number of new texts per day.
-- **Not translated yet:** the library's own built-in messages (for example "Enter a valid email", "nothing
-  selected" in the accessibility outline, and the human-check prompt) and right-to-left layout. Set your own
-  messages through `requiredMessage`, validators and `helperText` where it matters.
+- **Right-to-left layout:** RTL mirroring is not automatic yet. For RTL languages, configure `a11y.label` and custom labels explicitly.
+
+### Built-in chrome locale packs (`pixiformui/locales`)
+
+For the library's own built-in chrome (Submit / Next / Back buttons, step counter, required message template,
+calendar `locale`, date/select placeholders, human-check prompt, and common preset error messages), use
+`applyLocale()` from `pixiformui/locales` (built-in packs: `en`, `es`, `fr`, `de`, `pt`, `hi`, `ja`, `zh`):
+
+```ts
+import { mountPixiForm } from 'pixiformui';
+import { applyLocale } from 'pixiformui/locales';
+
+mountPixiForm(host, applyLocale(config, 'es'));
+// Or extend/register your own community pack:
+// registerLocalePack('it', { submitText: 'Invia', required: '{label} è obbligatorio.' });
+```
+
+Custom texts you already put in `config` (such as custom `requiredMessage`, `prompt`, or `submitText`) are preserved.

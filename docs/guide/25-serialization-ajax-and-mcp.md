@@ -98,3 +98,25 @@ npm run mcp     # PIXIFORM_URL=https://your-site AGENT_API_TOKEN=… in producti
 Agents driving a real browser (Playwright MCP, Chrome DevTools MCP) can also fill the canvas form directly. They
 find fields through the accessibility outline ([§18](#18-accessibility)), and their keystrokes count as trusted
 input. They can't read values back.
+
+### 25.5 Encrypted draft autosave (`pixiformui/drafts`)
+
+For long forms (applications, multi-step onboarding), `enableDraftAutosave()` encrypts non-secret form values with
+AES-256-GCM (`PFDR1`, AAD bound to origin + storage key) before saving to `sessionStorage` or `localStorage`, and
+clears the draft automatically on `success`:
+
+```ts
+import { mountPixiForm } from 'pixiformui';
+import { enableDraftAutosave } from 'pixiformui/drafts';
+
+const handle = await mountPixiForm(host, config);
+const autosave = await enableDraftAutosave(handle, {
+  storageKey: 'apply-draft-v1',
+  ttlMs: 24 * 60 * 60_000,
+});
+```
+
+- Passwords, OTPs, and `HumanCheck` values are never persisted.
+- When no explicit `key` is passed, a non-extractable AES-GCM `CryptoKey` is generated and kept in IndexedDB so
+  reading Web Storage alone cannot decrypt the draft.
+- Use `sealDraftSnapshot(handle, encryptionKey)` when saving drafts to your own server with PFE1.

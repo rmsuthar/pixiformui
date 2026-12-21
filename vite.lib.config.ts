@@ -9,6 +9,8 @@ import { resolve } from 'node:path';
  *   dist-lib/pixiformui-file.js        pixiformui/file: encrypted file uploads; imports the core from 'pixiformui'
  *   dist-lib/pixiformui-file.standalone.js  standalone + file uploads, for plain HTML (one script)
  *   dist-lib/pixiformui-translate.js   pixiformui/translate: show a form in the visitor's language (no dependencies)
+ *   dist-lib/pixiformui-locales.js     pixiformui/locales: built-in chrome locale packs (no dependencies)
+ *   dist-lib/pixiformui-drafts.js      pixiformui/drafts: encrypted save-and-resume drafts (imports the core)
  *   dist-lib/pixiformui-exam.js        pixiformui/exam: timed exams, one question per screen; imports the core from 'pixiformui'
  */
 export default defineConfig(({ mode }) => {
@@ -17,6 +19,8 @@ export default defineConfig(({ mode }) => {
   const ssr = mode === 'ssr';
   const file = mode === 'file';
   const translate = mode === 'translate';
+  const locales = mode === 'locales';
+  const drafts = mode === 'drafts';
   const exam = mode === 'exam';
   // pixiformui/file shares the app's copy of the core (one Control class, one renderer).
   const isCore = (id: string) => id === '../index' || /[\\/]src[\\/]lib[\\/]index(\.ts)?$/.test(id);
@@ -33,9 +37,9 @@ export default defineConfig(({ mode }) => {
       minify: 'terser',
       terserOptions: standalone ? { compress: { passes: 2, ecma: 2022 } } : { compress: false, mangle: false, format: { comments: /@__PURE__|#__PURE__/ } },
       lib: {
-        entry: resolve(__dirname, exam ? 'src/lib/exam/index.ts' : translate ? 'src/lib/translate.ts' : file ? 'src/lib/file/index.ts' : ssr ? 'src/lib/ssr.ts' : standaloneFile ? 'src/lib/standalone-file.ts' : standalone ? 'src/lib/standalone.ts' : 'src/lib/index.ts'),
+        entry: resolve(__dirname, exam ? 'src/lib/exam/index.ts' : locales ? 'src/lib/locales/index.ts' : drafts ? 'src/lib/drafts.ts' : translate ? 'src/lib/translate.ts' : file ? 'src/lib/file/index.ts' : ssr ? 'src/lib/ssr.ts' : standaloneFile ? 'src/lib/standalone-file.ts' : standalone ? 'src/lib/standalone.ts' : 'src/lib/index.ts'),
         formats: ['es'],
-        fileName: () => (exam ? 'pixiformui-exam.js' : translate ? 'pixiformui-translate.js' : file ? 'pixiformui-file.js' : ssr ? 'pixiformui-ssr.js' : standaloneFile ? 'pixiformui-file.standalone.js' : standalone ? 'pixiformui.standalone.js' : 'pixiformui.js'),
+        fileName: () => (exam ? 'pixiformui-exam.js' : locales ? 'pixiformui-locales.js' : drafts ? 'pixiformui-drafts.js' : translate ? 'pixiformui-translate.js' : file ? 'pixiformui-file.js' : ssr ? 'pixiformui-ssr.js' : standaloneFile ? 'pixiformui-file.standalone.js' : standalone ? 'pixiformui.standalone.js' : 'pixiformui.js'),
       },
       rollupOptions: {
         output: { inlineDynamicImports: true },

@@ -35,12 +35,14 @@ const pkg = {
     './file': { types: './types/src/lib/file/index.d.ts', import: './pixiformui-file.js' },
     './exam': { types: './types/src/lib/exam/index.d.ts', import: './pixiformui-exam.js' },
     './translate': { types: './types/src/lib/translate.d.ts', import: './pixiformui-translate.js' },
+    './locales': { types: './types/src/lib/locales/index.d.ts', import: './pixiformui-locales.js' },
+    './drafts': { types: './types/src/lib/drafts.d.ts', import: './pixiformui-drafts.js' },
     './file/standalone': { types: './types/src/lib/standalone-file.d.ts', import: './pixiformui-file.standalone.js' },
     './skills/*': './skills/*',
     './integrity.json': './integrity.json',
     './package.json': './package.json',
   },
-  files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'skills', 'integrity.json', 'README.md', 'LICENSE'],
+  files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-locales.js', 'pixiformui-locales.js.map', 'pixiformui-drafts.js', 'pixiformui-drafts.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'skills', 'integrity.json', 'README.md', 'LICENSE'],
   // Only bundles that act on import: standalone (registers <pixi-form>), file (registers the
   // 'file' field type) and file/standalone (both). The main entry only defines classes, so
   // leaving it out lets bundlers tree-shake `pixiformui`.
@@ -57,9 +59,10 @@ writeFileSync(out('package.json'), JSON.stringify(pkg, null, 2) + '\n');
 function resolveDtsImport(fileDir, spec) {
   if (!spec.startsWith('.')) return spec;
   if (/\.(?:[cm]?js|json)$/.test(spec)) return spec;
-  const target = resolve(fileDir, spec);
-  if (existsSync(`${target}.d.ts`)) return `${spec}.js`;
-  if (existsSync(join(target, 'index.d.ts'))) return `${spec.replace(/\/$/, '')}/index.js`;
+  const base = spec.replace(/\.mts$|\.cts$|\.ts$/, '');
+  const target = resolve(fileDir, base);
+  if (existsSync(`${target}.d.ts`)) return `${base}.js`;
+  if (existsSync(join(target, 'index.d.ts'))) return `${base.replace(/\/$/, '')}/index.js`;
   return spec;
 }
 function fixDtsDir(dir) {

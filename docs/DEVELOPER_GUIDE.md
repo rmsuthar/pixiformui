@@ -2061,6 +2061,28 @@ visitorLanguage() → string
 // types: TranslateOptions
 ```
 
+#### `pixiformui/locales` (5 exports, 1 types)
+
+```ts
+applyLocale(config, localeOrPack?) → T
+createLocalePack(locale, overrides, base?) → LocalePack
+getLocalePack(locale?) → LocalePack
+LOCALE_NAMES: string[]
+registerLocalePack(locale, overrides, base?) → LocalePack
+// types: LocalePack
+```
+
+#### `pixiformui/drafts` (5 exports, 5 types)
+
+```ts
+clearEncryptedDraft(storageKey, opts?) → Promise<void>
+enableDraftAutosave(handle, opts) → Promise<DraftAutosaveHandle>
+loadEncryptedDraft(storageKey, opts?) → Promise<StoredDraft | null>
+saveEncryptedDraft(storageKey, values, opts?) → Promise<void>
+sealDraftSnapshot(handle, encryptionKey, field?) → Promise<string>
+// types: DraftAutosaveHandle, DraftAutosaveOptions, DraftOptions, DraftStorage, StoredDraft
+```
+
 #### `pixiformui/exam` (1 exports, 5 types)
 
 ```ts
@@ -2524,6 +2546,28 @@ npm run mcp     # PIXIFORM_URL=https://your-site AGENT_API_TOKEN=… in producti
 Agents driving a real browser (Playwright MCP, Chrome DevTools MCP) can also fill the canvas form directly. They
 find fields through the accessibility outline ([§18](#18-accessibility)), and their keystrokes count as trusted
 input. They can't read values back.
+
+### 25.5 Encrypted draft autosave (`pixiformui/drafts`)
+
+For long forms (applications, multi-step onboarding), `enableDraftAutosave()` encrypts non-secret form values with
+AES-256-GCM (`PFDR1`, AAD bound to origin + storage key) before saving to `sessionStorage` or `localStorage`, and
+clears the draft automatically on `success`:
+
+```ts
+import { mountPixiForm } from 'pixiformui';
+import { enableDraftAutosave } from 'pixiformui/drafts';
+
+const handle = await mountPixiForm(host, config);
+const autosave = await enableDraftAutosave(handle, {
+  storageKey: 'apply-draft-v1',
+  ttlMs: 24 * 60 * 60_000,
+});
+```
+
+- Passwords, OTPs, and `HumanCheck` values are never persisted.
+- When no explicit `key` is passed, a non-extractable AES-GCM `CryptoKey` is generated and kept in IndexedDB so
+  reading Web Storage alone cannot decrypt the draft.
+- Use `sealDraftSnapshot(handle, encryptionKey)` when saving drafts to your own server with PFE1.
 
 ---
 
@@ -3097,9 +3141,24 @@ mountPixiForm(host, await translateConfig(config, { url: 'https://cloud.pixiform
   translated label. A translation that drops `{label}` is ignored.
 - **PixiForm Cloud** translates with Workers AI and caches each text per language, so a form is translated once and
   then served from the cache. A form can add a limited number of new texts per day.
-- **Not translated yet:** the library's own built-in messages (for example "Enter a valid email", "nothing
-  selected" in the accessibility outline, and the human-check prompt) and right-to-left layout. Set your own
-  messages through `requiredMessage`, validators and `helperText` where it matters.
+- **Right-to-left layout:** RTL mirroring is not automatic yet. For RTL languages, configure `a11y.label` and custom labels explicitly.
+
+### Built-in chrome locale packs (`pixiformui/locales`)
+
+For the library's own built-in chrome (Submit / Next / Back buttons, step counter, required message template,
+calendar `locale`, date/select placeholders, human-check prompt, and common preset error messages), use
+`applyLocale()` from `pixiformui/locales` (built-in packs: `en`, `es`, `fr`, `de`, `pt`, `hi`, `ja`, `zh`):
+
+```ts
+import { mountPixiForm } from 'pixiformui';
+import { applyLocale } from 'pixiformui/locales';
+
+mountPixiForm(host, applyLocale(config, 'es'));
+// Or extend/register your own community pack:
+// registerLocalePack('it', { submitText: 'Invia', required: '{label} è obbligatorio.' });
+```
+
+Custom texts you already put in `config` (such as custom `requiredMessage`, `prompt`, or `submitText`) are preserved.
 
 ---
 

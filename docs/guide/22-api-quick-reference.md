@@ -207,6 +207,28 @@ visitorLanguage() → string
 // types: TranslateOptions
 ```
 
+#### `pixiformui/locales` (5 exports, 1 types)
+
+```ts
+applyLocale(config, localeOrPack?) → T
+createLocalePack(locale, overrides, base?) → LocalePack
+getLocalePack(locale?) → LocalePack
+LOCALE_NAMES: string[]
+registerLocalePack(locale, overrides, base?) → LocalePack
+// types: LocalePack
+```
+
+#### `pixiformui/drafts` (5 exports, 5 types)
+
+```ts
+clearEncryptedDraft(storageKey, opts?) → Promise<void>
+enableDraftAutosave(handle, opts) → Promise<DraftAutosaveHandle>
+loadEncryptedDraft(storageKey, opts?) → Promise<StoredDraft | null>
+saveEncryptedDraft(storageKey, values, opts?) → Promise<void>
+sealDraftSnapshot(handle, encryptionKey, field?) → Promise<string>
+// types: DraftAutosaveHandle, DraftAutosaveOptions, DraftOptions, DraftStorage, StoredDraft
+```
+
 #### `pixiformui/exam` (1 exports, 5 types)
 
 ```ts

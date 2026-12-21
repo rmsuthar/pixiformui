@@ -60,6 +60,8 @@ jobs:
           exit 0
       - name: Install Playwright browsers (Chromium, WebKit, Firefox)
         run: npx playwright install --with-deps chromium webkit firefox
+      - name: Install and build React example (for Playwright React e2e)
+        run: npm --prefix examples/react install --no-audit --no-fund --no-save && npm --prefix examples/react run build -- --base=./
       - name: Browser tests (Chromium, WebKit/Safari, Firefox)
         run: npm run test:e2e
       - name: Upload test report

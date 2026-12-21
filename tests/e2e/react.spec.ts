@@ -1,14 +1,18 @@
 import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { focusField } from './helpers';
 
 // The React example is a real Vite app using the published wrapper from dist-lib;
-// build it once (relative base so the dev server can serve it from its folder).
+// CI pre-builds it once before Playwright starts; locally build on demand if missing.
 test.beforeAll(() => {
   const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-  execSync('npx vite build --base=./', { cwd: join(root, 'examples/react'), stdio: 'pipe' });
+  const reactDir = join(root, 'examples/react');
+  if (!existsSync(join(reactDir, 'dist/index.html'))) {
+    execSync('npx vite build --base=./', { cwd: reactDir, stdio: 'pipe' });
+  }
 });
 
 test.use({ bypassCSP: true });

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PixiFormUI documentation</title>
+    <meta name="description" content="Documentation for PixiFormUI: the developer guide, the PFE1 encryption spec for password fields, and notes on the Canvas 2D renderer." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="PixiFormUI documentation" />
+    <meta property="og:description" content="Documentation for PixiFormUI: the developer guide, the PFE1 encryption spec for password fields, and notes on the Canvas 2D renderer." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"}]},{"@type":"CollectionPage","@id":"https://pixiformui.lets.gen.in/docs/#webpage","url":"https://pixiformui.lets.gen.in/docs/","name":"PixiFormUI documentation","description":"Documentation for PixiFormUI: the developer guide, the PFE1 encryption spec for password fields, and notes on the Canvas 2D renderer.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/#breadcrumb"},"datePublished":"2026-11-23","dateModified":"2026-12-21","about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Install","url":"https://pixiformui.lets.gen.in/docs/install/"},{"@type":"ListItem","position":2,"name":"Developer guide","url":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":3,"name":"Encryption spec (PFE1)","url":"https://pixiformui.lets.gen.in/docs/encryption/"},{"@type":"ListItem","position":4,"name":"Renderer","url":"https://pixiformui.lets.gen.in/docs/renderer/"},{"@type":"ListItem","position":5,"name":"Accessibility (VPAT)","url":"https://pixiformui.lets.gen.in/docs/accessibility/"},{"@type":"ListItem","position":6,"name":"Stability & SemVer","url":"https://pixiformui.lets.gen.in/docs/stability/"},{"@type":"ListItem","position":7,"name":"Migration guides","url":"https://pixiformui.lets.gen.in/docs/migrations/"},{"@type":"ListItem","position":8,"name":"Cookbook","url":"https://pixiformui.lets.gen.in/docs/cookbook/"}]}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Docs</li></ol></nav>
+        
+<h1>Documentation</h1>
+<ul class="doc-cards">
+  <li><a href="/docs/install/"><b>Install</b><span>npm, CDN or self-hosted downloads with integrity hashes. MIT licence.</span></a></li>
+  <li><a href="/docs/guide/"><b>Developer guide</b><span>Setup, every control, theming, the server, accessibility, analytics, events and MCP, in 35 chapters.</span></a></li>
+  <li><a href="/docs/encryption/"><b>Encryption spec (PFE1)</b><span>How password fields are encrypted in the browser and decrypted on your server in seven languages.</span></a></li>
+  <li><a href="/docs/renderer/"><b>Renderer</b><span>The Canvas 2D scene graph behind every control, and its API for custom controls.</span></a></li>
+  <li><a href="/docs/accessibility/"><b>Accessibility (VPAT)</b><span>WCAG 2.2 Level A &amp; AA conformance statement, screen-reader architecture and known limitations.</span></a></li>
+  <li><a href="/docs/stability/"><b>Stability &amp; SemVer</b><span>Public API tiers, envelope versioning guarantees, deprecation rules and the 1.0 roadmap.</span></a></li>
+  <li><a href="/docs/migrations/"><b>Migration guides</b><span>Side-by-side migrations from native HTML forms, Formik and React Hook Form.</span></a></li>
+  <li><a href="/docs/cookbook/"><b>Cookbook</b><span>Copy-paste workflows: passkeys, encrypted uploads, signatures, drafts and locales.</span></a></li>
+</ul>
+        
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

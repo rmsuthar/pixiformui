@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Controls reference · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Reference for every PixiFormUI control: text, password, OTP, date picker, phone input, checkbox, switch, radio, select, slider and button." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/controls-reference/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Controls reference · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Reference for every PixiFormUI control: text, password, OTP, date picker, phone input, checkbox, switch, radio, select, slider and button." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/controls-reference/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Controls reference","item":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/","name":"Controls reference · PixiFormUI Developer Guide","description":"Reference for every PixiFormUI control: text, password, OTP, date picker, phone input, checkbox, switch, radio, select, slider and button.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/#article","headline":"Controls reference","description":"Reference for every PixiFormUI control: text, password, OTP, date picker, phone input, checkbox, switch, radio, select, slider and button.","url":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/controls-reference/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+    <script type="module" src="/js/control-playgrounds.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#51-options-shared-by-every-control-controloptions">5.1 Options shared by every control (ControlOptions&lt;V&gt;)</a></li><li><a href="#52-members-shared-by-every-control">5.2 Members shared by every control</a></li><li><a href="#53-textinput-and-textarea">5.3 TextInput and TextArea</a></li><li><a href="#54-passwordinput">5.4 PasswordInput</a></li><li><a href="#55-checkbox">5.5 Checkbox</a></li><li><a href="#56-switch">5.6 Switch</a></li><li><a href="#57-radiogroup">5.7 RadioGroup&lt;T&gt;</a></li><li><a href="#58-select">5.8 Select&lt;T&gt;</a></li><li><a href="#59-slider">5.9 Slider</a></li><li><a href="#510-button">5.10 Button</a></li><li><a href="#511-otpinput">5.11 OtpInput</a></li><li><a href="#512-datepicker-calendar-with-optional-time">5.12 DatePicker (calendar with optional time)</a></li><li><a href="#513-phoneinput-number-with-country-code">5.13 PhoneInput (number with country code)</a></li><li><a href="#514-signaturepad-handwritten-canvas-signature-pixiformuisignature">5.14 SignaturePad (handwritten canvas signature, pixiformui/signature)</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/" aria-current="page"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Controls reference</li></ol></nav>
+        <p class="eyebrow">Chapter 5</p>
+        <h1 id="5-controls-reference">Controls reference</h1>
+<p>Every control has the same three parts, stacked: the label (with <code>*</code> when required and an optional ⓘ tooltip), the body, and a line for helper text that the error replaces.</p>
+<img src="/docs/images/controls/anatomy.png" width="722" height="192" loading="lazy" decoding="async" alt="Anatomy of a control: the label row with required star and info icon, the input body, and the helper text line"><h3 id="51-options-shared-by-every-control-controloptions">5.1 Options shared by every control (<code>ControlOptions&lt;V&gt;</code>)<a class="anchor" href="#51-options-shared-by-every-control-controloptions" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td><strong>required</strong></td>
+<td>Key in submitted data. Must match <code>/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/</code> and be unique in a <code>Form</code>.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>string</code></td>
+<td><code>&#39;&#39;</code></td>
+<td>Shown above the control (inline for checkbox/switch). Also the screen-reader name.</td>
+</tr>
+<tr>
+<td><code>helperText</code></td>
+<td><code>string</code></td>
+<td><code>&#39;&#39;</code></td>
+<td>Grey line below. Replaced by the error message while invalid.</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td><code>string</code></td>
+<td><code>&#39;&#39;</code></td>
+<td>Shows an ⓘ icon next to the label. Its tooltip opens on hover (mouse), tap (touch) or <strong>F1</strong> while the control is focused; Esc closes it. Also read by screen readers. Change later with <code>control.infoText = &#39;...&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Also settable later via <code>control.enabled = false</code>.</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Adds <code>*</code> to the label and fails validation when <code>isEmpty()</code>.</td>
+</tr>
+<tr>
+<td><code>requiredMessage</code></td>
+<td><code>string</code></td>
+<td><code>&quot;&lt;Label&gt; is required.&quot;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>validators</code></td>
+<td><code>Validator&lt;V&gt;[]</code></td>
+<td><code>[]</code></td>
+<td>See <a href="/docs/guide/validation/">§7</a>.</td>
+</tr>
+<tr>
+<td><code>validateOn</code></td>
+<td><code>&#39;blur&#39; | &#39;change&#39; | &#39;submit&#39;</code></td>
+<td><code>&#39;blur&#39;</code></td>
+<td>Overridden by the form&#39;s <code>autovalidateMode</code>.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>DeepPartial&lt;Theme&gt;</code></td>
+<td>none</td>
+<td>Per-instance style overrides (<a href="/docs/guide/styling-and-theming/">§9</a>).</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>number</code></td>
+<td><code>320</code></td>
+<td>Initial width; layouts call <code>layout(width)</code> anyway.</td>
+</tr>
+<tr>
+<td><code>tabIndex</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Positive values come first in Tab order (like HTML <code>tabindex</code>).</td>
+</tr>
+</tbody></table>
+<h3 id="52-members-shared-by-every-control">5.2 Members shared by every control<a class="anchor" href="#52-members-shared-by-every-control" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">control.getValue(); control.setValue(v, emit = true); control.reset(); control.isEmpty();
+control.validate(): Promise&lt;string | null&gt;;   control.setError(msg | null);   control.error;
+control.focus(); control.blur(); control.focused; control.enabled = false;
+control.fieldLabel = &#39;New label&#39;; control.helperText = &#39;...&#39;; control.infoText = &#39;...&#39;;
+control.layout(width); control.layoutHeight;   control.setThemeOverride({...});
+control.fieldName; control.touched; control.validateOn; control.wipe();
+</code></pre>
+<p><strong>Events</strong> (<code>control.on(event, handler)</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Arguments</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>change</code></td>
+<td><code>(value, control)</code></td>
+<td>Value changed by the user or <code>setValue(v, true)</code></td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td><code>(control)</code></td>
+<td>Text fields: every edit</td>
+</tr>
+<tr>
+<td><code>submit</code></td>
+<td><code>(control)</code></td>
+<td>Text fields: Enter (single-line) or Ctrl/Cmd+Enter (multi-line)</td>
+</tr>
+<tr>
+<td><code>focus</code> / <code>blur</code></td>
+<td><code>(control)</code></td>
+<td>Focus changes</td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td><code>(error | null)</code></td>
+<td>Error state changed</td>
+</tr>
+<tr>
+<td><code>resize</code></td>
+<td><code>(control)</code></td>
+<td>Height changed (e.g. an error appeared); layouts listen for this</td>
+</tr>
+<tr>
+<td><code>press</code></td>
+<td><code>(button)</code></td>
+<td><code>Button</code> only</td>
+</tr>
+<tr>
+<td><code>complete</code></td>
+<td><code>(value, control)</code></td>
+<td><code>OtpInput</code> only: every box filled</td>
+</tr>
+</tbody></table>
+<h3 id="53-textinput-and-textarea">5.3 <code>TextInput</code> and <code>TextArea</code><a class="anchor" href="#53-textinput-and-textarea" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/text-input.png" width="562" height="388" loading="lazy" decoding="async" alt="Three text inputs: empty with a placeholder, filled with helper text, and an invalid email with its error"><img src="/docs/images/controls/textarea.png" width="562" height="248" loading="lazy" decoding="async" alt="A text area with four rows of text and helper text"><pre><code class="language-ts">new TextInput(ui, { name: &#39;city&#39;, label: &#39;City&#39;, placeholder: &#39;Jaipur&#39;, maxLength: 60 });
+new TextArea(ui, { name: &#39;notes&#39;, label: &#39;Notes&#39;, rows: 5, showCounter: true, maxLength: 1000 });
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>value</code></td>
+<td><code>string</code></td>
+<td><code>&#39;&#39;</code></td>
+<td>Initial value (sanitised). <code>reset()</code> returns to it.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>string</code></td>
+<td><code>&#39;&#39;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>maxLength</code></td>
+<td><code>number</code></td>
+<td>256 / 2000 (textarea)</td>
+<td>In code points. Hard ceiling 20,000.</td>
+</tr>
+<tr>
+<td><code>allow</code></td>
+<td><code>RegExp</code></td>
+<td>none</td>
+<td>Per-character allow-list applied while typing and pasting.</td>
+</tr>
+<tr>
+<td><code>formatters</code></td>
+<td><code>TextInputFormatter[]</code></td>
+<td><code>[]</code></td>
+<td>See <a href="/docs/guide/input-formatting-and-sanitisation/">§8</a>.</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td><code>number</code></td>
+<td>4</td>
+<td><code>TextArea</code> only.</td>
+</tr>
+<tr>
+<td><code>readOnly</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Selectable and copyable, not editable.</td>
+</tr>
+<tr>
+<td><code>showCounter</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td><code>n/max</code> at bottom right.</td>
+</tr>
+<tr>
+<td><code>inputMode</code></td>
+<td><code>&#39;text&#39; | &#39;email&#39; | &#39;tel&#39; | &#39;numeric&#39; | &#39;decimal&#39; | &#39;url&#39; | &#39;search&#39;</code></td>
+<td><code>&#39;text&#39;</code></td>
+<td>Mobile keyboard layout.</td>
+</tr>
+<tr>
+<td><code>enterKeyHint</code></td>
+<td><code>&#39;enter&#39; | &#39;done&#39; | &#39;go&#39; | &#39;next&#39; | &#39;previous&#39; | &#39;search&#39; | &#39;send&#39;</code></td>
+<td><code>&#39;next&#39;</code></td>
+<td>Mobile Enter key label.</td>
+</tr>
+<tr>
+<td><code>normalize</code></td>
+<td><code>&#39;NFC&#39; | &#39;NFKC&#39; | false</code></td>
+<td><code>&#39;NFC&#39;</code></td>
+<td>Unicode normalisation.</td>
+</tr>
+<tr>
+<td><code>enableInteractiveSelection</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td><code>false</code> disables selection and copy/cut (Flutter equivalent).</td>
+</tr>
+</tbody></table>
+<p>Extra members: <code>length</code>, <code>getSelection()</code>, <code>setSelection(start, end)</code>, <code>selectAll()</code>, <code>undo()</code>, <code>redo()</code>,
+<code>readOnly</code>, <code>placeholder</code>, <code>showCounter</code>.</p>
+<p><strong>Keyboard:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>← →</td>
+<td>Move caret (collapses a selection)</td>
+</tr>
+<tr>
+<td>Ctrl+← → (Win/Linux), ⌥← → (Mac)</td>
+<td>Move by word</td>
+</tr>
+<tr>
+<td>⌘← → (Mac), Home/End</td>
+<td>Line start/end; Ctrl+Home/End jumps to document start/end in <code>TextArea</code></td>
+</tr>
+<tr>
+<td>Shift + any movement</td>
+<td>Extend the selection</td>
+</tr>
+<tr>
+<td>↑ ↓, PageUp/PageDown</td>
+<td><code>TextArea</code>: move by line/page, keeping the column</td>
+</tr>
+<tr>
+<td>Backspace / Delete (+ Ctrl/⌥ for a word, ⌘⌫ to line start)</td>
+<td>Delete</td>
+</tr>
+<tr>
+<td>Ctrl/⌘+A, Ctrl/⌘+Z, Ctrl+Y / ⇧⌘Z</td>
+<td>Select all, undo, redo</td>
+</tr>
+<tr>
+<td>Ctrl/⌘+C / X / V</td>
+<td>Copy / cut / paste (through the system clipboard)</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td><code>TextInput</code>: emits <code>submit</code>. <code>TextArea</code>: new line (Ctrl/⌘+Enter submits).</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Collapse the selection</td>
+</tr>
+</tbody></table>
+<p>Pointer: click to place the caret, drag to select (mouse/pen), double-click selects a word, triple-click selects all.</p>
+<h3 id="54-passwordinput">5.4 <code>PasswordInput</code><a class="anchor" href="#54-passwordinput" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/password.png" width="562" height="300" loading="lazy" decoding="async" alt="A masked password with a strength meter reading Good, and a second password revealed with the eye button"><pre><code class="language-ts">const pw = new PasswordInput(ui, { name: &#39;password&#39;, label: &#39;Password&#39;, required: true });
+pw.on(&#39;change&#39;, (s: Secret) =&gt; meter.update(s));
+</code></pre>
+<p>Inherits the text options except <code>multiline</code>/<code>rows</code>. Defaults: <code>maxLength: 128</code>, <code>normalize: &#39;NFKC&#39;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>showVisibilityToggle</code></td>
+<td><code>true</code></td>
+<td>Eye button.</td>
+</tr>
+<tr>
+<td><code>revealTimeoutMs</code></td>
+<td><code>10000</code></td>
+<td>Auto re-obscure. <code>0</code> = never.</td>
+</tr>
+<tr>
+<td><code>revealLastChar</code></td>
+<td><code>&#39;auto&#39;</code></td>
+<td>Briefly show the last typed character: <code>&#39;auto&#39;</code> = touch devices only, or <code>true</code>/<code>false</code>.</td>
+</tr>
+<tr>
+<td><code>revealLastCharMs</code></td>
+<td><code>1000</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>obscuringCharacter</code></td>
+<td><code>&#39;•&#39;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>allowPaste</code></td>
+<td><code>true</code></td>
+<td>Keep it on so password managers work via paste.</td>
+</tr>
+<tr>
+<td><code>capsLockWarning</code></td>
+<td><code>true</code></td>
+<td>Helper line shows &quot;Caps Lock is on&quot;.</td>
+</tr>
+</tbody></table>
+<p>Built-in behaviour: copy/cut blocked, no undo history, word navigation jumps to the ends, re-obscured on blur
+and when the tab is hidden, and the proxy switches to <code>type=password</code> (keyboards don&#39;t learn the value).
+Extra members: <code>isRevealed</code>, <code>setRevealed(bool)</code>.</p>
+<h3 id="55-checkbox">5.5 <code>Checkbox</code><a class="anchor" href="#55-checkbox" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/choices.png" width="562" height="228" loading="lazy" decoding="async" alt="Checkboxes, unchecked and checked, and switches, off and on"><pre><code class="language-ts">new Checkbox(ui, { name: &#39;terms&#39;, label: &#39;I accept the terms&#39;, required: true, requiredMessage: &#39;Please accept.&#39; });
+</code></pre>
+<p>Options: <code>checked</code>, <code>indeterminate</code> (shows a dash; cleared on next toggle). <code>required</code> means &quot;must be checked&quot;.
+Members: <code>toggle()</code>. Keyboard: Space.</p>
+<h3 id="56-switch">5.6 <code>Switch</code><a class="anchor" href="#56-switch" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">new Switch(ui, { name: &#39;alerts&#39;, label: &#39;Security alerts&#39;, description: &#39;Email me about new sign-ins.&#39;, value: true });
+</code></pre>
+<p>Laid out like a list tile (text on the left, switch on the right). Options: <code>value</code>, <code>description</code>.
+Members: <code>toggle()</code>. Keyboard: Space/Enter toggle, ← off, → on.</p>
+<h3 id="57-radiogroup">5.7 <code>RadioGroup&lt;T&gt;</code><a class="anchor" href="#57-radiogroup" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/radio.png" width="562" height="270" loading="lazy" decoding="async" alt="A vertical radio group for plans and a horizontal one for contact method"><pre><code class="language-ts">new RadioGroup(ui, {
+  name: &#39;plan&#39;, label: &#39;Plan&#39;, direction: &#39;horizontal&#39;, value: &#39;free&#39;,
+  options: [{ value: &#39;free&#39;, label: &#39;Free&#39; }, { value: &#39;pro&#39;, label: &#39;Pro&#39; }, { value: &#39;team&#39;, label: &#39;Team&#39;, disabled: true }],
+});
+</code></pre>
+<p>One Tab stop for the whole group. ↑ ↓ ← → move <strong>and</strong> select (skipping disabled options); Space selects.
+Horizontal groups wrap to new rows when narrow. <code>setValue()</code> ignores values that aren&#39;t declared options.</p>
+<h3 id="58-select">5.8 <code>Select&lt;T&gt;</code><a class="anchor" href="#58-select" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/select.png" width="744" height="356" loading="lazy" decoding="async" alt="A closed select with a placeholder, and an open select listing team sizes with the current one highlighted"><pre><code class="language-ts">new Select(ui, { name: &#39;country&#39;, label: &#39;Country&#39;, placeholder: &#39;Choose…&#39;, options: [{ value: &#39;IN&#39;, label: &#39;India&#39; }, ...] });
+</code></pre>
+<p>The menu opens in <code>ui.overlay</code>, flips above the field when there&#39;s no room below, follows the field while
+scrolling, and scrolls by wheel or touch drag (shows <code>dropdownMaxVisible</code> rows).</p>
+<table>
+<thead>
+<tr>
+<th>Keys (closed)</th>
+<th>Action</th>
+<th>Keys (open)</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enter / Space / Alt+↓</td>
+<td>Open</td>
+<td>↑ ↓ Home End</td>
+<td>Move highlight</td>
+</tr>
+<tr>
+<td>↑ ↓</td>
+<td>Change value directly</td>
+<td>Enter / Space</td>
+<td>Choose</td>
+</tr>
+<tr>
+<td>Letters</td>
+<td>Type-ahead select</td>
+<td>Letters</td>
+<td>Type-ahead highlight</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Esc</td>
+<td>Close</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Tab</td>
+<td>Close and move on</td>
+</tr>
+</tbody></table>
+<p>Members: <code>isOpen</code>, <code>setOpen(bool)</code>.</p>
+<h3 id="59-slider">5.9 <code>Slider</code><a class="anchor" href="#59-slider" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/slider.png" width="562" height="226" loading="lazy" decoding="async" alt="Two sliders: a formatted budget of $1,800 and years of experience at 6"><pre><code class="language-ts">new Slider(ui, { name: &#39;age&#39;, label: &#39;Age&#39;, min: 18, max: 99, step: 1, value: 30, format: (v) =&gt; `${v} yrs` });
+</code></pre>
+<p>Options: <code>min</code> (0), <code>max</code> (100), <code>step</code> (1), <code>value</code>, <code>format</code>, <code>showValue</code> (true).
+Keyboard: arrows ±step, PageUp/PageDown ±10%, Home/End min/max. Dragging captures the pointer, so
+a scroll view won&#39;t pan while you drag the thumb.</p>
+<h3 id="510-button">5.10 <code>Button</code><a class="anchor" href="#510-button" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/buttons.png" width="702" height="192" loading="lazy" decoding="async" alt="Button variants primary, secondary, outline, ghost and danger, plus a loading and a disabled button"><pre><code class="language-ts">new Button(ui, { name: &#39;save&#39;, text: &#39;Save&#39;, variant: &#39;primary&#39;, onPress: async () =&gt; { await save(); } });
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>text</code></td>
+<td><strong>required</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>&#39;primary&#39;</code></td>
+<td><code>&#39;primary&#39; | &#39;secondary&#39; | &#39;outline&#39; | &#39;ghost&#39; | &#39;danger&#39;</code></td>
+</tr>
+<tr>
+<td><code>block</code></td>
+<td><code>true</code></td>
+<td>Fill the width; <code>false</code> sizes to the text.</td>
+</tr>
+<tr>
+<td><code>onPress</code></td>
+<td>none</td>
+<td>If it returns a Promise, the button shows a spinner and ignores presses until it settles.</td>
+</tr>
+</tbody></table>
+<p>Members: <code>text</code>, <code>variant</code>, <code>loading</code>, <code>press()</code>. Keyboard: Enter/Space (key repeat ignored).</p>
+<h3 id="511-otpinput">5.11 <code>OtpInput</code><a class="anchor" href="#511-otpinput" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/otp.png" width="562" height="204" loading="lazy" decoding="async" alt="A six-digit code input in two groups of three, with three digits entered"><pre><code class="language-ts">const otp = new OtpInput(ui, {
+  name: &#39;code&#39;, label: &#39;Verification code&#39;, required: true,
+  length: 6, groupSize: 3, autoSubmit: true, webOtp: true,
+  info: &#39;The code arrives by SMS.&#39;,
+});
+otp.on(&#39;complete&#39;, (code) =&gt; console.log(&#39;all digits entered&#39;));
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>length</code></td>
+<td><code>6</code></td>
+<td>Number of digit boxes, 4–10.</td>
+</tr>
+<tr>
+<td><code>groupSize</code></td>
+<td><code>0</code></td>
+<td>Visual grouping with a dash, e.g. <code>3</code> → <code>123 – 456</code>.</td>
+</tr>
+<tr>
+<td><code>obscure</code></td>
+<td><code>false</code></td>
+<td>Show <code>•</code> instead of digits.</td>
+</tr>
+<tr>
+<td><code>autoSubmit</code></td>
+<td><code>false</code></td>
+<td>Emits <code>submit</code> when the last box is filled, so a bound <code>Form</code> submits immediately.</td>
+</tr>
+<tr>
+<td><code>webOtp</code></td>
+<td><code>false</code></td>
+<td>Android Chrome: reads the code from an incoming SMS with the WebOTP API. The SMS must end with <code>@your.domain #123456</code>.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>&#39;&#39;</code></td>
+<td>Initial digits.</td>
+</tr>
+</tbody></table>
+<p>Behaviour:</p>
+<ul>
+<li><strong>Digits only.</strong> Anything else is rejected with a short shake. Full-width digits (<code>１２３</code>) are normalised.</li>
+<li><strong>Paste and autofill.</strong> A full-length code (<code>123-456</code>, <code>123 456</code>, from SMS autofill or paste) replaces all boxes
+at once. Separators are stripped.</li>
+<li><strong>Mobile.</strong> Numeric keypad (<code>inputMode: &#39;numeric&#39;</code>) and <code>autocomplete=&quot;one-time-code&quot;</code>, so iOS and Android offer
+the code from SMS above the keyboard.</li>
+<li><strong>Editing.</strong> Typing overwrites at the caret and advances. Backspace deletes back; ← → Home End move; Ctrl/⌘+Backspace
+clears to the start; Esc clears everything; Enter submits.</li>
+<li><strong>Validation.</strong> A partially filled code shows &quot;Enter all N digits.&quot; <code>required</code> handles the empty case.</li>
+<li><strong>Errors.</strong> Server errors (e.g. &quot;Incorrect code. 4 attempts left.&quot;) turn all boxes red and shake the group.</li>
+<li><strong>Security.</strong> Digits live in a <code>SecureBuffer</code>; copy/cut are blocked; <code>sensitive = true</code>, so <code>Form.wipeSecrets()</code>
+clears the code after every submit attempt.</li>
+</ul>
+<p>Members: <code>length</code>, <code>isComplete</code>, <code>clear()</code>, <code>obscure</code>, <code>autoSubmit</code>.</p>
+<h3 id="512-datepicker-calendar-with-optional-time">5.12 <code>DatePicker</code> (calendar with optional time)<a class="anchor" href="#512-datepicker-calendar-with-optional-time" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/date.png" width="784" height="536" loading="lazy" decoding="async" alt="A closed date and time picker showing Fri, Dec 4, 2026 at 10:30 AM, and an open calendar for December 2026"><pre><code class="language-ts">const dob = new DatePicker(ui, {
+  name: &#39;dateOfBirth&#39;, label: &#39;Date of birth&#39;, required: true,
+  max: &#39;today&#39;, min: &#39;1900-01-01&#39;,
+});
+const meeting = new DatePicker(ui, {
+  name: &#39;meeting&#39;, label: &#39;Meeting&#39;,
+  min: &#39;today&#39;, max: &#39;today+60&#39;,
+  time: { step: 30, hour12: false, defaultTime: &#39;10:00&#39; },
+  isDateDisabled: (iso) =&gt; [0, 6].includes(new Date(iso + &#39;T00:00&#39;).getDay()), // no weekends
+});
+meeting.getValue();   // &#39;2026-11-24T10:30&#39;
+meeting.getDate();    // JS Date in local time
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>value</code></td>
+<td><code>null</code></td>
+<td><code>&#39;YYYY-MM-DD&#39;</code> or <code>&#39;YYYY-MM-DDTHH:mm&#39;</code>. Invalid dates (e.g. <code>2026-02-30</code>) are ignored.</td>
+</tr>
+<tr>
+<td><code>min</code> / <code>max</code></td>
+<td>none</td>
+<td>ISO date, <code>&#39;today&#39;</code>, or <code>&#39;today±N&#39;</code> days. Out-of-range days are struck through.</td>
+</tr>
+<tr>
+<td><code>isDateDisabled</code></td>
+<td>none</td>
+<td><code>(isoDate) =&gt; boolean</code> for weekends, holidays, booked days.</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td><code>false</code></td>
+<td><code>true</code> or <code>{ step = 15, hour12 = locale, defaultTime = &#39;09:00&#39; }</code>. Adds an hour/minute (and AM/PM) row.</td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td>browser</td>
+<td>Month and day names, formats, and the default week start.</td>
+</tr>
+<tr>
+<td><code>firstDayOfWeek</code></td>
+<td>locale</td>
+<td>0 = Sunday … 6 = Saturday.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td>&quot;Select a date&quot;</td>
+<td></td>
+</tr>
+<tr>
+<td><code>clearable</code></td>
+<td><code>!required</code></td>
+<td>× in the field and a Clear button in the popup.</td>
+</tr>
+</tbody></table>
+<p><strong>Popup:</strong> month grid with ‹ › arrows; click the title for a month view, and again for a year view (12 years per
+page), so a date of birth takes a few clicks. &quot;Today&quot; jumps and selects; with time, picking a day keeps the popup
+open until <strong>Done</strong>. The popup flips above the field and stays on screen on phones.</p>
+<table>
+<thead>
+<tr>
+<th>Keys (popup open)</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>← → ↑ ↓</td>
+<td>Previous/next day, previous/next week</td>
+</tr>
+<tr>
+<td>PageUp / PageDown</td>
+<td>Previous/next month (with Shift: year)</td>
+</tr>
+<tr>
+<td>Home / End</td>
+<td>Start/end of the week</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Today</td>
+</tr>
+<tr>
+<td>Enter / Space</td>
+<td>Choose the highlighted date (month/year in those views)</td>
+</tr>
+<tr>
+<td>Tab / Shift+Tab</td>
+<td>Calendar → hour → minute → AM/PM (time mode)</td>
+</tr>
+<tr>
+<td>↑ ↓ or digits (time)</td>
+<td>Change hour/minute; A/P sets AM/PM; Enter closes</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Back from month/year view, or close</td>
+</tr>
+</tbody></table>
+<p>Closed: Enter / Space / Alt+↓ / F4 opens; Delete or Backspace clears. Screen readers hear the full date
+(&quot;Tuesday, 24 November 2026, 11:30&quot;), whether it&#39;s unavailable or selected, and month changes.</p>
+<p>Values are plain local strings with no timezone, so the browser and the server always agree on the day. If you need
+an instant in time, combine the value with the user&#39;s timezone on the server.</p>
+<h3 id="513-phoneinput-number-with-country-code">5.13 <code>PhoneInput</code> (number with country code)<a class="anchor" href="#513-phoneinput-number-with-country-code" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/controls/phone.png" width="562" height="160" loading="lazy" decoding="async" alt="A phone input with the India +91 country code and a formatted number"><pre><code class="language-ts">const phone = new PhoneInput(ui, {
+  name: &#39;phone&#39;, label: &#39;Mobile&#39;, required: true,
+  defaultCountry: &#39;IN&#39;,
+  preferredCountries: [&#39;IN&#39;, &#39;US&#39;, &#39;GB&#39;],
+});
+phone.getValue();   // &#39;+919876543210&#39;
+phone.getParts();   // { country: { iso: &#39;IN&#39;, dial: &#39;91&#39;, … }, national: &#39;9876543210&#39;, e164: &#39;+919876543210&#39; }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>defaultCountry</code></td>
+<td>browser region, else <code>US</code></td>
+<td>ISO 3166 code.</td>
+</tr>
+<tr>
+<td><code>preferredCountries</code></td>
+<td><code>[]</code></td>
+<td>Shown first in the menu.</td>
+</tr>
+<tr>
+<td><code>onlyCountries</code></td>
+<td>all</td>
+<td>Restrict the list.</td>
+</tr>
+<tr>
+<td><code>countries</code></td>
+<td>built-in ~40</td>
+<td>Your own <code>Country[]</code> (<code>iso</code>, <code>name</code>, <code>dial</code>, <code>pattern</code>, <code>min</code>, <code>max</code>, <code>trunk</code>).</td>
+</tr>
+<tr>
+<td><code>showFlags</code></td>
+<td>on, except Windows</td>
+<td>Windows has no flag emoji; the ISO code is shown instead.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>&#39;&#39;</code></td>
+<td>E.164; the country is detected from it.</td>
+</tr>
+<tr>
+<td><code>mobileOnly</code></td>
+<td><code>false</code></td>
+<td>Accept mobile numbers only, by their leading digits (&quot;Enter a mobile number for India.&quot;).</td>
+</tr>
+</tbody></table>
+<p>Behaviour:</p>
+<ul>
+<li><strong>Two tab stops in one field:</strong> the country menu (type-ahead: &quot;uni&quot; → United…), then the number. One label, one
+error message; both parts turn red when invalid.</li>
+<li><strong>Live formatting</strong> with the country&#39;s pattern: <code>98765 43210</code>, <code>(201) 555-0123</code>, <code>7911 123456</code>.</li>
+<li><strong>International input:</strong> pasting or autofilling <code>+44 7911 123456</code> / <code>0044…</code>, or typing <code>+44…</code>, switches the country.
+The longest dial code wins, and the current country is kept for shared codes (+1 US/CA).</li>
+<li><strong>Domestic prefix:</strong> a leading trunk <code>0</code> (or <code>8</code> for Russia) is dropped.</li>
+<li><strong>Validation:</strong> national length must fit the country (&quot;Enter a valid India number (10 digits).&quot;), and the
+leading digits must be possible there (no US area code starting with 1, no Indian number starting with 0). The
+result is always valid E.164. On the server, <code>validatePhone(e164, { countries, mobileOnly })</code> applies the same
+rules and returns the country.</li>
+<li><strong>Screen readers:</strong> the number part is announced with its country (&quot;Mobile, United Kingdom +44&quot;).</li>
+</ul>
+<p>Members: <code>countryField</code> (a <code>Select</code>), <code>numberField</code> (a <code>TextInput</code>), <code>getParts()</code>. Exported data:
+<code>PHONE_COUNTRIES</code>, <code>PHONE_RULES</code>, <code>formatNational()</code>, <code>flagEmoji()</code>, <code>phoneNumberError()</code>, <code>validatePhone()</code>.</p>
+<h3 id="514-signaturepad-handwritten-canvas-signature-pixiformuisignature">5.14 <code>SignaturePad</code> (handwritten canvas signature, <code>pixiformui/signature</code>)<a class="anchor" href="#514-signaturepad-handwritten-canvas-signature-pixiformuisignature" aria-label="Link to this section">#</a></h3>
+<p>Separate subpath export so forms without signatures don&#39;t load it. Importing <code>pixiformui/signature</code> registers the
+<code>&#39;signature&#39;</code> field type for declarative configs and <code>&lt;pixi-form&gt;</code>:</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+import { signatureField } from &#39;pixiformui/signature&#39;;
+
+await mountPixiForm(host, {
+  fields: [
+    { type: &#39;text&#39;, name: &#39;name&#39;, label: &#39;Full name&#39;, required: true },
+    signatureField({ name: &#39;signature&#39;, label: &#39;Signature&#39;, required: true, format: &#39;svg&#39; }),
+  ],
+  onSubmit: async (values) =&gt; ({ ok: true }),
+});
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>height</code></td>
+<td><code>140</code></td>
+<td>Signature box height in CSS pixels (minimum <code>88</code>).</td>
+</tr>
+<tr>
+<td><code>penWidth</code></td>
+<td><code>2.2</code></td>
+<td>Ink stroke thickness in CSS pixels.</td>
+</tr>
+<tr>
+<td><code>penColor</code></td>
+<td>theme text</td>
+<td>24-bit RGB hex (<code>0x111827</code>). Adapts to light/dark themes when omitted.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>&#39;svg&#39;</code></td>
+<td>Value returned by <code>getValue()</code> and <code>form.serialize()</code>: <code>&#39;svg&#39;</code>, <code>&#39;png&#39;</code> (data URL), or <code>&#39;json&#39;</code> (vector strokes).</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>&#39;Sign here&#39;</code></td>
+<td>Hint text shown while empty.</td>
+</tr>
+<tr>
+<td><code>backgroundColor</code></td>
+<td>transparent</td>
+<td>CSS background used by <code>toDataURL()</code> and <code>format: &#39;png&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>&#39;&#39;</code></td>
+<td>Initial SVG or JSON signature.</td>
+</tr>
+</tbody></table>
+<p>Behaviour:</p>
+<ul>
+<li><strong>Smooth curves &amp; touch lock:</strong> draws quadratic Bézier ink strokes and captures active pointer drags so touch
+signing on phones does not scroll the page.</li>
+<li><strong>Undo &amp; Clear:</strong> built-in <code>Undo</code> (<code>Ctrl/⌘+Z</code>) and <code>Clear</code> (<code>Backspace</code>/<code>Delete</code>) actions inside the box, with
+screen-reader announcements.</li>
+<li><strong>Members:</strong> <code>undo()</code>, <code>clear()</code>, <code>getStrokes()</code>, <code>setStrokes()</code>, <code>toSvg()</code>, <code>toJSON()</code>, <code>toDataURL(type?, quality?)</code>,
+and standalone helpers <code>strokesToSvg()</code>, <code>parseSignatureValue()</code>, <code>signatureField()</code>.</li>
+</ul>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/tutorial-build-a-sign-in-form/"><small>Previous</small>Tutorial: build a sign-in form</a><a rel="next" href="/docs/guide/the-form-controller/"><small>Next</small>The Form controller</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

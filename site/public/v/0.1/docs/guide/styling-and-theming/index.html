@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Styling and theming · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Theme PixiFormUI forms: palette API with theme, text and accent colours, presets, light and dark modes, and contrast checks." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Styling and theming · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Theme PixiFormUI forms: palette API with theme, text and accent colours, presets, light and dark modes, and contrast checks." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Styling and theming","item":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/","name":"Styling and theming · PixiFormUI Developer Guide","description":"Theme PixiFormUI forms: palette API with theme, text and accent colours, presets, light and dark modes, and contrast checks.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/#article","headline":"Styling and theming","description":"Theme PixiFormUI forms: palette API with theme, text and accent colours, presets, light and dark modes, and contrast checks.","url":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/styling-and-theming/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#91-palette-api-theme-text-and-accent-colours">9.1 Palette API: theme, text and accent colours</a></li><li><a href="#92-four-levels-of-control">9.2 Four levels of control</a></li><li><a href="#93-size-and-typography-tokens">9.3 Size and typography tokens</a></li><li><a href="#94-colour-tokens">9.4 Colour tokens</a></li><li><a href="#95-fonts">9.5 Fonts</a></li><li><a href="#96-dark-mode">9.6 Dark mode</a></li><li><a href="#97-changing-how-a-built-in-control-draws">9.7 Changing how a built-in control draws</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/" aria-current="page"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Styling and theming</li></ol></nav>
+        <p class="eyebrow">Chapter 9</p>
+        <h1 id="9-styling-and-theming">Styling and theming</h1>
+<p>All styling is done with <strong>theme tokens</strong>, not CSS. Themes are frozen objects; overrides are deep-merged.</p>
+<h3 id="91-palette-api-theme-text-and-accent-colours">9.1 Palette API: theme, text and accent colours<a class="anchor" href="#91-palette-api-theme-text-and-accent-colours" aria-label="Link to this section">#</a></h3>
+<p>The quickest way to brand a form is to describe it with <strong>three colour groups</strong>. <code>createFormTheme()</code> derives every
+other token from them: hover and pressed shades, focus ring, selection, tracks, disabled and placeholder text, and a
+contrast-safe text colour on the accent.</p>
+<pre><code class="language-ts">import { createFormTheme, checkContrast } from &#39;./lib&#39;;
+
+const theme = createFormTheme(
+  {
+    mode: &#39;light&#39;,                        // base for anything not given (&#39;light&#39; | &#39;dark&#39;)
+    theme: {                              // &quot;theme colors&quot;: surfaces and lines
+      background: 0xf5f7fb,               //   page / canvas
+      surface: 0xffffff,                  //   fields, cards, menus
+      border: 0xd0d7e2,                   //   field borders (borderHover is derived)
+    },
+    text: {                               // &quot;text colors&quot;
+      primary: 0x0f172a,                  //   values and labels
+      secondary: 0x475569,                //   helper text, descriptions, icons
+      // disabled, placeholder and onAccent are derived if omitted
+    },
+    accent: {                             // &quot;accent colors&quot; (or just: accent: 0x0f766e)
+      base: 0x0f766e,                     //   buttons, focus border, checked states
+      // hover, pressed, focusRing, selection, caret are derived if omitted
+    },
+    status: { error: 0xc81e1e },          // optional: error, warning, success
+  },
+  { radius: 12, fontSize: 16 },           // optional non-colour tokens
+);
+
+console.warn(checkContrast(theme));       // [] when every text pair meets WCAG AA
+new FormUI(app, { theme });
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Keys</th>
+<th>Derived when omitted</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>theme</code></td>
+<td><code>background</code>, <code>surface</code>, <code>border</code>, <code>borderHover</code>, <code>shadow</code></td>
+<td><code>borderHover</code> from border + text; hover and disabled surfaces; tracks</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td><code>primary</code>, <code>secondary</code>, <code>disabled</code>, <code>placeholder</code>, <code>onAccent</code></td>
+<td><code>secondary</code> from primary; disabled and placeholder by blending with the surface; <code>onAccent</code> = white or near-black, whichever contrasts better</td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td><code>base</code>, <code>hover</code>, <code>pressed</code>, <code>focusRing</code>, <code>selection</code>, <code>caret</code></td>
+<td>Shades of <code>base</code> (lighter in dark mode, darker in light mode)</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>error</code>, <code>warning</code>, <code>success</code></td>
+<td>Base theme&#39;s values</td>
+</tr>
+</tbody></table>
+<p><strong>Presets:</strong> <code>presetTheme(name, mode)</code> with <code>name</code> from <code>accentPalettes</code>: <code>indigo</code>, <code>teal</code>, <code>rose</code>, <code>amber</code>,
+<code>violet</code>, <code>slate</code>. Each has a tuned light and dark accent. The demo&#39;s app-bar swatches use these.</p>
+<pre><code class="language-ts">ui.setTheme(presetTheme(&#39;teal&#39;, &#39;dark&#39;));
+</code></pre>
+<p><strong>Contrast helpers:</strong> <code>contrastRatio(a, b)</code>, <code>luminance(c)</code>, <code>readableOn(bg)</code>, and <code>checkContrast(theme)</code>, which
+checks text, helper, button, error and focus colours against WCAG AA and lists any failures.</p>
+<h3 id="92-four-levels-of-control">9.2 Four levels of control<a class="anchor" href="#92-four-levels-of-control" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">import { lightTheme, darkTheme, createTheme, themeFromSeed } from &#39;./lib&#39;;
+
+// 1. Choose a base, or derive one from your brand colour
+const ui = new FormUI(app, { theme: themeFromSeed(0x0f766e) });
+
+// 2. Override any token globally
+const brand = createTheme(lightTheme, {
+  fontFamily: [&#39;Inter&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;],
+  radius: 14, controlHeight: 52, buttonRadius: 26, borderWidth: 2,
+  colors: { primary: 0xe11d48, primaryHover: 0xbe123c, borderFocus: 0xe11d48, focusRing: 0xfda4af, caret: 0xe11d48 },
+});
+const ui2 = new FormUI(app, { theme: brand });   // or: new FormUI(app, { theme: lightTheme, themeOverrides: {...} })
+
+// 3. Switch at runtime: every control redraws
+ui.setTheme(darkTheme);
+app.renderer.background.color = darkTheme.colors.background;
+
+// 4. Per-control overrides
+new Button(ui, { name: &#39;delete&#39;, text: &#39;Delete account&#39;, variant: &#39;danger&#39;, theme: { buttonRadius: 4 } });
+otp.setThemeOverride({ fontFamily: [&#39;ui-monospace&#39;, &#39;monospace&#39;], fontSize: 22 });
+</code></pre>
+<p>Per-control overrides stay in effect across <code>setTheme()</code> calls: they&#39;re re-applied on top of the new base.</p>
+<h3 id="93-size-and-typography-tokens">9.3 Size and typography tokens<a class="anchor" href="#93-size-and-typography-tokens" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Light/dark default</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fontFamily</code></td>
+<td>system-ui stack</td>
+<td>All text</td>
+</tr>
+<tr>
+<td><code>fontSize</code> / <code>fontWeight</code></td>
+<td>15 / 400</td>
+<td>Field text, labels of inline controls</td>
+</tr>
+<tr>
+<td><code>labelFontSize</code> / <code>labelFontWeight</code></td>
+<td>13 / 600</td>
+<td>Labels above controls</td>
+</tr>
+<tr>
+<td><code>helperFontSize</code></td>
+<td>12</td>
+<td>Helper and error lines, counters</td>
+</tr>
+<tr>
+<td><code>titleFontSize</code></td>
+<td>22</td>
+<td><code>Label</code> title variant</td>
+</tr>
+<tr>
+<td><code>lineHeight</code></td>
+<td>1.45</td>
+<td>Multiplier for all text</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>10</td>
+<td>Fields, select, menus</td>
+</tr>
+<tr>
+<td><code>borderWidth</code></td>
+<td>1.5</td>
+<td>Field borders</td>
+</tr>
+<tr>
+<td><code>controlHeight</code></td>
+<td>44</td>
+<td><code>TextInput</code>, <code>PasswordInput</code>, <code>Select</code></td>
+</tr>
+<tr>
+<td><code>paddingX</code> / <code>paddingY</code></td>
+<td>14 / 10</td>
+<td>Text inside fields</td>
+</tr>
+<tr>
+<td><code>labelGap</code> / <code>helperGap</code></td>
+<td>7 / 6</td>
+<td>Label→field, field→helper spacing</td>
+</tr>
+<tr>
+<td><code>focusRingWidth</code> / <code>focusRingOffset</code></td>
+<td>3 / 2</td>
+<td>Keyboard focus ring</td>
+</tr>
+<tr>
+<td><code>buttonHeight</code> / <code>buttonRadius</code></td>
+<td>44 / 10</td>
+<td><code>Button</code></td>
+</tr>
+<tr>
+<td><code>checkboxSize</code></td>
+<td>20</td>
+<td>Checkbox and radio</td>
+</tr>
+<tr>
+<td><code>toggleWidth</code> / <code>toggleHeight</code></td>
+<td>44 / 26</td>
+<td><code>Switch</code></td>
+</tr>
+<tr>
+<td><code>sliderTrackHeight</code> / <code>sliderThumbSize</code></td>
+<td>6 / 22</td>
+<td><code>Slider</code></td>
+</tr>
+<tr>
+<td><code>caretWidth</code> / <code>caretBlinkMs</code></td>
+<td>1.5 / 530</td>
+<td>Text caret</td>
+</tr>
+<tr>
+<td><code>dropdownItemHeight</code> / <code>dropdownMaxVisible</code></td>
+<td>38 / 6</td>
+<td><code>Select</code> menu</td>
+</tr>
+<tr>
+<td><code>animationSpeed</code></td>
+<td>0.25</td>
+<td>Checkbox/switch/radio/meter animations (0–1)</td>
+</tr>
+</tbody></table>
+<h3 id="94-colour-tokens">9.4 Colour tokens<a class="anchor" href="#94-colour-tokens" aria-label="Link to this section">#</a></h3>
+<p>Colours are numbers (<code>0xRRGGBB</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Tokens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Surfaces</td>
+<td><code>background</code>, <code>surface</code>, <code>surfaceHover</code>, <code>surfaceDisabled</code>, <code>overlay</code>, <code>shadow</code></td>
+</tr>
+<tr>
+<td>Borders and focus</td>
+<td><code>border</code>, <code>borderHover</code>, <code>borderFocus</code>, <code>focusRing</code></td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>text</code>, <code>textMuted</code>, <code>textDisabled</code>, <code>placeholder</code></td>
+</tr>
+<tr>
+<td>Brand</td>
+<td><code>primary</code>, <code>primaryHover</code>, <code>primaryPressed</code>, <code>primaryText</code></td>
+</tr>
+<tr>
+<td>Secondary buttons</td>
+<td><code>secondary</code>, <code>secondaryHover</code>, <code>secondaryText</code></td>
+</tr>
+<tr>
+<td>Status</td>
+<td><code>error</code>, <code>warning</code>, <code>success</code></td>
+</tr>
+<tr>
+<td>Editing</td>
+<td><code>selection</code>, <code>caret</code></td>
+</tr>
+<tr>
+<td>Range controls</td>
+<td><code>track</code>, <code>thumb</code></td>
+</tr>
+<tr>
+<td>Inverse (toast, privacy screen)</td>
+<td><code>inverseSurface</code>, <code>inverseText</code></td>
+</tr>
+</tbody></table>
+<p>Utilities: <code>mix(a, b, t)</code> blends two colours; <code>themeFromSeed(seed, dark?)</code> derives primary, hover, pressed,
+focus and selection colours from one brand colour.</p>
+<h3 id="95-fonts">9.5 Fonts<a class="anchor" href="#95-fonts" aria-label="Link to this section">#</a></h3>
+<p>Canvas text needs fonts that are <strong>already loaded</strong> when measured:</p>
+<pre><code class="language-css">/* public/fonts.css (same origin: the CSP allows font-src &#39;self&#39;) */
+@font-face { font-family: &#39;Inter&#39;; src: url(&#39;/fonts/Inter.woff2&#39;) format(&#39;woff2&#39;); font-display: block; }
+</code></pre>
+<pre><code class="language-ts">await document.fonts.load(&#39;15px Inter&#39;);
+await document.fonts.ready;
+const ui = new FormUI(app, { theme: createTheme(lightTheme, { fontFamily: [&#39;Inter&#39;, &#39;system-ui&#39;, &#39;sans-serif&#39;] }) });
+</code></pre>
+<p>If you swap fonts after creating the UI, call <code>ui.setTheme(ui.theme)</code> to re-measure.</p>
+<h3 id="96-dark-mode">9.6 Dark mode<a class="anchor" href="#96-dark-mode" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">const mq = matchMedia(&#39;(prefers-color-scheme: dark)&#39;);
+const apply = () =&gt; {
+  const t = presetTheme(&#39;indigo&#39;, mq.matches ? &#39;dark&#39; : &#39;light&#39;);   // or darkTheme / lightTheme
+  ui.setTheme(t);
+  app.renderer.background.color = t.colors.background;
+};
+mq.addEventListener(&#39;change&#39;, apply);
+</code></pre>
+<h3 id="97-changing-how-a-built-in-control-draws">9.7 Changing how a built-in control draws<a class="anchor" href="#97-changing-how-a-built-in-control-draws" aria-label="Link to this section">#</a></h3>
+<p>Subclass it and override the protected hooks:</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>drawBody()</code></td>
+<td>Repaint the body. Call <code>super.drawBody()</code> first to add decorations.</td>
+</tr>
+<tr>
+<td><code>drawTrailing(w, h)</code></td>
+<td>Text fields: draw an icon on the right; reserve space with <code>this.trailingWidth = 36</code>.</td>
+</tr>
+<tr>
+<td><code>handleTrailingClick(e)</code></td>
+<td>Text fields: handle clicks there; return <code>true</code> if consumed.</td>
+</tr>
+<tr>
+<td><code>footerMessage()</code> / <code>footerColor()</code></td>
+<td>Customise the helper line (text and colour).</td>
+</tr>
+<tr>
+<td><code>drawFocus(x, y, w, h, r)</code></td>
+<td>Draw the standard focus ring around any rectangle.</td>
+</tr>
+<tr>
+<td><code>placeInfo(parent, x, cy)</code> / <code>infoIconSpace()</code></td>
+<td>Place the ⓘ icon in an inline-label layout and reserve space for it (see <code>Checkbox</code>).</td>
+</tr>
+<tr>
+<td><code>textStyle(kind, fill?, wrapWidth?)</code></td>
+<td>Get a themed text style (<code>&#39;body&#39; | &#39;label&#39; | &#39;helper&#39;</code>).</td>
+</tr>
+</tbody></table>
+<p>Example: a search field with a clear (×) button (also in <code>src/examples/SearchInput.ts</code>).</p>
+<pre><code class="language-ts">import { Graphics, TextInput, Icons, type FederatedPointerEvent, type TextInputOptions, type FormUI } from &#39;./lib&#39;;
+
+export class SearchInput extends TextInput {
+  private readonly clearIcon = new Graphics();
+  constructor(ui: FormUI, opts: TextInputOptions) {
+    super(ui, { inputMode: &#39;search&#39;, enterKeyHint: &#39;search&#39;, ...opts });
+    this.trailingWidth = 36;
+    this.body.addChild(this.clearIcon);
+    this.redraw();
+  }
+  protected override drawTrailing(w: number, h: number): void {
+    if (!this.clearIcon) return;                       // may run before the field exists
+    this.clearIcon.clear();
+    if (!this.isEmpty()) Icons.close(this.clearIcon, w - 20, h / 2, 18, this.theme.colors.textMuted);
+  }
+  protected override handleTrailingClick(e: FederatedPointerEvent): boolean {
+    if (e.getLocalPosition(this.body).x &lt; this.layoutWidth - 36 || this.isEmpty()) return false;
+    this.setValue(&#39;&#39;);
+    return true;
+  }
+}
+</code></pre>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/input-formatting-and-sanitisation/"><small>Previous</small>Input formatting and sanitisation</a><a rel="next" href="/docs/guide/layout/"><small>Next</small>Layout</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

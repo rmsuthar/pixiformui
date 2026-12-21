@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Server-side rendering · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Use PixiFormUI with server-side rendering in Next.js, Remix or Astro: an SSR-safe import, mounting in the browser, and a server-rendered placeholder that prevents layout shift." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Server-side rendering · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Use PixiFormUI with server-side rendering in Next.js, Remix or Astro: an SSR-safe import, mounting in the browser, and a server-rendered placeholder that prevents layout shift." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Server-side rendering","item":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/","name":"Server-side rendering · PixiFormUI Developer Guide","description":"Use PixiFormUI with server-side rendering in Next.js, Remix or Astro: an SSR-safe import, mounting in the browser, and a server-rendered placeholder that prevents layout shift.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/#article","headline":"Server-side rendering","description":"Use PixiFormUI with server-side rendering in Next.js, Remix or Astro: an SSR-safe import, mounting in the browser, and a server-rendered placeholder that prevents layout shift.","url":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/server-side-rendering-nextjs-remix-astro/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#react-and-nextjs">React and Next.js</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/" aria-current="page"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Server-side rendering</li></ol></nav>
+        <p class="eyebrow">Chapter 31</p>
+        <h1 id="31-server-side-rendering-nextjs-remix-astro">Server-side rendering (Next.js, Remix, Astro…)</h1>
+<p>PixiFormUI draws forms on a canvas, so the form itself renders in the browser. Everything around it works with
+server-side rendering:</p>
+<ul>
+<li><strong><code>pixiformui</code> is safe to import in server code.</strong> Importing it needs no <code>window</code>, <code>document</code> or <code>HTMLElement</code>, so
+server components, route handlers and SSR builds can import it (for example to share a config, or to use
+<code>evaluateCondition()</code>).</li>
+<li><strong><code>mountPixiForm()</code> runs in the browser.</strong> Call it after the page loads: in <code>useEffect</code> (React), <code>onMounted</code>
+(Vue), <code>onMount</code> (Svelte) or <code>ngAfterViewInit</code> (Angular). Called on a server, it throws a clear error.</li>
+<li><strong>A server-rendered placeholder.</strong> <code>pixiformSkeleton(config)</code> from <code>pixiformui/ssr</code> (a small separate entry point,
+so it stays out of your browser bundle) returns HTML with the form&#39;s title, labels and
+button, sized like the real controls (with <code>showIf</code> rules applied to the initial values). Render it inside the
+element you mount on; the form replaces it on its first frame. The page doesn&#39;t jump when the form appears, and
+visitors without JavaScript, and search engines, still see what the form asks for. Hidden-field values are never
+printed.</li>
+</ul>
+<pre><code class="language-ts">// On the server (any framework): the placeholder and its CSS
+import { pixiformSkeleton, PIXIFORM_SKELETON_CSS } from &#39;pixiformui/ssr&#39;;
+const html = `&lt;style&gt;${PIXIFORM_SKELETON_CSS}&lt;/style&gt;&lt;div id=&quot;signup&quot;&gt;${pixiformSkeleton(config)}&lt;/div&gt;`;
+
+// In the browser
+import { mountPixiForm } from &#39;pixiformui&#39;;
+mountPixiForm(document.getElementById(&#39;signup&#39;)!, config); // swaps the placeholder for the form
+</code></pre>
+<p>The skeleton uses classes only (no inline styles or scripts), so it works under a strict CSP: put
+<code>PIXIFORM_SKELETON_CSS</code> in your stylesheet, or in a <code>&lt;style&gt;</code> tag with your CSP nonce. It follows the visitor&#39;s
+light or dark mode, and a <code>&lt;noscript&gt;</code> message (<code>opts.noScriptMessage</code>) tells visitors without JavaScript that the
+form needs it.</p>
+<h3 id="react-and-nextjs">React and Next.js<a class="anchor" href="#react-and-nextjs" aria-label="Link to this section">#</a></h3>
+<p><code>&lt;PixiFormUI&gt;</code> from <code>pixiformui/react</code> includes <code>&#39;use client&#39;</code> at the top of the bundle and takes a <code>skeleton</code> prop.
+Import it directly from any client or Next.js Server Component:</p>
+<pre><code class="language-tsx">// app/SignupForm.tsx
+&#39;use client&#39;;
+import { PixiFormUI } from &#39;pixiformui/react&#39;;
+import { formConfig } from &#39;../src/form&#39;;
+
+export function SignupForm() {
+  return &lt;PixiFormUI config={formConfig} skeleton /&gt;;
+}
+</code></pre>
+<p>The server HTML then holds the placeholder; in the browser, the component mounts the form over it. Add
+<code>PIXIFORM_SKELETON_CSS</code> once, for example in <code>app/layout.tsx</code>:
+<code>&lt;style dangerouslySetInnerHTML={{ __html: PIXIFORM_SKELETON_CSS }} /&gt;</code>.</p>
+<p>For a complete, working setup, run <code>npm create pixiformui@latest my-app -- --template next</code>. It includes route
+handlers for the session and sign-up endpoints, with CSRF, encrypted passwords, proof-of-work, idempotency and
+validation from the same field definitions as the browser.</p>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/conditional-and-hidden-fields/"><small>Previous</small>Conditional and hidden fields</a><a rel="next" href="/docs/guide/encrypted-file-uploads/"><small>Next</small>Encrypted file uploads</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

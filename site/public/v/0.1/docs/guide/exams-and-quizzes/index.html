@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exams and quizzes · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Timed exams and quizzes with PixiFormUI: one question per screen, a countdown, mark-for-review, shuffling, and server-side scoring." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Exams and quizzes · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Timed exams and quizzes with PixiFormUI: one question per screen, a countdown, mark-for-review, shuffling, and server-side scoring." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Exams and quizzes","item":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/","name":"Exams and quizzes · PixiFormUI Developer Guide","description":"Timed exams and quizzes with PixiFormUI: one question per screen, a countdown, mark-for-review, shuffling, and server-side scoring.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/#article","headline":"Exams and quizzes","description":"Timed exams and quizzes with PixiFormUI: one question per screen, a countdown, mark-for-review, shuffling, and server-side scoring.","url":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/exams-and-quizzes/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#exam-rules-and-the-integrity-log">Exam rules and the integrity log</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/" aria-current="page"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Exams and quizzes</li></ol></nav>
+        <p class="eyebrow">Chapter 35</p>
+        <h1 id="35-exams-and-quizzes">Exams and quizzes</h1>
+<p><code>mountExam()</code> from <code>pixiformui/exam</code> (about 4 KB, sharing the core) turns a list of questions into a timed exam: one
+question per screen, built on <a href="/docs/guide/multi-step-forms/">multi-step forms</a>.</p>
+<pre><code class="language-ts">import { mountExam } from &#39;pixiformui/exam&#39;;
+
+const exam = await mountExam(host, {
+  title: &#39;Unit 3 quiz&#39;,
+  action: &#39;/api/answers&#39;, session: &#39;/api/session&#39;, // or onSubmit; encryption and the rest work as usual
+}, {
+  endsAt: deadlineFromYourServer,  // or timeLimit: 20 * 60 (seconds)
+  shuffleQuestions: true,
+  shuffleOptions: true,
+  questions: [
+    { id: &#39;q1&#39;, text: &#39;Which planet is the largest?&#39;, options: [&#39;Earth&#39;, &#39;Jupiter&#39;, &#39;Mars&#39;] }, // values a, b, c
+    { id: &#39;q2&#39;, text: &#39;Pick the gas giants&#39;, options: [{ value: &#39;jup&#39;, label: &#39;Jupiter&#39; }, { value: &#39;mar&#39;, label: &#39;Mars&#39; }] },
+    { id: &#39;q3&#39;, text: &#39;In one sentence: why do we have seasons?&#39;, answer: &#39;long&#39; },
+  ],
+  onFocusLost: (count) =&gt; console.log(&#39;left the page&#39;, count),
+});
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>What people see</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Timer</strong></td>
+<td>&quot;Time left 12:34&quot;, red in the last minute, announced to screen readers at 5 and 1 minutes. At zero the answers are submitted as they are, and the form locks.</td>
+</tr>
+<tr>
+<td><strong>Question navigator</strong></td>
+<td>Numbered squares: answered (filled), current (ring), marked for review (amber). Click, or arrow keys and Enter.</td>
+</tr>
+<tr>
+<td><strong>Mark for review</strong></td>
+<td>A checkbox per question; shown in the navigator and listed in the report.</td>
+</tr>
+<tr>
+<td><strong>Finishing early</strong></td>
+<td>With unanswered questions, the first press of &quot;Finish exam&quot; warns; the second submits.</td>
+</tr>
+<tr>
+<td><strong>No going back</strong></td>
+<td><code>allowBack: false</code> hides Back and the navigator.</td>
+</tr>
+</tbody></table>
+<p><strong>What your server receives:</strong> every answer by question <code>id</code> (a choice&#39;s value, or the text), plus <code>examReport</code>, a
+JSON string: <code>{ timeTakenMs, focusLost, marked: [&#39;q2&#39;], timedOut }</code>. Unanswered questions are <code>null</code>.</p>
+<p><strong>Keep it fair:</strong></p>
+<ul>
+<li><strong>Score on the server.</strong> Never send the correct answers to the browser. Option values don&#39;t change when options are
+shuffled, so scoring stays simple.</li>
+<li><strong>Enforce the deadline on the server.</strong> Pass <code>endsAt</code> from your server, so a reload doesn&#39;t restart the clock, and
+reject late submissions there.</li>
+<li><strong>Questions aren&#39;t in the page&#39;s HTML.</strong> They&#39;re drawn on the canvas, so they can&#39;t be scraped from the source or
+copied as text. Screen readers still receive them through the accessibility outline, and screenshots are always
+possible, so treat this as friction, not proof against cheating.</li>
+<li><strong>Focus loss is a signal, not proof.</strong> <code>focusLost</code> counts the times the window lost focus (another tab or app);
+decide in your own rules what it means.</li>
+</ul>
+<h3 id="exam-rules-and-the-integrity-log">Exam rules and the integrity log<a class="anchor" href="#exam-rules-and-the-integrity-log" aria-label="Link to this section">#</a></h3>
+<p>Every exam keeps an <strong>integrity log</strong> in <code>examReport.integrity</code>: each event with its reason, when it happened
+(milliseconds after the start) and, for departures, how long the candidate was away. Never any content: a paste
+is logged with its length, not its text.</p>
+<pre><code class="language-ts">await mountExam(host, config, {
+  questions,
+  integrity: { requireFullscreen: true, blockPaste: true, maxViolations: 3 },
+  onViolation: (type, count) =&gt; console.log(type, count),
+});
+// examReport.integrity → { violations: 3, counts: { &#39;tab-hidden&#39;: 2, paste: 1, &#39;typing-burst&#39;: 1 },
+//                          events: [{ type: &#39;tab-hidden&#39;, at: 41200, ms: 5300 }, …] }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Kind</th>
+<th>Detected when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tab-hidden</code></td>
+<td>rule break</td>
+<td>the exam tab is hidden (another tab), with how long</td>
+</tr>
+<tr>
+<td><code>window-blur</code></td>
+<td>rule break</td>
+<td>another window or app is used for more than a moment, with how long</td>
+</tr>
+<tr>
+<td><code>fullscreen-exit</code></td>
+<td>rule break</td>
+<td>the candidate leaves full screen (<code>requireFullscreen</code>, asked for on the first interaction)</td>
+</tr>
+<tr>
+<td><code>paste</code></td>
+<td>rule break</td>
+<td>text is pasted into an answer (blocked with <code>blockPaste</code>)</td>
+</tr>
+<tr>
+<td><code>typing-burst</code></td>
+<td>signal</td>
+<td>40+ characters appear in an open answer at once (an auto-typer, or pasting another way)</td>
+</tr>
+<tr>
+<td><code>resize</code></td>
+<td>signal</td>
+<td>the window becomes much narrower than the screen (for example, side by side with a chatbot)</td>
+</tr>
+<tr>
+<td><code>extended-display</code></td>
+<td>signal</td>
+<td>a second screen is connected (Chromium only)</td>
+</tr>
+<tr>
+<td><code>devtools-shortcut</code>, <code>print</code>, <code>context-menu</code></td>
+<td>signal</td>
+<td>developer-tool or print shortcuts, printing, right-click</td>
+</tr>
+</tbody></table>
+<p>Rule breaks show the candidate a warning (&quot;You left the exam tab. 2 of 3 allowed.&quot;; turn off with <code>warn: false</code>)
+and count towards <code>maxViolations</code>, which submits the answers and locks the exam (<code>endedBy: &#39;violations&#39;</code>).</p>
+<p><strong>What browsers can&#39;t detect:</strong> screenshots, a phone or second device, someone in the room, or a chatbot used on
+another device. Treat the log as signals for your own rules, never as proof on its own.</p>
+<p><code>exam.remainingMs</code>, <code>exam.marked</code>, <code>exam.focusLost</code>, <code>exam.violations</code>, <code>exam.integrity</code> and <code>exam.handle</code> (the
+usual form handle) are available from code. The core gained <code>allowBack</code>, a <code>header</code> slot, <code>form.lock()</code> and <code>form.submit({ skipValidation })</code> for this.</p>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/multi-step-forms/"><small>Previous</small>Multi-step forms</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

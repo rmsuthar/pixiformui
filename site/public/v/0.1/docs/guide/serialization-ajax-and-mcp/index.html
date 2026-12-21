@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Serialization, AJAX and MCP · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Serialize PixiFormUI forms to JSON with encrypted passwords, submit with AJAX without code, generate JSON Schema, and use MCP." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Serialization, AJAX and MCP · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Serialize PixiFormUI forms to JSON with encrypted passwords, submit with AJAX without code, generate JSON Schema, and use MCP." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Serialization, AJAX and MCP","item":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/","name":"Serialization, AJAX and MCP · PixiFormUI Developer Guide","description":"Serialize PixiFormUI forms to JSON with encrypted passwords, submit with AJAX without code, generate JSON Schema, and use MCP.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/#article","headline":"Serialization, AJAX and MCP","description":"Serialize PixiFormUI forms to JSON with encrypted passwords, submit with AJAX without code, generate JSON Schema, and use MCP.","url":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/serialization-ajax-and-mcp/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#251-serialize-and-load-values">25.1 Serialize and load values</a></li><li><a href="#252-ajax-without-code-action">25.2 AJAX without code (action)</a></li><li><a href="#253-json-schema-from-the-shared-rules">25.3 JSON Schema from the shared rules</a></li><li><a href="#254-mcp-let-an-ai-assistant-start-a-registration">25.4 MCP: let an AI assistant start a registration</a></li><li><a href="#255-encrypted-draft-autosave-pixiformuidrafts">25.5 Encrypted draft autosave (pixiformui/drafts)</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/" aria-current="page"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Serialization, AJAX and MCP</li></ol></nav>
+        <p class="eyebrow">Chapter 25</p>
+        <h1 id="25-serialization-ajax-and-mcp">Serialization, AJAX and MCP</h1>
+<h3 id="251-serialize-and-load-values">25.1 Serialize and load values<a class="anchor" href="#251-serialize-and-load-values" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">const data = await form.serialize({ encryptionKey: session.encryption });
+// { fullName: &#39;Ada Lovelace&#39;, phone: &#39;+447911123456&#39;, dateOfBirth: &#39;2001-11-22&#39;,
+//   experience: 3, newsletter: true, password: &#39;pfe1.…&#39; }
+</code></pre>
+<ul>
+<li>Values are JSON-safe (strings, numbers, booleans, null). Dates are ISO strings and phones are E.164.</li>
+<li>Password fields are encrypted as PFE1 envelopes bound to the key&#39;s single-use challenge and the field name. Empty
+ones become <code>&#39;&#39;</code>.</li>
+<li>Without <code>encryptionKey</code>, <code>serialize()</code> <strong>throws</strong> if a password field has content, so plaintext can&#39;t slip out.
+Use <code>secrets: &#39;omit&#39;</code> to leave password fields out (e.g. to save a draft locally). <code>include</code> and <code>exclude</code> pick
+fields.</li>
+<li><code>form.values()</code> still returns raw values: <code>Secret</code> handles for passwords, whose <code>JSON.stringify</code> is
+<code>&quot;[redacted]&quot;</code>.</li>
+</ul>
+<pre><code class="language-ts">const { applied, skipped } = form.setValues(record, { validate: true });
+// skipped: { password: &#39;secret field&#39;, plan: &#39;not allowed&#39;, nope: &#39;unknown field&#39; }
+</code></pre>
+<p><code>setValues</code> fills fields from saved data, a record being edited, or an agent&#39;s draft. Each value goes through the
+control&#39;s own checks: text is sanitised and length-limited, and choices must be one of the options. <strong>Password and
+one-time-code fields can never be set this way.</strong> With <code>mountPixiForm</code>, use <code>handle.form.serialize()</code> and
+<code>handle.form.setValues()</code>.</p>
+<h3 id="252-ajax-without-code-action">25.2 AJAX without code (<code>action</code>)<a class="anchor" href="#252-ajax-without-code-action" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">await mountPixiForm(host, {
+  fields: [/* … */],
+  action: &#39;/api/register&#39;,   // POST target
+  session: &#39;/api/session&#39;,   // → { csrfToken, encryption }
+});
+</code></pre>
+<p>On submit, PixiFormUI validates, serializes with password fields encrypted, and POSTs JSON via <code>secureSubmit</code>, which
+enforces same origin, sends the CSRF header, and refuses redirects. After a 403 it fetches the session once and
+retries. The server replies <code>{ ok, message?, fieldErrors?, challenge? }</code>:</p>
+<ul>
+<li><code>fieldErrors</code> appear under the matching fields, and the first one gets focus;</li>
+<li><code>message</code> is shown as a toast;</li>
+<li><code>challenge</code> replaces the used one, since PFE1 challenges are single-use.</li>
+</ul>
+<p>Cross-origin endpoints need <code>submitOptions: { allowedOrigins: [&#39;https://api.example.com&#39;] }</code> and HTTPS. With
+<code>&lt;pixi-form&gt;</code>, <code>action</code> also works from plain config, and no <code>pixiform-submit</code> event is fired.</p>
+<p>For full control, keep using <code>onSubmit</code> with <code>form.serialize()</code> and <code>secureSubmit()</code> (§4), or build your own
+<code>onSubmit</code> with <code>actionSubmitter({ action, session })</code>.</p>
+<h3 id="253-json-schema-from-the-shared-rules">25.3 JSON Schema from the shared rules<a class="anchor" href="#253-json-schema-from-the-shared-rules" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">import { rulesToJsonSchema, publicRules } from &#39;pixiformui&#39;;      // or shared/jsonSchema.ts on the server
+const schema = rulesToJsonSchema(registrationRules);             // secrets excluded by default
+</code></pre>
+<p>This produces JSON Schema 2020-12: types, <code>minLength</code>/<code>maxLength</code>, <code>pattern</code>, <code>enum</code>, <code>minimum</code>/<code>maximum</code>,
+<code>format: date</code>, <code>const: true</code> for consent, and readable descriptions for rules JSON Schema can&#39;t express (relative
+dates, ages, weekdays). Use it for MCP tools, OpenAPI or other form builders. The server stays authoritative with
+<code>validatePayload()</code>, and <code>validatePartial()</code> validates drafts that contain only some fields.</p>
+<h3 id="254-mcp-let-an-ai-assistant-start-a-registration">25.4 MCP: let an AI assistant start a registration<a class="anchor" href="#254-mcp-let-an-ai-assistant-start-a-registration" aria-label="Link to this section">#</a></h3>
+<p><code>server/mcp.ts</code> is an MCP server (stdio, no dependencies) with two tools:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>validate_registration</code></td>
+<td>Checks details against the shared rules. Read-only; returns field errors and what&#39;s missing.</td>
+</tr>
+<tr>
+<td><code>start_registration</code></td>
+<td>Saves the details as a <strong>draft</strong> and returns a link for the person to finish.</td>
+</tr>
+</tbody></table>
+<p><strong>Passwords never pass through the assistant.</strong> The tools&#39; schema has no password, password-confirmation or terms
+fields (<code>shared/agent.ts</code>), and calls that include them are refused. The flow is:</p>
+<ol>
+<li>The assistant collects non-secret details and calls <code>start_registration</code>.</li>
+<li>The MCP server POSTs them to <code>/api/drafts</code> with a bearer token (<code>AGENT_API_TOKEN</code>, or <code>.keys/agent-token</code> locally).
+The server validates them with <code>validatePartial</code> and stores a draft for 30 minutes.</li>
+<li>The assistant gives the person <code>https://your-site/#draft=&lt;id&gt;</code>. The 128-bit id is in the URL <strong>fragment</strong>, so it
+isn&#39;t sent in requests or <code>Referer</code> headers.</li>
+<li>The page claims the draft once (<code>POST /api/drafts/claim</code>, which needs a session and CSRF token), prefills the
+form with <code>setValues</code>, and the person sets the password and accepts the terms themselves.</li>
+</ol>
+<p>Run it and add it to an MCP client:</p>
+<pre><code class="language-bash">npm run mcp     # PIXIFORM_URL=https://your-site AGENT_API_TOKEN=… in production
+</code></pre>
+<pre><code class="language-json">{ &quot;mcpServers&quot;: { &quot;pixiform&quot;: { &quot;command&quot;: &quot;node&quot;,
+    &quot;args&quot;: [&quot;--experimental-strip-types&quot;, &quot;--no-warnings&quot;, &quot;/path/to/pixiform/server/mcp.ts&quot;],
+    &quot;env&quot;: { &quot;PIXIFORM_URL&quot;: &quot;http://localhost:8787&quot; } } } }
+</code></pre>
+<p>Agents driving a real browser (Playwright MCP, Chrome DevTools MCP) can also fill the canvas form directly. They
+find fields through the accessibility outline (<a href="/docs/guide/accessibility/">§18</a>), and their keystrokes count as trusted
+input. They can&#39;t read values back.</p>
+<h3 id="255-encrypted-draft-autosave-pixiformuidrafts">25.5 Encrypted draft autosave (<code>pixiformui/drafts</code>)<a class="anchor" href="#255-encrypted-draft-autosave-pixiformuidrafts" aria-label="Link to this section">#</a></h3>
+<p>For long forms (applications, multi-step onboarding), <code>enableDraftAutosave()</code> encrypts non-secret form values with
+AES-256-GCM (<code>PFDR1</code>, AAD bound to origin + storage key) before saving to <code>sessionStorage</code> or <code>localStorage</code>, and
+clears the draft automatically on <code>success</code>:</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+import { enableDraftAutosave } from &#39;pixiformui/drafts&#39;;
+
+const handle = await mountPixiForm(host, config);
+const autosave = await enableDraftAutosave(handle, {
+  storageKey: &#39;apply-draft-v1&#39;,
+  ttlMs: 24 * 60 * 60_000,
+});
+</code></pre>
+<ul>
+<li>Passwords, OTPs, and <code>HumanCheck</code> values are never persisted.</li>
+<li>When no explicit <code>key</code> is passed, a non-extractable AES-GCM <code>CryptoKey</code> is generated and kept in IndexedDB so
+reading Web Storage alone cannot decrypt the draft.</li>
+<li>Threat model, honestly: this protects a saved draft against offline theft of Web Storage and against other
+origins. It does <strong>not</strong> protect against a script running on your own origin (including an XSS): such a script
+can ask WebCrypto to decrypt with the IndexedDB key, exactly as the form itself does. Draft encryption is a
+storage-confidentiality layer, not a boundary against same-origin code — the same boundary as the rest of the
+library (see §16).</li>
+<li>Use <code>sealDraftSnapshot(handle, encryptionKey)</code> when saving drafts to your own server with PFE1.</li>
+</ul>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/analytics/"><small>Previous</small>Analytics</a><a rel="next" href="/docs/guide/events-and-loading/"><small>Next</small>Events and loading</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

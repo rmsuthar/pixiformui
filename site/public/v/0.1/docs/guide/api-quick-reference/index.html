@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API quick reference · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Quick reference for the PixiFormUI API: FormUI, Form, controls, layout, theming, security helpers and mountPixiForm options." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="API quick reference · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Quick reference for the PixiFormUI API: FormUI, Form, controls, layout, theming, security helpers and mountPixiForm options." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"API quick reference","item":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/","name":"API quick reference · PixiFormUI Developer Guide","description":"Quick reference for the PixiFormUI API: FormUI, Form, controls, layout, theming, security helpers and mountPixiForm options.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/#article","headline":"API quick reference","description":"Quick reference for the PixiFormUI API: FormUI, Form, controls, layout, theming, security helpers and mountPixiForm options.","url":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/api-quick-reference/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#generated-exports--signatures-from-typescript-sources">Generated exports &amp; signatures (from TypeScript sources)</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/" aria-current="page"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">API quick reference</li></ol></nav>
+        <p class="eyebrow">Chapter 22</p>
+        <h1 id="22-api-quick-reference">API quick reference</h1>
+<pre><code class="language-ts">// Runtime
+new FormUI(app, { theme?, themeOverrides?, host?, fitVisualViewport? })
+  .theme  .setTheme(theme, overrides?)  .content  .overlay  .focus  .announcer  .isTouch
+  .onInteraction(fn) → unsubscribe       events: themechange | focuschange | viewportchange
+
+// Controls (all extend Control&lt;V&gt;)
+new TextInput(ui, TextInputOptions)          → string
+new TextArea(ui, TextAreaOptions)            → string
+new PasswordInput(ui, PasswordInputOptions)  → Secret
+new OtpInput(ui, OtpInputOptions)            → string (digits)
+new DatePicker(ui, DatePickerOptions)        → &#39;YYYY-MM-DD&#39; | &#39;YYYY-MM-DDTHH:mm&#39; | null
+new PhoneInput(ui, PhoneInputOptions)        → &#39;+&lt;E.164&gt;&#39; | &#39;&#39;
+new Checkbox(ui, CheckboxOptions)            → boolean
+new Switch(ui, SwitchOptions)                → boolean
+new RadioGroup&lt;T&gt;(ui, RadioGroupOptions&lt;T&gt;)  → T | null
+new Select&lt;T&gt;(ui, SelectOptions&lt;T&gt;)          → T | null
+new Slider(ui, SliderOptions)                → number
+new Button(ui, ButtonOptions)                → null
+
+// Form
+new Form(ui, FormOptions).add(...).bindSubmit(btn)
+  .submit() .validate() .values() .get(name) .reset() .wipeSecrets() .destroy()
+  events: submitting | success | failure | invalid | blocked | idle
+
+// Layout and widgets
+new Column(items, gap?, padding?)   new Row(items, gap?, breakpoint?)   new ScrollView(ui, content)
+insets(v, h?, b?, l?)   new Label(ui, text, variant?)   new StrengthMeter(ui)   new Toast(ui)   new PrivacyScreen(ui, msg?)
+
+// Theme
+lightTheme  darkTheme  createTheme(base, overrides)  themeFromSeed(color, dark?)  mix(a, b, t)  cssFont(theme)
+createFormTheme({ mode, theme, text, accent, status }, tokens?)  presetTheme(name, mode)  accentPalettes
+contrastRatio(a, b)  readableOn(bg)  luminance(c)  checkContrast(theme)
+// every control: { info: &#39;tooltip text&#39; }   ui.tooltip.show(anchor, text) / hide()
+
+// Rules
+fromRule(rules, name)  ruleValidator(rule)                      // browser
+validatePayload(rules, body)  validateValue(rule, v, all)  checkPassword(pw, policy, ctx)   // shared
+
+// Security
+Secret: length isEmpty equals(other) count(pred) toUtf8() use(fn)
+SecureBuffer  sanitizeInput(text, opts)  Formatters.*  RateLimiter  BotGuard
+secureSubmit(url, body, { csrfToken?, allowedOrigins?, timeoutMs? })  readCsrfToken()
+sealSecret(secret, key, field)  sealBytes(bytes, key, field)                      // PFE1 browser
+openEnvelope(envelope, keysByKid, context)  loadKey(pem)  loadKeyRing(opts)       // PFE1 Node
+
+// Declarative config (§23): describe a form as data instead of writing canvas code
+mountPixiForm(host, config: PixiFormConfig) → Promise&lt;PixiFormHandle&gt;   // PixiFormHandle: values() get() on() submit() setVisible() setDir() destroy(); handle.form.setValues()
+config.fields: FieldConfig[]   config.theme: ThemeInput   // preset name, palette, or full Theme
+registerFieldType(type, create)                         // add a field type usable in plain configs (§32 does this for &#39;file&#39;, §5.14 for &#39;signature&#39;)
+PixiFormElement (the &lt;pixi-form&gt; element)  definePixiFormElement(tag?)  // &#39;pixiformui/standalone&#39; registers it on import
+el.config: PixiFormElementConfig   el.handle: PixiFormHandle | null   pixiform-submit detail: PixiFormSubmitDetail
+</code></pre>
+<!-- api-ref:start -->
+<h3 id="generated-exports--signatures-from-typescript-sources">Generated exports &amp; signatures (from TypeScript sources)<a class="anchor" href="#generated-exports--signatures-from-typescript-sources" aria-label="Link to this section">#</a></h3>
+<p>This section is generated by <code>npm run docs:sync</code> from the package entry modules so signatures never drift from <code>.d.ts</code> declarations.</p>
+<h4 id="pixiformui-112-exports-83-types"><code>pixiformui</code> (112 exports, 83 types)<a class="anchor" href="#pixiformui-112-exports-83-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">accentPalettes: { readonly indigo: { readonly light: 5195493; readonly dark: 8490232;…
+actionSubmitter(config) → ((values: FormValues, form: Form) =&gt; Promise&lt;SubmitResult | void&gt; | S…
+adaptTheme(base, p) → Theme
+analyticsAdapters: { ga4(opts?: { prefix?: string; gtag?: (...args: unknown[]) =&gt; void; …
+b64uDecode(s) → Uint8Array&lt;ArrayBuffer&gt;
+b64uEncode(bytes) → string
+checkContrast(theme) → string[]
+checkPreset(name, value, message?) → string | null
+conditionFields(s) → string[] | null
+contrastRatio(a, b) → number
+cpfValid(d) → boolean
+createFormTheme(palette, tokens?) → Theme
+createPasskey(options, signal?) → Promise&lt;PasskeyRegistrationJSON&gt;
+createTheme(base, overrides?) → Theme
+cssFont(theme, size?, weight?) → string
+darkTheme: Theme
+definePixiFormElement(tag?) → void
+estimateStrength(secret) → StrengthResult
+evaluateCondition(c, get, depth?) → boolean
+flagEmoji(iso) → string
+flattenEvent(e, omit?) → Flat
+formatNational(digits, pattern) → string
+Formatters: { allow: (re: RegExp) =&gt; TextInputFormatter; deny: (re: RegExp) =&gt; Te…
+fromRule(rules, name) → { min?: string | undefined; max?: string | undefined; time?: { step: …
+getPasskey(options, opts?) → Promise&lt;PasskeyAuthenticationJSON&gt;
+gstinValid(g) → boolean
+ibanValid(iban) → boolean
+Icons: { check(g: Graphics, cx: number, cy: number, s: number, color: number…
+increaseContrast(t) → Theme
+insets(v, h?, b?, l?) → EdgeInsets
+isPresetName(name) → boolean
+lightTheme: Theme
+luhnValid(digits) → boolean
+luminance(color) → number
+mix(a, b, t) → number
+mountPixiForm(host, config) → Promise&lt;PixiFormHandle&gt;
+new A11yTree(ui, host, label)
+new Application()
+new BotGuard(opts)
+new Button(ui, opts)
+new Checkbox(ui, opts)
+new Circle(x, y, radius)
+new Column(items, gap, padding)
+new Container()
+new Control(ui, opts)
+new DatePicker(ui, opts)
+new EventEmitter()
+new FederatedPointerEvent(type, native, x, y, target)
+new FederatedWheelEvent(type, native, x, y, target)
+new FieldGroup(ui, opts)
+new Form(ui, opts)
+new FormAnalytics(ui, form, opts)
+new FormEvents()
+new FormProof(challenge)
+new FormUI(app, opts)
+new Graphics()
+new HiddenField(ui, opts)
+new HumanCheck(ui, opts)
+new Label(ui, value, variant)
+new OtpInput(ui, opts)
+new PasswordInput(ui, opts)
+new PhoneInput(ui, opts)
+new PixiFormElement()
+new PrivacyScreen(ui, message)
+new RadioGroup(ui, opts)
+new RateLimiter(opts)
+new Rectangle(x, y, width, height)
+new Row(items, gap, breakpoint, rtl)
+new ScrollView(ui, content)
+new Secret(buffer)
+new SecureBuffer(capacity)
+new Select(ui, opts)
+new Slider(ui, opts)
+new StrengthMeter(ui)
+new Switch(ui, opts)
+new Text(opts)
+new TextArea(ui, opts)
+new TextField(ui, opts)
+new TextInput(ui, opts)
+new Ticker(onFrame)
+new Toast(ui)
+new Tooltip(ui)
+normalizePreset(name, value) → string
+passkeyAutofillAvailable() → Promise&lt;boolean&gt;
+passkeyErrorMessage(err) → string
+passkeysSupported() → boolean
+PHONE_COUNTRIES: Country[]
+PHONE_RULES: Record&lt;string, { any?: RegExp; mobile?: RegExp; }&gt;
+phoneNumberError(country, national, opts?) → string | null
+PIXIFORM_EVENTS: readonly (keyof PixiFormEventMap)[]
+PRESET_NAMES: (&quot;email&quot; | &quot;url&quot; | &quot;phone&quot; | &quot;name&quot; | &quot;username&quot; | &quot;card.number&quot; | &quot;c…
+presetOptions(name, opts) → T
+PRESETS: { email: { label: string; message: string; allow: RegExp; maxLength: …
+presetTheme(accentName, mode?) → Theme
+presetValidator(name, message?) → Validator&lt;string&gt;
+presetValue(name, value) → string
+publicRules(rules) → Partial&lt;R&gt;
+readableOn(bg) → number
+readCsrfToken() → string | null
+registerFieldType(type, create) → void
+rulesToJsonSchema(rules, opts?) → JsonSchema
+ruleValidator(rule) → Validator&lt;any&gt;
+sanitizeInput(raw, opts?) → string
+scaleTheme(t, k) → Theme
+sealBytes(plaintext, key, field) → Promise&lt;string&gt;
+sealSecret(secret, key, field) → Promise&lt;string&gt;
+secureSubmit(url, body, opts?) → Promise&lt;Response&gt;
+secureUpload(url, bytes, field, opts?) → Promise&lt;string&gt;
+systemColorTheme(t) → Theme | null
+themeFromSeed(seed, dark?) → Theme
+validatePhone(e164, opts?) → { ok: true; country: string; national: string; } | { ok: false; messa…
+verhoeffValid(digits) → boolean
+// types: A11yOptions, AccentColorGroup, AccentName, ActivePrefs, AnalyticsEvent, AnalyticsEventType, AnalyticsOptions, ApplicationOptions, AutocompleteToken, ButtonOptions, ButtonVariant, CheckboxOptions, Choice, Condition, ConditionField, ControlOptions, Country, DatePickerOptions, DatePickerTimeOptions, DeepPartial, EdgeInsets, EncryptionKey, FieldCondition, FieldConfig, FieldGroupOptions, FieldGroupVariant, FileReference, FileUploader, FormOptions, FormPalette, FormUIOptions, FormValues, HiddenFieldOptions, HiddenValue, HumanCheckFailure, HumanCheckOptions, JsonSchema, Layoutable, LoadState, OtpInputOptions, PasskeyAuthenticationJSON, PasskeyCreationOptionsJSON, PasskeyRegistrationJSON, PasskeyRequestOptionsJSON, PasswordInputOptions, PhoneInputOptions, PixiFormConfig, PixiFormElementConfig, PixiFormEventMap, PixiFormEventType, PixiFormHandle, PixiFormListener, PixiFormListeners, PixiFormSubmitDetail, PowChallenge, Preset, PresetName, RadioGroupOptions, SanitizeOptions, SecureSubmitOptions, SelectOptions, SerializableValue, SerializedValues, SerializeOptions, SetValuesResult, ShowIf, SliderOptions, StatusColorGroup, SubmitResult, SwitchOptions, TextAreaOptions, TextColorGroup, TextFieldOptions, TextInputFormatter, TextInputOptions, TextStyleOptions, Theme, ThemeColorGroup, ThemeColors, ThemeInput, ToJsonSchemaOptions, ValidationContext, Validator
+</code></pre>
+<h4 id="pixiformuissr-2-exports-3-types"><code>pixiformui/ssr</code> (2 exports, 3 types)<a class="anchor" href="#pixiformuissr-2-exports-3-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">PIXIFORM_SKELETON_CSS: string
+pixiformSkeleton(config, opts?) → string
+// types: SkeletonConfig, SkeletonField, SkeletonOptions
+</code></pre>
+<h4 id="pixiformuifile-6-exports-2-types"><code>pixiformui/file</code> (6 exports, 2 types)<a class="anchor" href="#pixiformuifile-6-exports-2-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">fileField(opts) → FieldConfig
+formatBytes(n) → string
+new FileInput(ui, opts)
+new FileSelection(files)
+PFF_MAGIC: Uint8Array&lt;ArrayBuffer&gt;
+sealFile(file, key, field, index) → Promise&lt;SealedFile&gt;
+// types: FileInputOptions, SealedFile
+</code></pre>
+<h4 id="pixiformuitranslate-4-exports-1-types"><code>pixiformui/translate</code> (4 exports, 1 types)<a class="anchor" href="#pixiformuitranslate-4-exports-1-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">applyStrings(config, map) → T
+configStrings(config) → string[]
+translateConfig(config, opts?) → Promise&lt;T&gt;
+visitorLanguage() → string
+// types: TranslateOptions
+</code></pre>
+<h4 id="pixiformuilocales-5-exports-1-types"><code>pixiformui/locales</code> (5 exports, 1 types)<a class="anchor" href="#pixiformuilocales-5-exports-1-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">applyLocale(config, localeOrPack?) → T
+createLocalePack(locale, overrides, base?) → LocalePack
+getLocalePack(locale?) → LocalePack
+LOCALE_NAMES: string[]
+registerLocalePack(locale, overrides, base?) → LocalePack
+// types: LocalePack
+</code></pre>
+<h4 id="pixiformuidrafts-5-exports-5-types"><code>pixiformui/drafts</code> (5 exports, 5 types)<a class="anchor" href="#pixiformuidrafts-5-exports-5-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">clearEncryptedDraft(storageKey, opts?) → Promise&lt;void&gt;
+enableDraftAutosave(handle, opts) → Promise&lt;DraftAutosaveHandle&gt;
+loadEncryptedDraft(storageKey, opts?) → Promise&lt;StoredDraft | null&gt;
+saveEncryptedDraft(storageKey, values, opts?) → Promise&lt;void&gt;
+sealDraftSnapshot(handle, encryptionKey, field?) → Promise&lt;string&gt;
+// types: DraftAutosaveHandle, DraftAutosaveOptions, DraftOptions, DraftStorage, StoredDraft
+</code></pre>
+<h4 id="pixiformuireact-2-exports-4-types"><code>pixiformui/react</code> (2 exports, 4 types)<a class="anchor" href="#pixiformuireact-2-exports-4-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">PixiFormUI(__0) → unknown
+usePixiForm(config, options?) → UsePixiFormResult
+// types: PixiFormEventProps, PixiFormProps, UsePixiFormOptions, UsePixiFormResult
+</code></pre>
+<h4 id="pixiformuisignature-4-exports-4-types"><code>pixiformui/signature</code> (4 exports, 4 types)<a class="anchor" href="#pixiformuisignature-4-exports-4-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">new SignaturePad(ui, opts)
+parseSignatureValue(value) → { strokes: SignaturePoint[][]; width?: number; height?: number; } | null
+signatureField(opts) → FieldConfig
+strokesToSvg(strokes, width, height, options?) → string
+// types: SignatureFormat, SignaturePadOptions, SignaturePoint, SignatureStroke
+</code></pre>
+<h4 id="pixiformuiexam-1-exports-5-types"><code>pixiformui/exam</code> (1 exports, 5 types)<a class="anchor" href="#pixiformuiexam-1-exports-5-types" aria-label="Link to this section">#</a></h4>
+<pre><code class="language-ts">mountExam(host, base, exam) → Promise&lt;Exam&gt;
+// types: Exam, ExamOptions, ExamQuestion, IntegrityEvent, IntegrityEventType
+</code></pre>
+<!-- api-ref:end --><hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/troubleshooting-and-faq/"><small>Previous</small>Troubleshooting and FAQ</a><a rel="next" href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><small>Next</small>Using PixiFormUI in existing apps</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

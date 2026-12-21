@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Architecture and core concepts · PixiFormUI Developer Guide</title>
+    <meta name="description" content="How PixiFormUI works: the canvas scene graph, the hidden keyboard proxy, focus management, wipeable secret memory and submission." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Architecture and core concepts · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="How PixiFormUI works: the canvas scene graph, the hidden keyboard proxy, focus management, wipeable secret memory and submission." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Architecture and core concepts","item":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/","name":"Architecture and core concepts · PixiFormUI Developer Guide","description":"How PixiFormUI works: the canvas scene graph, the hidden keyboard proxy, focus management, wipeable secret memory and submission.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/#article","headline":"Architecture and core concepts","description":"How PixiFormUI works: the canvas scene graph, the hidden keyboard proxy, focus management, wipeable secret memory and submission.","url":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/architecture-and-core-concepts/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#the-four-building-blocks">The four building blocks</a></li><li><a href="#lifecycle-of-a-keystroke">Lifecycle of a keystroke</a></li><li><a href="#values">Values</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/" aria-current="page"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Architecture and core concepts</li></ol></nav>
+        <p class="eyebrow">Chapter 3</p>
+        <h1 id="3-architecture-and-core-concepts">Architecture and core concepts</h1>
+<pre><code> ┌──────────────── Browser ────────────────────────────────────────────────┐
+ │                                                                         │
+ │  keyboard / IME / clipboard                                             │
+ │        │                                                                │
+ │        ▼                                                                │
+ │  KeyboardProxy (one hidden &lt;input&gt;, reset after every keystroke)        │
+ │        │  trusted events only                                           │
+ │        ▼                                                                │
+ │  FocusManager ──► focused Control ──► SecureBuffer (Uint32Array)        │
+ │                         │                    │                          │
+ │                         ▼                    ▼                          │
+ │                  Canvas 2D             Form.submit()                    │
+ │                  (what you see)           │ validate (shared rules)     │
+ │                                           │ bot guard, rate limit       │
+ │                                           │ sealSecret(): PFE1 encrypt  │
+ │                                           ▼                             │
+ │                                  secureSubmit(): fetch + CSRF           │
+ └───────────────────────────────────────────┼─────────────────────────────┘
+                                             ▼ HTTPS
+ ┌──────────────── Server ──────────────────────────────────────────────────┐
+ │ Host/Origin checks → session + CSRF → rate limit → JSON ≤16 KB           │
+ │ → decrypt PFE1 (single-use challenge) → validatePayload(shared rules)    │
+ │ → pepper + scrypt → store → zero plaintext                               │
+ └──────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="the-four-building-blocks">The four building blocks<a class="anchor" href="#the-four-building-blocks" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>FormUI</code></strong></td>
+<td>Shared runtime for one canvas: theme, focus, keyboard proxy, overlay layer (dropdowns, toasts), screen-reader announcer. Create one per <code>Application</code>.</td>
+</tr>
+<tr>
+<td><strong>Controls</strong></td>
+<td>Subclasses of <code>Control&lt;V&gt;</code>. Each owns its value, renders itself, handles keys/pointer, validates, and reports <code>V</code> from <code>getValue()</code>.</td>
+</tr>
+<tr>
+<td><strong><code>Form</code></strong></td>
+<td>Groups controls by <code>name</code>, validates them together, applies anti-abuse checks, and calls your <code>onSubmit</code>. It isn&#39;t a visual element.</td>
+</tr>
+<tr>
+<td><strong>Rules</strong></td>
+<td>Declarative field definitions in <code>shared/rules.ts</code>. <code>fromRule()</code> configures controls; the server enforces the same rules.</td>
+</tr>
+</tbody></table>
+<h3 id="lifecycle-of-a-keystroke">Lifecycle of a keystroke<a class="anchor" href="#lifecycle-of-a-keystroke" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>The user presses a key. The hidden proxy <code>&lt;input&gt;</code> (focused while a control is focused) receives it.</li>
+<li>Events with <code>isTrusted === false</code> (synthetic <code>dispatchEvent</code>) are ignored.</li>
+<li>Navigation and editing keys go to <code>FocusManager.handleKeyDown</code> (Tab, modal interceptors), then to the
+control&#39;s <code>handleKeyDown</code>. Printable text arrives via <code>input</code>/<code>compositionend</code> and goes to <code>handleText</code>.</li>
+<li>The proxy is immediately reset to a zero-width placeholder, so it <strong>never</strong> holds field content.</li>
+<li>The text field runs formatters → sanitiser → length cap, then writes code points into its <code>SecureBuffer</code>.</li>
+<li>The control redraws and emits <code>input</code> and <code>change</code>.</li>
+</ol>
+<h3 id="values">Values<a class="anchor" href="#values" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th><code>getValue()</code> returns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TextInput</code>, <code>TextArea</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>PasswordInput</code></td>
+<td><code>Secret</code> (opaque handle; see <a href="/docs/guide/security-model/">§16</a>)</td>
+</tr>
+<tr>
+<td><code>OtpInput</code></td>
+<td><code>string</code> of digits (wiped by the form after submit)</td>
+</tr>
+<tr>
+<td><code>DatePicker</code></td>
+<td><code>&#39;YYYY-MM-DD&#39;</code>, or <code>&#39;YYYY-MM-DDTHH:mm&#39;</code> with time (plain local values), or <code>null</code></td>
+</tr>
+<tr>
+<td><code>PhoneInput</code></td>
+<td>E.164 string, e.g. <code>&#39;+447911123456&#39;</code> (<code>&#39;&#39;</code> when empty)</td>
+</tr>
+<tr>
+<td><code>Checkbox</code>, <code>Switch</code></td>
+<td><code>boolean</code></td>
+</tr>
+<tr>
+<td><code>RadioGroup</code>, <code>Select</code></td>
+<td><code>T | null</code> (one of the declared option values)</td>
+</tr>
+<tr>
+<td><code>Slider</code></td>
+<td><code>number</code> (clamped and snapped to <code>step</code>)</td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td><code>null</code> (not included in <code>form.values()</code>)</td>
+</tr>
+</tbody></table>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/getting-started/"><small>Previous</small>Getting started</a><a rel="next" href="/docs/guide/tutorial-build-a-sign-in-form/"><small>Next</small>Tutorial: build a sign-in form</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

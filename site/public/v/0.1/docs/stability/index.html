@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API Stability, Versioning &amp; Deprecation Policy · PixiFormUI</title>
+    <meta name="description" content="This document describes how PixiFormUI versions its public APIs, subpath entrypoints, cryptographic envelope formats, and upgrade guarantees." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/stability/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="API Stability, Versioning &amp; Deprecation Policy · PixiFormUI" />
+    <meta property="og:description" content="This document describes how PixiFormUI versions its public APIs, subpath entrypoints, cryptographic envelope formats, and upgrade guarantees." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/stability/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/stability/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Stability & SemVer","item":"https://pixiformui.lets.gen.in/docs/stability/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/stability/#webpage","url":"https://pixiformui.lets.gen.in/docs/stability/","name":"API Stability, Versioning & Deprecation Policy · PixiFormUI","description":"This document describes how PixiFormUI versions its public APIs, subpath entrypoints, cryptographic envelope formats, and upgrade guarantees.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/stability/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/stability/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/stability/#article","headline":"Stability & SemVer","description":"This document describes how PixiFormUI versions its public APIs, subpath entrypoints, cryptographic envelope formats, and upgrade guarantees.","url":"https://pixiformui.lets.gen.in/docs/stability/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/stability/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/" aria-current="page">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#1-versioning--current-0x-series">1. Versioning &amp; Current 0.x Series</a></li><li><a href="#2-subpath--api-stability-tiers">2. Subpath &amp; API Stability Tiers</a></li><li><a href="#3-wire--envelope-format-compatibility">3. Wire &amp; Envelope Format Compatibility</a></li><li><a href="#4-deprecation-policy">4. Deprecation Policy</a></li><li><a href="#5-supported-runtimes--supply-chain-policy">5. Supported Runtimes &amp; Supply-Chain Policy</a></li><li><a href="#6-roadmap-to-100">6. Roadmap to 1.0.0</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li aria-current="page">Stability &amp; SemVer</li></ol></nav>
+        
+<h1 id="api-stability-versioning--deprecation-policy">API Stability, Versioning &amp; Deprecation Policy</h1>
+<p>This document describes how PixiFormUI versions its public APIs, subpath entrypoints, cryptographic envelope formats, and upgrade guarantees.</p>
+<hr>
+<h2 id="1-versioning--current-0x-series">1. Versioning &amp; Current <code>0.x</code> Series<a class="anchor" href="#1-versioning--current-0x-series" aria-label="Link to this section">#</a></h2>
+<p>PixiFormUI follows <strong>Semantic Versioning (<code>MAJOR.MINOR.PATCH</code>)</strong>:</p>
+<ul>
+<li><strong>During <code>0.1.x</code> (pre-<code>1.0</code>):</strong><ul>
+<li>Patch releases (<code>0.1.x</code>) ship bug fixes, security patches, and backwards-compatible additive features (new opt-in controls, locale packs, wrapper entrypoints, or config options). Breaking changes to existing signatures are avoided; any unavoidable change is called out explicitly under <strong>Breaking Changes</strong> in <code>CHANGELOG.md</code>.</li>
+<li>Minor bumps (<code>0.2.0</code>, etc.) are used if a pre-<code>1.0</code> change alters an existing public default or removes a deprecated pre-<code>1.0</code> option.</li>
+</ul>
+</li>
+<li><strong>Starting at <code>1.0.0</code>:</strong><ul>
+<li><code>PATCH</code>: bug and security fixes only.</li>
+<li><code>MINOR</code>: backwards-compatible new features and deprecation notices.</li>
+<li><code>MAJOR</code>: removal of deprecated APIs or intentional breaking behavior changes.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="2-subpath--api-stability-tiers">2. Subpath &amp; API Stability Tiers<a class="anchor" href="#2-subpath--api-stability-tiers" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Subpath / Surface</th>
+<th>Tier</th>
+<th>Stability Guarantee</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pixiformui</code> (<code>mountPixiForm</code>, <code>Form</code>, <code>FormUI</code>, <code>Control</code>, built-in controls, <code>Secret</code>, <code>SecureBuffer</code>, <code>sealSecret</code>, <code>secureSubmit</code>, presets, rules, events, theme)</td>
+<td><strong>Stable candidate</strong></td>
+<td>Core form lifecycle, declarative <code>PixiFormConfig</code>, <code>PixiFormHandle</code>, and typed events follow additive evolution only.</td>
+</tr>
+<tr>
+<td><code>pixiformui/standalone</code> (<code>&lt;pixi-form&gt;</code>)</td>
+<td><strong>Stable candidate</strong></td>
+<td>Custom element tag <code>&lt;pixi-form&gt;</code>, <code>.config</code>, <code>.handle</code>, and <code>pixiform-*</code> DOM events.</td>
+</tr>
+<tr>
+<td><code>pixiformui/ssr</code> (<code>pixiformSkeleton</code>, <code>PIXIFORM_SKELETON_CSS</code>)</td>
+<td><strong>Stable candidate</strong></td>
+<td>SSR HTML string contract (specific CSS class internals <code>.pf-skel-*</code> are matched to <code>PIXIFORM_SKELETON_CSS</code>).</td>
+</tr>
+<tr>
+<td><code>pixiformui/file</code>, <code>pixiformui/file/standalone</code></td>
+<td><strong>Stable candidate</strong></td>
+<td><code>FileInput</code>, <code>fileField()</code>, <code>sealFile()</code>, and <code>{ type: &#39;file&#39; }</code> field config.</td>
+</tr>
+<tr>
+<td><code>pixiformui/translate</code></td>
+<td><strong>Stable candidate</strong></td>
+<td><code>translateConfig()</code>. Missing keys in custom packs fall back cleanly.</td>
+</tr>
+<tr>
+<td><code>pixiformui/locales</code></td>
+<td><strong>Experimental</strong> (until 1.0)</td>
+<td>Chrome locale pack keys (<code>PixiFormLocalePack</code>), <code>applyLocale()</code>. Pack keys and wording may still change while the packs soak.</td>
+</tr>
+<tr>
+<td><code>pixiformui/drafts</code></td>
+<td><strong>Experimental</strong> (until 1.0)</td>
+<td>Encrypted <code>localStorage</code> autosave (<code>enableDraftAutosave</code>, <code>sealDraftSnapshot</code>, <code>loadEncryptedDraft</code>). The <code>PFDR1</code> storage format stays readable, but options may still change.</td>
+</tr>
+<tr>
+<td><code>pixiformui/react</code></td>
+<td><strong>Stable candidate</strong></td>
+<td><code>&lt;PixiFormUI&gt;</code> and <code>usePixiForm()</code> hook; supports React <code>&gt;= 18</code>.</td>
+</tr>
+<tr>
+<td><code>pixiformui/signature</code></td>
+<td><strong>Experimental</strong> (until 1.0)</td>
+<td><code>SignaturePad</code>, <code>signatureField()</code>, <code>strokesToSvg()</code>, and <code>{ type: &#39;signature&#39; }</code>. Export shapes stay stable; control options may still change.</td>
+</tr>
+<tr>
+<td><code>pixiformui/exam</code></td>
+<td><strong>Additive</strong></td>
+<td>Timed exam UI (<code>examConfig</code>, step navigation, timer display).</td>
+</tr>
+<tr>
+<td>Scene-graph renderer primitives (<code>Application</code>, <code>Container</code>, <code>Graphics</code>, <code>Text</code>, etc.)</td>
+<td><strong>Low-level public</strong></td>
+<td>Publicly exported for building custom controls (<a href="/docs/renderer/">Renderer notes</a>); minor internal canvas layout additions stay backwards-compatible.</td>
+</tr>
+<tr>
+<td>Internal / unexported files (<code>src/lib/core/*</code> private helpers, internal scene nodes)</td>
+<td><strong>Internal</strong></td>
+<td>Only exports exposed via <code>package.json</code> <code>&quot;exports&quot;</code> and top-level index files are covered by SemVer guarantees.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="3-wire--envelope-format-compatibility">3. Wire &amp; Envelope Format Compatibility<a class="anchor" href="#3-wire--envelope-format-compatibility" aria-label="Link to this section">#</a></h2>
+<p>Cryptographic and serialized formats are versioned independently from npm package versions so deployed backends and stored payloads never break across client upgrades:</p>
+<ul>
+<li><strong><code>PFE1</code> (encrypted passwords &amp; secrets):</strong> ECDH P-256 + HKDF-SHA-256 + AES-256-GCM envelope specified in <a href="/docs/encryption/">Encryption Spec (PFE1)</a>. Existing decryptors across all 7 server languages remain compatible across <code>0.x</code> and <code>1.x</code>; any future format revision will use a new prefix (e.g. <code>PFE2</code>) alongside server support.</li>
+<li><strong><code>PFF1</code> (encrypted file blobs):</strong> Independent versioned binary header (<code>PFF1</code> magic bytes + PFE1-wrapped key).</li>
+<li><strong><code>PFDR1</code> (encrypted draft autosave):</strong> Versioned envelope prefix stored in <code>Storage</code> (<code>v: 1</code>); non-breaking metadata additions tolerate older saved drafts.</li>
+</ul>
+<hr>
+<h2 id="4-deprecation-policy">4. Deprecation Policy<a class="anchor" href="#4-deprecation-policy" aria-label="Link to this section">#</a></h2>
+<p>Once an API is marked deprecated:</p>
+<ol>
+<li><strong>TypeScript JSDoc:</strong> Annotated with <code>@deprecated Use &lt;replacement&gt; instead.</code> in emitted <code>.d.ts</code> files.</li>
+<li><strong>Runtime warning (dev):</strong> Logs a single-per-session warning via <code>console.warn(&#39;[pixiformui] &lt;symbol&gt; is deprecated; use &lt;replacement&gt;.&#39;)</code> where practical, without noisy console spam or breaking production behavior.</li>
+<li><strong>Changelog:</strong> Documented in a dedicated <strong>Deprecated</strong> section in <code>CHANGELOG.md</code> and release notes.</li>
+<li><strong>Retention window:</strong> Kept functional for <strong>at least one minor release</strong> before removal in the next major release (post-<code>1.0</code>).</li>
+</ol>
+<hr>
+<h2 id="5-supported-runtimes--supply-chain-policy">5. Supported Runtimes &amp; Supply-Chain Policy<a class="anchor" href="#5-supported-runtimes--supply-chain-policy" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Browsers:</strong> Evergreen Chromium (Chrome/Edge), Firefox, and Safari supporting HTML5 Canvas 2D, ES2022 modules, and Web Crypto (<code>SubtleCrypto</code>) in secure contexts (HTTPS / <code>localhost</code>).</li>
+<li><strong>Node.js:</strong> Consumers using SSR/type definitions require Node <code>&gt;= 18</code>; the reference server and workspace build scripts use native Node TypeScript stripping (<code>&gt;= 22.6</code>).</li>
+<li><strong>React wrapper (<code>pixiformui/react</code>):</strong> Supports React <code>&gt;= 18</code> as an optional <code>peerDependency</code>.</li>
+<li><strong>TypeScript:</strong> Verified under <code>strict: true</code> and <code>moduleResolution: &quot;bundler&quot;</code> / <code>&quot;node16&quot;</code> / <code>&quot;nodenext&quot;</code> (<code>@arethetypeswrong/cli</code> + <code>publint</code> run on every CI build).</li>
+<li><strong>Dependencies &amp; Provenance:</strong> Zero runtime npm dependencies (<code>&quot;dependencies&quot;</code> is omitted). Every npm release is published from GitHub Actions with <strong>npm provenance (OIDC)</strong> and ships a signed SHA-384 <a href="/docs/install/#cdn"><code>integrity.json</code></a> manifest.</li>
+</ul>
+<hr>
+<h2 id="6-roadmap-to-100">6. Roadmap to <code>1.0.0</code><a class="anchor" href="#6-roadmap-to-100" aria-label="Link to this section">#</a></h2>
+<p>PixiFormUI will move from <code>0.x</code> to <code>1.0.0</code> once all of the following milestones are satisfied:</p>
+<ol>
+<li>Real-world soak and feedback across <code>pixiformui/locales</code>, <code>pixiformui/drafts</code>, <code>pixiformui/react</code>, and <code>pixiformui/signature</code>.</li>
+<li>Automated Playwright regression coverage on core forms plus verified accessibility outline conformance (<a href="/docs/accessibility/">Accessibility VPAT</a>).</li>
+<li>Published stability commitment (this policy), documented <a href="/docs/accessibility/">VPAT</a>, and clean migration paths from <code>0.1.x</code> in <code>CHANGELOG.md</code>.</li>
+</ol>
+<p>Security reports: <a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a>.</p>
+
+        
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

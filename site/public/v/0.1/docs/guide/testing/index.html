@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testing · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Test PixiFormUI forms: unit tests for shared rules, browser tests through the accessibility outline, and encryption round-trip tests." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/testing/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Testing · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Test PixiFormUI forms: unit tests for shared rules, browser tests through the accessibility outline, and encryption round-trip tests." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/testing/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/testing/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Testing","item":"https://pixiformui.lets.gen.in/docs/guide/testing/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/testing/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/testing/","name":"Testing · PixiFormUI Developer Guide","description":"Test PixiFormUI forms: unit tests for shared rules, browser tests through the accessibility outline, and encryption round-trip tests.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/testing/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/testing/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/testing/#article","headline":"Testing","description":"Test PixiFormUI forms: unit tests for shared rules, browser tests through the accessibility outline, and encryption round-trip tests.","url":"https://pixiformui.lets.gen.in/docs/guide/testing/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/testing/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.1.25: release notes">v0.1.25</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#191-automated">19.1 Automated</a></li><li><a href="#192-browser-end-to-end">19.2 Browser end-to-end</a></li><li><a href="#193-manual-qa-checklist">19.3 Manual QA checklist</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/" aria-current="page"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Testing</li></ol></nav>
+        <p class="eyebrow">Chapter 19</p>
+        <h1 id="19-testing">Testing</h1>
+<h3 id="191-automated">19.1 Automated<a class="anchor" href="#191-automated" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-bash">npm run typecheck    # whole repo, strict mode
+npm test             # unit tests: sanitiser, SecureBuffer, Secret, RateLimiter, rules, PFE1 round trip
+npm run test:pfe     # PFE1 conformance across Node, Python, Go, C#, Ruby, PHP, Java (skips missing toolchains)
+</code></pre>
+<p>Write new unit tests in <code>tests/*.test.ts</code> with <code>node:test</code> and <code>node:assert/strict</code>. Import with explicit <code>.ts</code>
+extensions; modules used by the tests must only use erasable TypeScript (no enums, no parameter properties).</p>
+<h3 id="192-browser-end-to-end">19.2 Browser end-to-end<a class="anchor" href="#192-browser-end-to-end" aria-label="Link to this section">#</a></h3>
+<p>Controls render to canvas, so drive them like a user: real mouse, touch and keyboard input through the DevTools
+protocol (Puppeteer or Playwright), with assertions on screenshots, network payloads and accessibility state. Useful
+assertions that need no pixel matching:</p>
+<pre><code class="language-js">// The proxy never holds field content
+await page.evaluate(() =&gt; document.querySelector(&#39;input&#39;).value)       // &#39;​&#39;
+// The focused control&#39;s accessible name
+await page.evaluate(() =&gt; document.querySelector(&#39;input&#39;).getAttribute(&#39;aria-label&#39;))
+// Typed text never appears in the DOM
+(await page.evaluate(() =&gt; document.body.innerText)).includes(&#39;secret&#39;) // false
+// Passwords go over the wire encrypted
+request.postData() // contains &quot;pfe1.&quot; and not the plaintext
+</code></pre>
+<h3 id="193-manual-qa-checklist">19.3 Manual QA checklist<a class="anchor" href="#193-manual-qa-checklist" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"> Tab through every control; the focus ring is visible; Shift+Tab goes back.</li>
+<li><input disabled="" type="checkbox"> Submit empty: errors appear, the first invalid field is focused, the toast shows the count.</li>
+<li><input disabled="" type="checkbox"> Fix a field: its error clears as you type.</li>
+<li><input disabled="" type="checkbox"> Paste text containing emoji, RTL markers and zero-width characters into a text field.</li>
+<li><input disabled="" type="checkbox"> Password: eye toggle, auto re-obscure after 10 s, copy blocked, Caps Lock warning.</li>
+<li><input disabled="" type="checkbox"> Dropdown: keyboard, type-ahead, wheel and touch scroll, flips near the bottom of the screen.</li>
+<li><input disabled="" type="checkbox"> Phone: swipe over fields scrolls without opening the keyboard; tapping opens it; the field stays visible.</li>
+<li><input disabled="" type="checkbox"> Switch light/dark and accent colours at runtime; <code>checkContrast()</code> reports nothing.</li>
+<li><input disabled="" type="checkbox"> Hover, tap and F1 each open an info tooltip; tapping a checkbox&#39;s ⓘ doesn&#39;t toggle it.</li>
+<li><input disabled="" type="checkbox"> OTP: wrong code shows attempts left and shakes; pasting <code>123-456</code> fills every box and auto-submits.</li>
+<li><input disabled="" type="checkbox"> Date: keyboard navigation (arrows, PageUp/Down, Shift+PageUp), month/year views, disabled days can&#39;t be picked, time steppers, popup fits on a phone.</li>
+<li><input disabled="" type="checkbox"> Phone: <code>098765 43210</code> drops the 0 and formats; pasting <code>+44 7911 123456</code> switches to 🇬🇧; type-ahead in the country menu.</li>
+<li><input disabled="" type="checkbox"> Network tab: password fields are <code>pfe1.…</code> envelopes; replaying a request returns 400.</li>
+<li><input disabled="" type="checkbox"> Switch to another window: the privacy screen covers the form.</li>
+</ul>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/accessibility/"><small>Previous</small>Accessibility</a><a rel="next" href="/docs/guide/deployment-checklist/"><small>Next</small>Deployment checklist</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

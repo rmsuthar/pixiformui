@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build as esbuild } from 'esbuild';
 import { Marked } from 'marked';
 
 const SITE = (process.env.SITE_URL ?? 'https://pixiformui.lets.gen.in').replace(/\/+$/, '');
@@ -569,6 +570,72 @@ const releases = (() => {
   });
 })();
 const fmtDate = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+function renderReleaseMetrics() {
+  const integrityPath = join(root, 'dist-lib/integrity.json');
+  if (!existsSync(integrityPath)) return '';
+  const manifest = JSON.parse(readFileSync(integrityPath, 'utf8'));
+  const entries = Object.entries(manifest.files)
+    .map(([file, info]) => ({
+      file: file.replace(/^pixiformui/, '').replace(/^-/, 'core/').replace(/\.js$/, '') || 'core',
+      fullName: file,
+      bytes: info.bytes,
+      kb: Number((info.gzipBytes / 1024).toFixed(1)),
+      core: file === 'pixiformui.js' || file === 'pixiformui.standalone.js',
+    }))
+    .sort((a, b) => b.kb - a.kb);
+  const maxKb = Math.max(85, ...entries.map((e) => e.kb));
+  const rowH = 26;
+  const labelW = 195;
+  const barAreaW = 360;
+  const rightW = 90;
+  const svgW = labelW + barAreaW + rightW;
+  const svgH = entries.length * rowH + 12;
+  const bars = entries
+    .map((e, i) => {
+      const y = i * rowH + 6;
+      const bw = Math.max(4, Math.round((e.kb / maxKb) * barAreaW));
+      const label = e.fullName.replace('.js', '');
+      return `<g transform="translate(0,${y})">
+  <text x="${labelW - 10}" y="15" text-anchor="end" class="chart-label">${esc(label)}</text>
+  <rect x="${labelW}" y="3" width="${barAreaW}" height="16" rx="4" class="chart-track"/>
+  <rect x="${labelW}" y="3" width="${bw}" height="16" rx="4" class="${e.core ? 'chart-bar-core' : 'chart-bar'}"/>
+  <text x="${labelW + barAreaW + 10}" y="15" class="chart-val">${e.kb.toFixed(1)} KB</text>
+</g>`;
+    })
+    .join('\n');
+  const standaloneKb = (manifest.files['pixiformui.standalone.js'].gzipBytes / 1024).toFixed(1);
+  const coreKb = (manifest.files['pixiformui.js'].gzipBytes / 1024).toFixed(1);
+  const archive010Path = join(root, 'site/public/v/0.1.0/pixiformui.standalone.js');
+  const growthNote = existsSync(archive010Path)
+    ? `Standalone grew carefully from ${(gzipSync(readFileSync(archive010Path), { level: 9 }).length / 1024).toFixed(1)} KB (v0.1.0) to ${standaloneKb} KB (v${manifest.version}) across ${releases.length} releases while adding passkeys, PoW, 32 presets, multi-step forms, and i18n.`
+    : `Measured directly from dist-lib/integrity.json for v${manifest.version}.`;
+
+  return `<section class="release-metrics" aria-labelledby="release-metrics-heading">
+<div class="metric-grid">
+  <div class="metric-card"><strong>${releases.length}</strong><span>Published releases</span></div>
+  <div class="metric-card"><strong>${standaloneKb} KB</strong><span>Standalone (gzip)</span></div>
+  <div class="metric-card"><strong>${coreKb} KB</strong><span>Core ESM (gzip)</span></div>
+  <div class="metric-card"><strong>${entries.length}</strong><span>Published bundles</span></div>
+  <div class="metric-card"><strong>0</strong><span>Runtime dependencies</span></div>
+</div>
+<div class="chart-card">
+  <h2 id="release-metrics-heading">Subpath bundle sizes (v${esc(manifest.version)}, gzipped)</h2>
+  <p>${esc(growthNote)}</p>
+  <svg class="chart-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-labelledby="bundle-chart-title">
+    <title id="bundle-chart-title">Gzipped bundle sizes in kilobytes for PixiFormUI v${esc(manifest.version)}</title>
+${bars}
+  </svg>
+  <details class="chart-details">
+    <summary>View exact byte counts and SHA-384 sizes</summary>
+    <table><thead><tr><th>Bundle</th><th>Raw bytes</th><th>Gzip</th></tr></thead><tbody>${entries
+      .map((e) => `<tr><td><code>${esc(e.fullName)}</code></td><td>${e.bytes.toLocaleString('en-US')} B</td><td>${e.kb.toFixed(1)} KB</td></tr>`)
+      .join('')}</tbody></table>
+  </details>
+</div>
+</section>`;
+}
+
 pages.push({
   url: '/releases/',
   title: 'PixiFormUI release notes and changelog',
@@ -576,6 +643,7 @@ pages.push({
   description: `What's new in each version of PixiFormUI, the secure canvas form library. Latest: ${published ?? releases[0]?.version}. Subscribe with the Atom feed.`,
   html: `<h1>Release notes</h1>
 <p>What changed in each version. Subscribe with the <a href="/releases/feed.xml">Atom feed</a>, or watch releases on <a href="${REPO}/releases" rel="noopener noreferrer">GitHub</a>.</p>
+${renderReleaseMetrics()}
 ${releases
   .map((r) => {
     const badges = [
@@ -746,7 +814,7 @@ function layout(p) {
     <link rel="stylesheet" href="/css/site.css" />
     <script src="/js/menu.js" defer></script>
     <script src="/js/search.js" defer></script>
-    ${jsonLd(p)}${p.url === '/docs/guide/' ? '\n    <script src="/js/guide-anchors.js" defer></script>' : ''}
+    ${jsonLd(p)}${p.url === '/docs/guide/' ? '\n    <script src="/js/guide-anchors.js" defer></script>' : ''}${p.url === '/docs/guide/controls-reference/' ? '\n    <script type="module" src="/js/control-playgrounds.js"></script>' : ''}
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -903,6 +971,14 @@ writeFileSync(
   join(out, 'js', 'guide-anchors.js'),
   `(function(){var m=${JSON.stringify(moved)};var h=decodeURIComponent(location.hash.slice(1));if(h&&m[h])location.replace(m[h]);})();\n`,
 );
+await esbuild({
+  entryPoints: [join(root, 'site', 'control-playgrounds.ts')],
+  bundle: true,
+  format: 'esm',
+  minify: true,
+  outfile: join(out, 'js', 'control-playgrounds.js'),
+  logLevel: 'silent',
+});
 
 // ------------------------------------------------------------------ sitemap + robots
 const STATIC_SRC = { '/': 'site/index.html', '/playground/': 'site/playground', '/pro/': 'site/pro', '/exam/': 'site/exam' };

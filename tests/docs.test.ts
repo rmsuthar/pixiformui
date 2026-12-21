@@ -106,6 +106,11 @@ test('built site (when present) includes llms.txt, search-index.json and SRI int
   assert.ok(Array.isArray(searchIndex) && searchIndex.length >= 40);
   assert.ok(existsSync(join(distSite, 'docs/accessibility/index.html')), 'VPAT page built');
   assert.ok(existsSync(join(distSite, 'docs/stability/index.html')), 'Stability policy page built');
+  assert.ok(existsSync(join(distSite, 'js/control-playgrounds.js')), 'Per-control playground bundle built');
+  const controlsHtml = readFileSync(join(distSite, 'docs/guide/controls-reference/index.html'), 'utf8');
+  assert.ok(controlsHtml.includes('/js/control-playgrounds.js'), 'Controls reference loads live playground module');
+  const releasesHtml = readFileSync(join(distSite, 'releases/index.html'), 'utf8');
+  assert.ok(releasesHtml.includes('class="release-metrics"') && releasesHtml.includes('class="chart-svg"'), 'Releases page includes bundle size chart');
 });
 
 test('VPAT and API stability policy docs exist and are indexed', () => {

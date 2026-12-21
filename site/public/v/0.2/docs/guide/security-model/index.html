@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Security model · PixiFormUI Developer Guide</title>
+    <meta name="description" content="PixiFormUI&#39;s security model: what canvas rendering protects against, the threats it doesn&#39;t cover, and the defence-in-depth layers." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/security-model/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Security model · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="PixiFormUI&#39;s security model: what canvas rendering protects against, the threats it doesn&#39;t cover, and the defence-in-depth layers." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/security-model/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/security-model/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Security model","item":"https://pixiformui.lets.gen.in/docs/guide/security-model/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/security-model/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/security-model/","name":"Security model · PixiFormUI Developer Guide","description":"PixiFormUI's security model: what canvas rendering protects against, the threats it doesn't cover, and the defence-in-depth layers.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/security-model/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/security-model/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/security-model/#article","headline":"Security model","description":"PixiFormUI's security model: what canvas rendering protects against, the threats it doesn't cover, and the defence-in-depth layers.","url":"https://pixiformui.lets.gen.in/docs/guide/security-model/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/security-model/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#161-layers">16.1 Layers</a></li><li><a href="#162-handling-secret-values">16.2 Handling Secret values</a></li><li><a href="#163-honest-limits">16.3 Honest limits</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/" aria-current="page"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Security model</li></ol></nav>
+        <p class="eyebrow">Chapter 16</p>
+        <h1 id="16-security-model">Security model</h1>
+<h3 id="161-layers">16.1 Layers<a class="anchor" href="#161-layers" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Protection</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rendering</td>
+<td>Values drawn on canvas only; the hidden proxy is reset after every event; untrusted events ignored; autofill, autocorrect, spellcheck and password-manager heuristics disabled on the proxy.</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Content stored in <code>SecureBuffer</code> (<code>Uint32Array</code>, zeroed on growth, <code>wipe()</code>, submit, reset, idle, destroy).</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td><code>Secret</code> handle: <code>toString</code>/<code>toJSON</code>/<code>inspect</code> print <code>[Secret]</code>; plaintext only via <code>use()</code> or <code>toUtf8()</code>; <code>equals()</code> is constant time.</td>
+</tr>
+<tr>
+<td>Passwords</td>
+<td>No copy/cut, no undo history, auto re-obscure, Caps Lock warning, NFKC.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Formatters → sanitiser → allow-list → length cap, on every insertion.</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>Strict CSP without <code>unsafe-eval</code> or inline scripts; no framing; <code>PrivacyScreen</code>.</td>
+</tr>
+<tr>
+<td>Form</td>
+<td>Bot heuristics, client rate limit, double-submit lock, idle wipe.</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td><code>secureSubmit</code>: same-origin only (or an explicit HTTPS allow-list), CSRF header, <code>redirect: &#39;error&#39;</code>, <code>no-store</code>, <code>no-referrer</code>, timeout. PFE1 encryption of secrets.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Host/Origin/Fetch-Metadata checks, HttpOnly + SameSite=Strict session, HMAC CSRF token, JSON-only 16 KB bodies, strict schema, rate limits, peppered scrypt, no secrets in logs or responses.</td>
+</tr>
+</tbody></table>
+<h3 id="162-handling-secret-values">16.2 Handling <code>Secret</code> values<a class="anchor" href="#162-handling-secret-values" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">const s = values.password as Secret;
+s.length; s.isEmpty;                                // safe metadata
+s.equals(other);                                    // constant time, no strings
+s.count((cp) =&gt; cp &gt;= 48 &amp;&amp; cp &lt;= 57);              // inspect code points, no strings
+await sealSecret(s, key, &#39;password&#39;);               // preferred way to send it
+s.use((plain) =&gt; legacyApi(plain));                 // last resort: creates an immutable string copy
+</code></pre>
+<p>Never store the argument of <code>use()</code>, never log it, and never put a <code>Secret</code> into application state.</p>
+<h3 id="163-honest-limits">16.3 Honest limits<a class="anchor" href="#163-honest-limits" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Immutable strings.</strong> Anything that creates a JS string (<code>use()</code>, the visibility toggle, <code>getValue()</code> on normal
+text fields) leaves a copy that only the garbage collector frees. PixiFormUI minimises that; it can&#39;t eliminate it.</li>
+<li><strong>Client checks are speed bumps.</strong> Bot guard and the client rate limit can be bypassed by a determined attacker.
+The server is the authority. Add a CAPTCHA/Turnstile on high-value routes.</li>
+<li><strong>XSS is still fatal.</strong> Script running in your origin can read memory and patch functions. Keep the CSP strict
+and keep third-party scripts off pages that use PixiFormUI.</li>
+<li><strong>Password managers.</strong> The proxy disables autofill heuristics, so managers can&#39;t auto-fill. Pasting is allowed.</li>
+<li><strong>Screen readers</strong> can&#39;t browse canvas content like a DOM (see <a href="/docs/guide/accessibility/">§18</a>).</li>
+</ul>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/encrypted-password-fields-pfe1/"><small>Previous</small>Encrypted password fields</a><a rel="next" href="/docs/guide/mobile/"><small>Next</small>Mobile</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

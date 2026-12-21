@@ -1,0 +1,62 @@
+{
+  "name": "pixiformui",
+  "version": "0.2.0",
+  "algorithm": "sha384",
+  "files": {
+    "pixiformui.js": {
+      "integrity": "sha384-tjEa0tQJH3fCjCbcDr8qJ20qiyQgdrttoHnENauPq72BksTL/C+MGJVwC+3MH/PJ",
+      "bytes": 284041,
+      "gzipBytes": 82882
+    },
+    "pixiformui.standalone.js": {
+      "integrity": "sha384-Rs9nFwNQLALt8ecgAHdevb5pfMc7249nO2wH9IkVvd2LDFfR/DyCN1MZtcmcbwBT",
+      "bytes": 232999,
+      "gzipBytes": 70301
+    },
+    "pixiformui-ssr.js": {
+      "integrity": "sha384-1hpZDXMYXkkYzGwU900uC0ni2AXpYg6ziOynvl0De5OYM1ygC9x0KCoTSvsXEx4W",
+      "bytes": 8867,
+      "gzipBytes": 3019
+    },
+    "pixiformui-file.js": {
+      "integrity": "sha384-Ot6q+D5/gQ3Ll25GT32UtYJczb2L3xrskAi8Mhq0yA81XVfsNDbMsLnba23ZRCJS",
+      "bytes": 12078,
+      "gzipBytes": 4479
+    },
+    "pixiformui-file.standalone.js": {
+      "integrity": "sha384-+TAPPlv7yEdjcw0B1DjrxGl+b7mXRixVuUt4VRnvZX9Fmieuzu9pTBmi5ktvlkLc",
+      "bytes": 241653,
+      "gzipBytes": 73213
+    },
+    "pixiformui-translate.js": {
+      "integrity": "sha384-muQvxaK2WTZGA3Oow8XGcu9u4K6yiIn1nIvQyX1G+ZJccTLaqCHN0Oh4ZdjbaKT7",
+      "bytes": 4189,
+      "gzipBytes": 1722
+    },
+    "pixiformui-locales.js": {
+      "integrity": "sha384-5xrRoPGlDCJQzd0iELLL4MmHGiCPgk1ou3fBSe8b0O49essV0Fj0TiS93Kbr/Ovz",
+      "bytes": 10218,
+      "gzipBytes": 4004
+    },
+    "pixiformui-drafts.js": {
+      "integrity": "sha384-G45YYH5fyS157nLfbjnVYCy+RPTgbSMmNchYWTj3UXqggyogIkqjh/+3XNl/vHN7",
+      "bytes": 8153,
+      "gzipBytes": 2711
+    },
+    "pixiformui-react.js": {
+      "integrity": "sha384-KuxHPLaIJgmeyoK9GXJlU4KCYgHZsP1f1VLcSfq+R8lFndKNlnkqiGYdEaUU5na9",
+      "bytes": 3013,
+      "gzipBytes": 1135
+    },
+    "pixiformui-signature.js": {
+      "integrity": "sha384-wdj+OVZrHDDwnnmt7u8igCpYTZQ4xPhVRaipsijWiP+il5tJMYOZOLtfJX7tqRXD",
+      "bytes": 13688,
+      "gzipBytes": 4166
+    },
+    "pixiformui-exam.js": {
+      "integrity": "sha384-Ucps6KhqL9/mZoPOZ6tEcZm2whX52tAjG99Lb4Pplhbl+7+4srEEn+pz27NO0pqc",
+      "bytes": 13157,
+      "gzipBytes": 4945
+    }
+  }
+}

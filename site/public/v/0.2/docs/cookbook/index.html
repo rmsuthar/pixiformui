@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy-paste recipes for PixiFormUI</title>
+    <meta name="description" content="Copy-paste recipes for common real-world form workflows using pixiformui and its subpath modules." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/cookbook/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Copy-paste recipes for PixiFormUI" />
+    <meta property="og:description" content="Copy-paste recipes for common real-world form workflows using pixiformui and its subpath modules." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/cookbook/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/cookbook/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Cookbook","item":"https://pixiformui.lets.gen.in/docs/cookbook/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/cookbook/#webpage","url":"https://pixiformui.lets.gen.in/docs/cookbook/","name":"Copy-paste recipes for PixiFormUI","description":"Copy-paste recipes for common real-world form workflows using pixiformui and its subpath modules.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/cookbook/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/cookbook/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/cookbook/#article","headline":"Cookbook","description":"Copy-paste recipes for common real-world form workflows using pixiformui and its subpath modules.","url":"https://pixiformui.lets.gen.in/docs/cookbook/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/cookbook/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/" aria-current="page">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#1-sign-in-with-encrypted-passwords-pfe1--passkey-autofill">1. Sign-in with Encrypted Passwords (PFE1) &amp; Passkey Autofill</a></li><li><a href="#2-job-application-with-encrypted-cv--handwritten-signature">2. Job Application with Encrypted CV &amp; Handwritten Signature</a></li><li><a href="#3-multi-step-onboarding-with-aes-256-gcm-draft-autosave">3. Multi-Step Onboarding with AES-256-GCM Draft Autosave</a></li><li><a href="#4-built-in-chrome-locales--dynamic-config-translation">4. Built-in Chrome Locales + Dynamic Config Translation</a></li><li><a href="#5-nextjs-app-router-with-ssr-skeleton-pixiformuireact">5. Next.js App Router with SSR Skeleton (pixiformui/react)</a></li><li><a href="#6-submit-confirmation-gate-beforesubmit">6. Submit Confirmation Gate (beforesubmit)</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li aria-current="page">Cookbook</li></ol></nav>
+        
+<h1 id="pixiform-cookbook">PixiFormUI Cookbook</h1>
+<p>Copy-paste recipes for common real-world form workflows using <code>pixiformui</code> and its subpath modules.</p>
+<hr>
+<h2 id="1-sign-in-with-encrypted-passwords-pfe1--passkey-autofill">1. Sign-in with Encrypted Passwords (<code>PFE1</code>) &amp; Passkey Autofill<a class="anchor" href="#1-sign-in-with-encrypted-passwords-pfe1--passkey-autofill" aria-label="Link to this section">#</a></h2>
+<p>Combine encrypted password sign-in with conditional UI WebAuthn passkeys (<code>getPasskey</code> / <code>passkeyAutofillAvailable</code>):</p>
+<pre><code class="language-ts">import { getPasskey, mountPixiForm, passkeyAutofillAvailable, sealSecret, secureSubmit, type Secret } from &#39;pixiformui&#39;;
+
+const ac = new AbortController();
+const res = await fetch(&#39;/api/session&#39;);
+const session = await res.json(); // { csrfToken, encryption, passkeyOptions }
+
+const form = await mountPixiForm(document.getElementById(&#39;login&#39;)!, {
+  title: &#39;Sign in&#39;,
+  fields: [
+    { type: &#39;text&#39;, name: &#39;username&#39;, label: &#39;Username&#39;, required: true, autocomplete: &#39;username webauthn&#39; },
+    { type: &#39;password&#39;, name: &#39;password&#39;, label: &#39;Password&#39;, required: true, autocomplete: &#39;current-password&#39; },
+  ],
+  submitText: &#39;Sign in&#39;,
+  onSubmit: async (values) =&gt; {
+    ac.abort(); // cancel conditional passkey prompt on password submit
+    const password = await sealSecret(values.password as Secret, session.encryption, &#39;password&#39;);
+    const r = await secureSubmit(&#39;/api/login&#39;, { username: values.username, password }, { csrfToken: session.csrfToken });
+    return r.json();
+  },
+});
+
+if (session.passkeyOptions &amp;&amp; (await passkeyAutofillAvailable())) {
+  void getPasskey(session.passkeyOptions, { mediation: &#39;conditional&#39;, signal: ac.signal })
+    .then((credential) =&gt; secureSubmit(&#39;/api/passkey/login&#39;, { credential }, { csrfToken: session.csrfToken }))
+    .catch(() =&gt; {}); // user cancelled or typed password instead
+}
+</code></pre>
+<hr>
+<h2 id="2-job-application-with-encrypted-cv--handwritten-signature">2. Job Application with Encrypted CV &amp; Handwritten Signature<a class="anchor" href="#2-job-application-with-encrypted-cv--handwritten-signature" aria-label="Link to this section">#</a></h2>
+<p>Use <code>pixiformui/file</code> for PFF1-encrypted uploads alongside <code>pixiformui/signature</code> for handwritten consent:</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+import { fileField } from &#39;pixiformui/file&#39;;
+import { signatureField } from &#39;pixiformui/signature&#39;;
+
+await mountPixiForm(document.getElementById(&#39;apply&#39;)!, {
+  title: &#39;Application&#39;,
+  action: &#39;/api/apply&#39;,
+  session: &#39;/api/session&#39;,
+  upload: &#39;/api/upload&#39;,
+  fields: [
+    { type: &#39;text&#39;, name: &#39;name&#39;, label: &#39;Full name&#39;, required: true, row: &#39;id&#39; },
+    { type: &#39;email&#39;, name: &#39;email&#39;, label: &#39;Email&#39;, required: true, row: &#39;id&#39; },
+    fileField({ name: &#39;cv&#39;, label: &#39;Resume / CV&#39;, accept: [&#39;.pdf&#39;, &#39;.docx&#39;], maxSize: 10 * 1024 * 1024, required: true }),
+    signatureField({ name: &#39;signature&#39;, label: &#39;Applicant signature&#39;, required: true, format: &#39;svg&#39;, height: 120 }),
+  ],
+  submitText: &#39;Submit application&#39;,
+});
+</code></pre>
+<hr>
+<h2 id="3-multi-step-onboarding-with-aes-256-gcm-draft-autosave">3. Multi-Step Onboarding with AES-256-GCM Draft Autosave<a class="anchor" href="#3-multi-step-onboarding-with-aes-256-gcm-draft-autosave" aria-label="Link to this section">#</a></h2>
+<p>Automatically encrypt and save non-secret answers (<code>pixiformui/drafts</code>), restoring saved fields automatically on reload without persisting secrets or human checks:</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+import { enableDraftAutosave } from &#39;pixiformui/drafts&#39;;
+
+const handle = await mountPixiForm(document.getElementById(&#39;wizard&#39;)!, {
+  title: &#39;Business onboarding&#39;,
+  steps: [
+    {
+      title: &#39;Company&#39;,
+      fields: [
+        { type: &#39;text&#39;, name: &#39;company&#39;, label: &#39;Legal name&#39;, required: true },
+        { type: &#39;text&#39;, name: &#39;taxId&#39;, label: &#39;Tax ID (PAN / EIN)&#39;, preset: &#39;in.pan&#39; },
+      ],
+    },
+    {
+      title: &#39;Primary contact&#39;,
+      fields: [
+        { type: &#39;email&#39;, name: &#39;email&#39;, label: &#39;Work email&#39;, required: true },
+        { type: &#39;phone&#39;, name: &#39;phone&#39;, label: &#39;Phone&#39;, defaultCountry: &#39;IN&#39;, required: true },
+      ],
+    },
+  ],
+  onSubmit: async (values) =&gt; saveOnboarding(values),
+});
+
+// Restores any non-expired encrypted draft immediately, saves debounced edits, and clears on `success`.
+const drafts = await enableDraftAutosave(handle, {
+  storageKey: &#39;onboarding-v1&#39;,
+  storage: localStorage, // default is sessionStorage; IndexedDB holds a non-extractable CryptoKey if `key` is omitted
+  onRestore: (draft) =&gt; console.log(&#39;Restored draft saved at&#39;, new Date(draft.savedAt)),
+});
+// Call `await drafts.clear()` for an explicit &quot;Discard draft&quot; button.
+void drafts;
+</code></pre>
+<hr>
+<h2 id="4-built-in-chrome-locales--dynamic-config-translation">4. Built-in Chrome Locales + Dynamic Config Translation<a class="anchor" href="#4-built-in-chrome-locales--dynamic-config-translation" aria-label="Link to this section">#</a></h2>
+<p>Localize built-in PixiFormUI UI labels (date picker, OTP, file upload, signature buttons, validation prompts) with <code>pixiformui/locales</code>, paired with <code>pixiformui/translate</code> for custom field titles:</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+import { applyLocale } from &#39;pixiformui/locales&#39;;
+import { translateConfig } from &#39;pixiformui/translate&#39;;
+
+const baseConfig = applyLocale(
+  {
+    title: &#39;Contact support&#39;,
+    fields: [
+      { type: &#39;text&#39;, name: &#39;subject&#39;, label: &#39;Subject&#39;, required: true },
+      { type: &#39;textarea&#39;, name: &#39;message&#39;, label: &#39;Message&#39;, required: true, rows: 4 },
+    ],
+    onSubmit: async (values) =&gt; sendTicket(values),
+  },
+  &#39;es&#39;, // built-in packs: en, es, fr, de, pt, hi, ja, zh
+);
+
+const localized = await translateConfig(baseConfig, { url: &#39;/api/translate&#39;, target: &#39;es&#39; });
+await mountPixiForm(document.getElementById(&#39;contact&#39;)!, localized);
+</code></pre>
+<hr>
+<h2 id="5-nextjs-app-router-with-ssr-skeleton-pixiformuireact">5. Next.js App Router with SSR Skeleton (<code>pixiformui/react</code>)<a class="anchor" href="#5-nextjs-app-router-with-ssr-skeleton-pixiformuireact" aria-label="Link to this section">#</a></h2>
+<p>Render an accessible placeholder on the server (<code>PIXIFORM_SKELETON_CSS</code>) that smoothly swaps for the interactive <code>&lt;canvas&gt;</code> on hydration:</p>
+<pre><code class="language-tsx">// app/SignupClient.tsx
+&#39;use client&#39;;
+import { useMemo, useState } from &#39;react&#39;;
+import type { PixiFormConfig } from &#39;pixiformui&#39;;
+import { PixiFormUI } from &#39;pixiformui/react&#39;;
+
+export function SignupClient() {
+  const [status, setStatus] = useState(&#39;&#39;);
+  const config = useMemo&lt;PixiFormConfig&gt;(
+    () =&gt; ({
+      title: &#39;Create account&#39;,
+      fields: [
+        { type: &#39;email&#39;, name: &#39;email&#39;, label: &#39;Work email&#39;, required: true },
+        { type: &#39;password&#39;, name: &#39;password&#39;, label: &#39;Password&#39;, required: true, strengthMeter: true },
+      ],
+      action: &#39;/api/signup&#39;,
+      session: &#39;/api/session&#39;,
+    }),
+    [],
+  );
+
+  return (
+    &lt;&gt;
+      &lt;PixiFormUI config={config} skeleton onSuccess={(e) =&gt; setStatus(e.result.message ?? &#39;Done&#39;)} /&gt;
+      &lt;p role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;{status}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre>
+<p>Include <code>PIXIFORM_SKELETON_CSS</code> from <code>pixiformui/ssr</code> once in your layout stylesheet or nonce-protected <code>&lt;style&gt;</code> tag.</p>
+<hr>
+<h2 id="6-submit-confirmation-gate-beforesubmit">6. Submit Confirmation Gate (<code>beforesubmit</code>)<a class="anchor" href="#6-submit-confirmation-gate-beforesubmit" aria-label="Link to this section">#</a></h2>
+<p>Intercept a valid submission before requests or <code>onSubmit</code> fire—for example, to display a confirmation modal:</p>
+<pre><code class="language-ts">let confirmed = false;
+handle.on(&#39;beforesubmit&#39;, (e) =&gt; {
+  if (confirmed) return;
+  e.preventDefault();
+  showConfirmModal({
+    summary: `Submit registration for ${String(e.values.email)}?`,
+    onConfirm: () =&gt; {
+      confirmed = true;
+      void handle.submit();
+    },
+  });
+});
+</code></pre>
+
+        
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Migrating from HTML forms, Formik &amp; React Hook Form · PixiFormUI</title>
+    <meta name="description" content="Side-by-side patterns for migrating existing forms to PixiFormUI from native HTML &lt;form&gt; elements, Formik, or React Hook Form." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/migrations/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Migrating from HTML forms, Formik &amp; React Hook Form · PixiFormUI" />
+    <meta property="og:description" content="Side-by-side patterns for migrating existing forms to PixiFormUI from native HTML &lt;form&gt; elements, Formik, or React Hook Form." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/migrations/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/migrations/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Migration guides","item":"https://pixiformui.lets.gen.in/docs/migrations/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/migrations/#webpage","url":"https://pixiformui.lets.gen.in/docs/migrations/","name":"Migrating from HTML forms, Formik & React Hook Form · PixiFormUI","description":"Side-by-side patterns for migrating existing forms to PixiFormUI from native HTML \u003cform> elements, Formik, or React Hook Form.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/migrations/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/migrations/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/migrations/#article","headline":"Migration guides","description":"Side-by-side patterns for migrating existing forms to PixiFormUI from native HTML \u003cform> elements, Formik, or React Hook Form.","url":"https://pixiformui.lets.gen.in/docs/migrations/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/migrations/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/" aria-current="page">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#concept-mapping">Concept Mapping</a></li><li><a href="#1-migrating-from-native-html-">1. Migrating from Native HTML &lt;form&gt;</a></li><li><a href="#2-migrating-from-formik">2. Migrating from Formik</a></li><li><a href="#3-migrating-from-react-hook-form">3. Migrating from React Hook Form</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li aria-current="page">Migration guides</li></ol></nav>
+        
+<h1 id="migration-guides">Migration Guides</h1>
+<p>Side-by-side patterns for migrating existing forms to PixiFormUI from native HTML <code>&lt;form&gt;</code> elements, Formik, or React Hook Form.</p>
+<hr>
+<h2 id="concept-mapping">Concept Mapping<a class="anchor" href="#concept-mapping" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Traditional HTML / React Form</th>
+<th>PixiFormUI Equivalent</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;input name=&quot;email&quot;&gt;</code> in DOM</td>
+<td><code>{ type: &#39;email&#39;, name: &#39;email&#39;, ... }</code> inside <code>fields[]</code></td>
+<td>Controls render on <code>&lt;canvas&gt;</code>, so DOM scraping and third-party scripts never see typed text.</td>
+</tr>
+<tr>
+<td><code>document.querySelector(&#39;input&#39;).value</code></td>
+<td><code>handle.get(&#39;email&#39;)?.getValue()</code> or <code>handle.values()</code></td>
+<td>Fields aren&#39;t DOM <code>&lt;input&gt;</code> elements; read and update them via <code>PixiFormHandle</code>.</td>
+</tr>
+<tr>
+<td><code>&lt;fieldset&gt;&lt;legend&gt;...&lt;/legend&gt;</code></td>
+<td><code>{ type: &#39;group&#39;, title: &#39;...&#39;, fields: [...] }</code></td>
+<td>Mirrors into <code>.pixiform-a11y</code> as <code>role=&quot;group&quot;</code> for screen readers while keeping values flat.</td>
+</tr>
+<tr>
+<td><code>value={state}</code> / <code>onChange={setState}</code></td>
+<td>Config defaults (<code>value</code>) or <code>handle.form.setValues(data)</code></td>
+<td>Keeps sensitive values in wipeable memory and eliminates per-keystroke framework re-renders.</td>
+</tr>
+<tr>
+<td>Conditional JSX <code>{kind === &#39;biz&#39; &amp;&amp; &lt;Input /&gt;}</code></td>
+<td><code>showIf: { field: &#39;kind&#39;, equals: &#39;biz&#39; }</code></td>
+<td>Automatically hides, skips validation, excludes from submit payload, and preserves values if re-shown.</td>
+</tr>
+<tr>
+<td>Yup / Zod only in browser</td>
+<td><code>shared/rules.ts</code> (<code>fromRule()</code>, <code>validatePayload()</code>) or <code>PRESETS</code></td>
+<td>One rule set enforces constraints in the browser, on the server, and in JSON Schema.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-migrating-from-native-html-">1. Migrating from Native HTML <code>&lt;form&gt;</code><a class="anchor" href="#1-migrating-from-native-html-" aria-label="Link to this section">#</a></h2>
+<p><strong>Before (HTML):</strong></p>
+<pre><code class="language-html">&lt;form action=&quot;/api/register&quot; method=&quot;post&quot;&gt;
+  &lt;label&gt;Email &lt;input type=&quot;email&quot; name=&quot;email&quot; required /&gt;&lt;/label&gt;
+  &lt;label&gt;Password &lt;input type=&quot;password&quot; name=&quot;password&quot; minlength=&quot;12&quot; required /&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Create account&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<p><strong>After (PixiFormUI standalone or bundled):</strong></p>
+<pre><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;/vendor/pixiformui.standalone.js&quot;&gt;&lt;/script&gt;
+&lt;pixi-form id=&quot;register&quot;&gt;&lt;/pixi-form&gt;
+&lt;script type=&quot;module&quot;&gt;
+  document.getElementById(&#39;register&#39;).config = {
+    action: &#39;/api/register&#39;,
+    session: &#39;/api/session&#39;, // returns { csrfToken, encryption }
+    fields: [
+      { type: &#39;email&#39;, name: &#39;email&#39;, label: &#39;Email&#39;, required: true },
+      { type: &#39;password&#39;, name: &#39;password&#39;, label: &#39;Password&#39;, required: true, minLength: 12, strengthMeter: true },
+    ],
+    submitText: &#39;Create account&#39;,
+  };
+&lt;/script&gt;
+</code></pre>
+<p><strong>Key differences when migrating HTML scripts:</strong></p>
+<ul>
+<li>Replace <code>document.querySelector(&#39;[name=email]&#39;).value</code> with <code>el.handle.get(&#39;email&#39;)?.getValue()</code> and <code>.setValue(&#39;...&#39;)</code>.</li>
+<li>Replace <code>&lt;form&gt;</code> submit listeners with <code>config.onSubmit</code> or <code>el.addEventListener(&#39;pixiform-submit&#39;, (e) =&gt; ...)</code> (<code>action</code> handles <code>PFE1</code> password encryption and <code>csrfToken</code> automatically).</li>
+<li>If you previously used server-rendered inputs for zero layout shift, render <a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><code>pixiformSkeleton(config)</code></a> from <code>pixiformui/ssr</code> inside the mount host.</li>
+</ul>
+<hr>
+<h2 id="2-migrating-from-formik">2. Migrating from Formik<a class="anchor" href="#2-migrating-from-formik" aria-label="Link to this section">#</a></h2>
+<p><strong>Before (Formik):</strong></p>
+<pre><code class="language-tsx">&lt;Formik
+  initialValues={{ email: &#39;&#39;, company: &#39;&#39; }}
+  validate={(v) =&gt; {
+    const errors: Record&lt;string, string&gt; = {};
+    if (!v.email) errors.email = &#39;Required&#39;;
+    return errors;
+  }}
+  onSubmit={async (values, { setErrors }) =&gt; {
+    const res = await save(values);
+    if (!res.ok) setErrors(res.fieldErrors);
+  }}
+&gt;
+  {({ values }) =&gt; (
+    &lt;Form&gt;
+      &lt;Field name=&quot;email&quot; type=&quot;email&quot; /&gt;
+      &lt;ErrorMessage name=&quot;email&quot; /&gt;
+      {values.isBusiness &amp;&amp; &lt;Field name=&quot;company&quot; /&gt;}
+      &lt;button type=&quot;submit&quot;&gt;Save&lt;/button&gt;
+    &lt;/Form&gt;
+  )}
+&lt;/Formik&gt;
+</code></pre>
+<p><strong>After (PixiFormUI + <code>pixiformui/react</code>):</strong></p>
+<pre><code class="language-tsx">import { useMemo } from &#39;react&#39;;
+import type { PixiFormConfig } from &#39;pixiformui&#39;;
+import { PixiFormUI } from &#39;pixiformui/react&#39;;
+
+export function SignupForm() {
+  const config = useMemo&lt;PixiFormConfig&gt;(
+    () =&gt; ({
+      fields: [
+        { type: &#39;email&#39;, name: &#39;email&#39;, label: &#39;Email&#39;, required: true },
+        { type: &#39;switch&#39;, name: &#39;isBusiness&#39;, label: &#39;Business account&#39; },
+        { type: &#39;text&#39;, name: &#39;company&#39;, label: &#39;Company&#39;, showIf: { field: &#39;isBusiness&#39;, equals: true } },
+      ],
+      onSubmit: async (values, form) =&gt; {
+        const body = await form.serialize(); // or pass { encryptionKey } for passwords
+        const res = await save(body);
+        return res.ok ? { ok: true, message: &#39;Saved.&#39; } : { ok: false, fieldErrors: res.fieldErrors };
+      },
+    }),
+    [],
+  );
+
+  return &lt;PixiFormUI config={config} /&gt;;
+}
+</code></pre>
+<p><strong>Notes for Formik users:</strong></p>
+<ul>
+<li>Return <code>{ ok: false, fieldErrors }</code> directly from <code>onSubmit</code> instead of calling <code>setErrors()</code> manually—PixiFormUI draws each message under its control and focuses the first invalid field.</li>
+<li>Memoize <code>config</code> with <code>useMemo</code>; passing a fresh <code>config</code> object rebuilds the canvas form. Event callbacks (<code>onSuccess</code>, <code>onChange</code>, etc.) and <code>theme</code> / <code>mode</code> props on <code>&lt;PixiFormUI&gt;</code> update without rebuilding.</li>
+</ul>
+<hr>
+<h2 id="3-migrating-from-react-hook-form">3. Migrating from React Hook Form<a class="anchor" href="#3-migrating-from-react-hook-form" aria-label="Link to this section">#</a></h2>
+<p><strong>Before (React Hook Form):</strong></p>
+<pre><code class="language-tsx">const { register, handleSubmit, watch, reset, setError, formState: { errors } } = useForm({
+  defaultValues: { plan: &#39;free&#39;, teamName: &#39;&#39; },
+});
+const plan = watch(&#39;plan&#39;);
+</code></pre>
+<p><strong>After (<code>usePixiForm</code> or <code>&lt;PixiFormUI&gt;</code> from <code>pixiformui/react</code>):</strong></p>
+<pre><code class="language-tsx">import { useMemo } from &#39;react&#39;;
+import type { PixiFormConfig } from &#39;pixiformui&#39;;
+import { usePixiForm } from &#39;pixiformui/react&#39;;
+
+export function TeamForm() {
+  const config = useMemo&lt;PixiFormConfig&gt;(
+    () =&gt; ({
+      fields: [
+        {
+          type: &#39;radio&#39;, name: &#39;plan&#39;, label: &#39;Plan&#39;, value: &#39;free&#39;,
+          options: [{ value: &#39;free&#39;, label: &#39;Free&#39; }, { value: &#39;team&#39;, label: &#39;Team&#39; }],
+        },
+        { type: &#39;text&#39;, name: &#39;teamName&#39;, label: &#39;Team name&#39;, required: true, showIf: { field: &#39;plan&#39;, equals: &#39;team&#39; } },
+      ],
+      onSubmit: async (values) =&gt; {
+        const res = await createTeam(values);
+        return res.ok ? { ok: true } : { ok: false, fieldErrors: { teamName: &#39;Name already exists.&#39; } };
+      },
+    }),
+    [],
+  );
+
+  const { ref, handle, ready } = usePixiForm(config, {
+    onChange: (e) =&gt; console.log(&#39;changed&#39;, e.name),
+  });
+
+  return (
+    &lt;div&gt;
+      &lt;div ref={ref} /&gt;
+      &lt;button type=&quot;button&quot; disabled={!ready} onClick={() =&gt; handle?.reset()}&gt;
+        Reset
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>Notes for React Hook Form users:</strong></p>
+<ul>
+<li><strong>Watchers (<code>watch</code>):</strong> Prefer <code>showIf</code> rules inside <code>fields</code> for conditional visibility, and <code>onChange</code> / <code>handle.on(&#39;change&#39;, ...)</code> for side effects.</li>
+<li><strong>Imperative calls:</strong> <code>handle.form.setValues(partial)</code> restores non-secret defaults; <code>handle.get(&#39;name&#39;)?.setError(&#39;...&#39;, &#39;server&#39;)</code> sets field errors outside <code>onSubmit</code>.</li>
+<li><strong>Passwords (<code>Secret</code>):</strong> Password fields yield <code>Secret</code> handles rather than strings; encrypt them with <code>sealSecret(values.password as Secret, key, &#39;password&#39;)</code> or use <code>form.serialize({ encryptionKey })</code> instead of reading <code>getValues().password</code>.</li>
+</ul>
+
+        
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

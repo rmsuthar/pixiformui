@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessibility Conformance Report (VPAT 2.5 · WCAG 2.2 AA) · PixiFormUI</title>
+    <meta name="description" content="Product: PixiFormUI (Canvas 2D form library, &lt;pixi-form&gt; web component, and subpath integrations)Standard: WCAG 2.2 Level A and Level AA (W3C), mapped to…" />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/accessibility/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Accessibility Conformance Report (VPAT 2.5 · WCAG 2.2 AA) · PixiFormUI" />
+    <meta property="og:description" content="Product: PixiFormUI (Canvas 2D form library, &lt;pixi-form&gt; web component, and subpath integrations)Standard: WCAG 2.2 Level A and Level AA (W3C), mapped to…" />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/accessibility/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/accessibility/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Accessibility (VPAT)","item":"https://pixiformui.lets.gen.in/docs/accessibility/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/accessibility/#webpage","url":"https://pixiformui.lets.gen.in/docs/accessibility/","name":"Accessibility Conformance Report (VPAT 2.5 · WCAG 2.2 AA) · PixiFormUI","description":"Product: PixiFormUI (Canvas 2D form library, \u003cpixi-form> web component, and subpath integrations)Standard: WCAG 2.2 Level A and Level AA (W3C), mapped to…","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/accessibility/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/accessibility/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/accessibility/#article","headline":"Accessibility (VPAT)","description":"Product: PixiFormUI (Canvas 2D form library, \u003cpixi-form> web component, and subpath integrations)Standard: WCAG 2.2 Level A and Level AA (W3C), mapped to…","url":"https://pixiformui.lets.gen.in/docs/accessibility/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/accessibility/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/" aria-current="page">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#architecture-summary">Architecture Summary</a></li><li><a href="#wcag-22-level-a-conformance-table">WCAG 2.2 Level A Conformance Table</a></li><li><a href="#wcag-22-level-aa-conformance-table">WCAG 2.2 Level AA Conformance Table</a></li><li><a href="#known-limitations--guidance-for-buyers">Known Limitations &amp; Guidance for Buyers</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li aria-current="page">Accessibility (VPAT)</li></ol></nav>
+        
+<h1 id="pixiform-accessibility-conformance-report-vpat-25--wcag-22-aa">PixiFormUI Accessibility Conformance Report (VPAT 2.5 · WCAG 2.2 AA)</h1>
+<p><strong>Product:</strong> PixiFormUI (Canvas 2D form library, <code>&lt;pixi-form&gt;</code> web component, and subpath integrations)<br><strong>Standard:</strong> WCAG 2.2 Level A and Level AA (W3C), mapped to VPAT® 2.5 Rev WCAG structure<br><strong>Repository:</strong> <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">https://github.com/rmsuthar/pixiformui</a> · <strong>Guide:</strong> <a href="/docs/guide/accessibility/">§18 Accessibility</a><br><strong>Evaluation basis:</strong> Source inspection of <code>src/lib/core/A11yTree.ts</code>, <code>src/lib/core/KeyboardProxy.ts</code>, <code>src/lib/core/FocusManager.ts</code>, <code>src/lib/core/a11yPrefs.ts</code>, controls under <code>src/lib/controls/</code>, and Playwright end-to-end tests (<code>chromium</code>, <code>webkit</code>, <code>firefox</code>) inspecting <code>.pixiform-a11y</code> ARIA structure and keyboard navigation. Dedicated manual screen-reader sessions (NVDA, JAWS, VoiceOver, TalkBack) should be verified in your host application&#39;s deployment review.</p>
+<hr>
+<h2 id="architecture-summary">Architecture Summary<a class="anchor" href="#architecture-summary" aria-label="Link to this section">#</a></h2>
+<p>PixiFormUI renders controls on HTML5 Canvas 2D (<code>aria-hidden=&quot;true&quot;</code>) while maintaining two synchronized assistive-technology layers that never expose plaintext field values to page DOM scripts:</p>
+<ol>
+<li><strong>Accessibility Outline (<code>.pixiform-a11y</code>)</strong>: A visually transparent DOM tree (<code>role=&quot;form&quot;</code>) mirroring headings, paragraphs, labelled groups (<code>role=&quot;group&quot;</code>), composite sub-parts (<code>PhoneInput</code>), and per-control interactive elements with ARIA roles, states, bounds matching touch-exploration coordinates, <code>aria-describedby</code> (help + <code>ⓘ</code> tooltip text), and <code>aria-errormessage</code>.</li>
+<li><strong>Keyboard Proxy &amp; Live Announcer</strong>: A hidden focus target synchronized with the active control&#39;s role/label/states, paired with <code>aria-live</code> polite/assertive regions for validation errors, Caps Lock warnings, slider/date/step updates, and submission feedback.</li>
+</ol>
+<hr>
+<h2 id="wcag-22-level-a-conformance-table">WCAG 2.2 Level A Conformance Table<a class="anchor" href="#wcag-22-level-a-conformance-table" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th>Conformance Level</th>
+<th>Remarks &amp; Explanations</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1.1.1 Non-text Content</strong></td>
+<td>Supports</td>
+<td>Canvas surface is marked <code>aria-hidden=&quot;true&quot;</code>. Every interactive control, heading, and group exposes a programmatic name and role in <code>.pixiform-a11y</code>.</td>
+</tr>
+<tr>
+<td><strong>1.3.1 Info and Relationships</strong></td>
+<td>Supports</td>
+<td>Headings, <code>FieldGroup</code> (<code>role=&quot;group&quot;</code> + <code>aria-labelledby</code>), required flags (<code>aria-required</code>), validation errors (<code>aria-invalid</code> + <code>aria-errormessage</code>), and helper text (<code>aria-describedby</code>) are exposed programmatically.</td>
+</tr>
+<tr>
+<td><strong>1.3.2 Meaningful Sequence</strong></td>
+<td>Supports</td>
+<td><code>.pixiform-a11y</code> DOM order and Tab order follow the logical visual top-to-bottom / left-to-right column and row layout.</td>
+</tr>
+<tr>
+<td><strong>1.3.3 Sensory Characteristics</strong></td>
+<td>Supports</td>
+<td>Required markers, validation errors, strength meters, and tooltips pair visual styling with text labels and live-region announcements rather than relying solely on shape, colour, or position.</td>
+</tr>
+<tr>
+<td><strong>2.1.1 Keyboard</strong></td>
+<td>Supports</td>
+<td>Full keyboard navigation across all built-in controls (<code>Tab</code>/<code>Shift+Tab</code>, <code>Enter</code>/<code>Space</code>, arrows/<code>Home</code>/<code>End</code>/<code>PageUp</code>/<code>PageDown</code> on radios, selects, sliders, and calendar grids; <code>F1</code> tooltips; <code>Delete</code>/<code>Ctrl+Z</code> on <code>SignaturePad</code>).</td>
+</tr>
+<tr>
+<td><strong>2.1.2 No Keyboard Trap</strong></td>
+<td>Supports</td>
+<td><code>FocusManager</code> uses start/end focus sentinels so <code>Tab</code> and <code>Shift+Tab</code> exit cleanly into surrounding host page elements, and <code>Esc</code> closes open dropdowns, calendars, tooltips, and pop-out dialogs.</td>
+</tr>
+<tr>
+<td><strong>2.1.4 Character Key Shortcuts</strong></td>
+<td>Supports</td>
+<td>Single-key navigation applies only while composite popups/widgets hold focus (type-ahead search in <code>Select</code>, <code>A</code>/<code>P</code>/<code>T</code> in <code>DatePicker</code> popup). Global form shortcuts use <code>Tab</code> or <code>F1</code>.</td>
+</tr>
+<tr>
+<td><strong>2.2.1 Timing Adjustable</strong></td>
+<td>Supports (with host config)</td>
+<td><code>idleTimeoutMs</code> is configurable (<code>0</code> disables idle secret wipe). Exam timers (<code>pixiformui/exam</code>) expose remaining time via live announcements and allow application-defined durations.</td>
+</tr>
+<tr>
+<td><strong>2.4.1 Bypass Blocks</strong></td>
+<td>Not Applicable</td>
+<td>Library component embedded inside host documents; forms expose <code>role=&quot;form&quot;</code> landmark and headings for screen-reader landmark/heading navigation.</td>
+</tr>
+<tr>
+<td><strong>2.4.3 Focus Order</strong></td>
+<td>Supports</td>
+<td>Sequential focus order matches visual field layout (<code>tabIndex</code> overrides supported per control). Multi-step and pop-out dialogs move focus to the active step or dialog container.</td>
+</tr>
+<tr>
+<td><strong>2.5.1 Pointer Gestures</strong></td>
+<td>Supports</td>
+<td><code>Slider</code> supports single-point click/drag and keyboard arrows; <code>HumanCheck</code> drag slider also supports keyboard arrow activation (<code>Space</code>/arrows); swipe gestures in <code>DatePicker</code> month view have click button (<code>‹</code>/<code>›</code>) and keyboard alternatives.</td>
+</tr>
+<tr>
+<td><strong>2.5.2 Pointer Cancellation</strong></td>
+<td>Supports</td>
+<td><code>bindTap()</code> activates buttons, checkboxes, radios, switches, and file pickers on <code>pointertap</code> (up event) and cancels when a touch becomes a page scroll (<code>gestureMoved</code>).</td>
+</tr>
+<tr>
+<td><strong>2.5.3 Label in Name</strong></td>
+<td>Supports</td>
+<td>Visible control labels map directly to the accessible <code>aria-label</code> in <code>.pixiform-a11y</code>.</td>
+</tr>
+<tr>
+<td><strong>3.2.1 On Focus</strong></td>
+<td>Supports</td>
+<td>Receiving focus never triggers navigation, form submission, or unexpected context switches.</td>
+</tr>
+<tr>
+<td><strong>3.2.2 On Input</strong></td>
+<td>Supports</td>
+<td>Typing or toggling controls updates values locally unless <code>autoSubmit</code> is explicitly enabled on <code>OtpInput</code>. Conditional <code>showIf</code> visibility updates are reflected cleanly in layout and <code>.pixiform-a11y</code>.</td>
+</tr>
+<tr>
+<td><strong>3.3.1 Error Identification</strong></td>
+<td>Supports</td>
+<td>Validation failures render visually with error text below the field, focus the first invalid field on submit, set <code>aria-invalid=&quot;true&quot;</code>, link errors via <code>aria-errormessage</code>, and announce counts via <code>aria-live</code>.</td>
+</tr>
+<tr>
+<td><strong>3.3.2 Labels or Instructions</strong></td>
+<td>Supports</td>
+<td>Built-in <code>label</code>, <code>helperText</code>, <code>info</code> (<code>ⓘ</code> tooltip readable via focus + <code>F1</code>), <code>required</code> indicators, and date/OTP format hints.</td>
+</tr>
+<tr>
+<td><strong>4.1.2 Name, Role, Value</strong></td>
+<td>Partially Supports</td>
+<td>Names, roles (<code>textbox</code>, <code>checkbox</code>, <code>switch</code>, <code>radiogroup</code>, <code>combobox</code>, <code>slider</code>, <code>button</code>, <code>group</code>, <code>application</code>), and non-secret states (<code>aria-checked</code>, <code>aria-expanded</code>, <code>aria-valuenow</code>, <code>aria-valuetext</code>, <code>aria-required</code>, <code>aria-invalid</code>) are exposed. <strong>Known architectural limitation:</strong> by security design, text, password, and OTP values never enter the DOM, so assistive technology cannot read back typed characters inside text/password fields.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="wcag-22-level-aa-conformance-table">WCAG 2.2 Level AA Conformance Table<a class="anchor" href="#wcag-22-level-aa-conformance-table" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th>Conformance Level</th>
+<th>Remarks &amp; Explanations</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1.3.4 Orientation</strong></td>
+<td>Supports</td>
+<td>Responsive <code>Row</code> breakpoints stack multi-column fields automatically on narrow viewports in both portrait and landscape orientations.</td>
+</tr>
+<tr>
+<td><strong>1.3.5 Identify Input Purpose</strong></td>
+<td>Supports (Opt-in)</td>
+<td>Opt-in <code>autocomplete</code> tokens (<code>AutocompleteToken</code>, passed to <code>KeyboardProxy</code> when enabled per field in <code>mountPixiForm</code> / controls) allow browsers and password managers to identify username, email, and address purposes when configured.</td>
+</tr>
+<tr>
+<td><strong>1.4.3 Contrast (Minimum)</strong></td>
+<td>Supports</td>
+<td>Built-in <code>lightTheme</code>, <code>darkTheme</code>, and <code>accentPalettes</code> are checked with <code>contrastRatio()</code> / <code>checkContrast()</code>; <code>prefers-contrast: more</code> applies darker borders and text via <code>increaseContrast()</code>.</td>
+</tr>
+<tr>
+<td><strong>1.4.4 Resize Text</strong></td>
+<td>Supports</td>
+<td>Responds to browser zoom cleanly (up to 3× device pixel ratio) and supports runtime <code>a11y.textScale</code> (<code>0.75</code>–<code>2.0</code>) via <code>scaleTheme()</code>.</td>
+</tr>
+<tr>
+<td><strong>1.4.10 Reflow</strong></td>
+<td>Supports</td>
+<td>Canvas automatically resizes to host width (<code>ResizeObserver</code>) and stacks <code>Row</code> columns below breakpoint widths with zero horizontal scrolling inside standard containers.</td>
+</tr>
+<tr>
+<td><strong>1.4.11 Non-text Contrast</strong></td>
+<td>Supports</td>
+<td>Borders, checkbox/switch indicators, slider tracks/thumbs, and focus rings meet contrast requirements, and expand further under <code>prefers-contrast: more</code> and Windows High Contrast (<code>forced-colors: active</code>).</td>
+</tr>
+<tr>
+<td><strong>1.4.12 Text Spacing</strong></td>
+<td>Supports</td>
+<td>Theme tokens expose configurable <code>lineHeight</code>, <code>labelGap</code>, <code>helperGap</code>, <code>paddingX</code>, and <code>paddingY</code>; text controls wrap helper and error text dynamically.</td>
+</tr>
+<tr>
+<td><strong>1.4.13 Content on Hover or Focus</strong></td>
+<td>Supports</td>
+<td><code>Tooltip</code> (<code>ⓘ</code> help icons) stays dismissible via <code>Esc</code>, toggleable via keyboard (<code>F1</code>), and does not obscure adjacent interactive targets unnecessarily.</td>
+</tr>
+<tr>
+<td><strong>2.4.7 Focus Visible</strong></td>
+<td>Supports</td>
+<td>High-visibility focus ring (<code>focusRingWidth</code>, <code>focusRingOffset</code>, <code>colors.focusRing</code>) renders around focused controls on keyboard navigation and text fields.</td>
+</tr>
+<tr>
+<td><strong>2.4.11 Focus Not Obscured (Minimum)</strong></td>
+<td>Supports</td>
+<td>Scrollable containers scroll focused fields into view cleanly, and <code>KeyboardProxy</code> tracks scroll position.</td>
+</tr>
+<tr>
+<td><strong>2.5.7 Dragging Movements</strong></td>
+<td>Supports</td>
+<td><code>Slider</code>, <code>DatePicker</code> swipe, <code>HumanCheck</code> slider, and <code>SignaturePad</code> each provide non-drag button/keyboard controls where applicable (<code>SignaturePad</code> draws freehand by nature and includes <code>Clear</code>/<code>Undo</code> buttons + keyboard shortcuts).</td>
+</tr>
+<tr>
+<td><strong>2.5.8 Target Size (Minimum)</strong></td>
+<td>Supports</td>
+<td>Interactive controls default to ≥ 36–44 px heights (<code>controlHeight</code>, <code>buttonHeight</code>, hit-area padding on icons and action buttons).</td>
+</tr>
+<tr>
+<td><strong>3.3.3 Error Suggestion</strong></td>
+<td>Supports</td>
+<td>Built-in rules and <code>PRESETS</code> provide specific corrective messages (e.g. minimum length, digit counts, country-specific phone digits, passkey errors).</td>
+</tr>
+<tr>
+<td><strong>3.3.4 Error Prevention (Legal, Financial, Data)</strong></td>
+<td>Supports</td>
+<td>Cancelable <code>beforesubmit</code> event allows host applications to insert confirmation steps before submission; <code>Form</code> validates before dispatching requests and provides <code>idempotencyKey</code> support for safe retries.</td>
+</tr>
+<tr>
+<td><strong>4.1.3 Status Messages</strong></td>
+<td>Supports</td>
+<td>Polite and assertive <code>aria-live</code> announcer communicates validation failures, Caps Lock warnings, step transitions, loading/reset states, and submission outcomes without moving focus.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="known-limitations--guidance-for-buyers">Known Limitations &amp; Guidance for Buyers<a class="anchor" href="#known-limitations--guidance-for-buyers" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>No text-value read-back in screen readers</strong>: Text fields (<code>TextInput</code>, <code>TextArea</code>, <code>PasswordInput</code>, <code>OtpInput</code>, <code>PhoneInput</code> number input) keep entered text in canvas/wipeable memory (<code>SecureBuffer</code> / <code>Secret</code>) rather than readable DOM values. Screen readers announce field labels, required states, instructions, and validation errors, but cannot read back entered characters. For non-sensitive forms where character echo or grammar extensions are mandatory, standard HTML inputs are recommended.</li>
+<li><strong><code>SignaturePad</code> freehand input</strong>: Handwritten signing requires pointer, mouse, touch, or stylus input; <code>Clear</code> and <code>Undo</code> actions remain fully keyboard-accessible (<code>Delete</code>/<code>Backspace</code>, <code>Ctrl/⌘+Z</code>).</li>
+<li><strong>Custom themes</strong>: Applications supplying custom <code>Theme</code> colours or overrides should validate contrast using the exported <code>checkContrast(theme)</code> utility before shipping.</li>
+</ol>
+<p>Questions or compliance inquiries: <a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a>.</p>
+
+        
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

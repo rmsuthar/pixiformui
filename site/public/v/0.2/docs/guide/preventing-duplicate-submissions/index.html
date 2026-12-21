@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preventing duplicate submissions · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Stop double submits in PixiFormUI: busy state, idempotency keys for retries after lost responses, once and cooldown options, and server-side uniqueness." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Preventing duplicate submissions · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Stop double submits in PixiFormUI: busy state, idempotency keys for retries after lost responses, once and cooldown options, and server-side uniqueness." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Preventing duplicate submissions","item":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/","name":"Preventing duplicate submissions · PixiFormUI Developer Guide","description":"Stop double submits in PixiFormUI: busy state, idempotency keys for retries after lost responses, once and cooldown options, and server-side uniqueness.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/#article","headline":"Preventing duplicate submissions","description":"Stop double submits in PixiFormUI: busy state, idempotency keys for retries after lost responses, once and cooldown options, and server-side uniqueness.","url":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/preventing-duplicate-submissions/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#281-idempotency-keys">28.1 Idempotency keys</a></li><li><a href="#282-form-options">28.2 Form options</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/" aria-current="page"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Preventing duplicate submissions</li></ol></nav>
+        <p class="eyebrow">Chapter 28</p>
+        <h1 id="28-preventing-duplicate-submissions">Preventing duplicate submissions</h1>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Stops</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The form ignores <code>submit()</code> while one is running; the submit button shows a spinner and ignores presses</td>
+<td>Double clicks, double Enter</td>
+</tr>
+<tr>
+<td><strong>Idempotency keys</strong> (below)</td>
+<td>Retries after a lost response (flaky mobile connections)</td>
+</tr>
+<tr>
+<td><code>once: true</code></td>
+<td>Submitting the same form again after success</td>
+</tr>
+<tr>
+<td><code>cooldownMs</code></td>
+<td>Rapid resubmits after an attempt</td>
+</tr>
+<tr>
+<td>Single-use encryption challenges</td>
+<td>Replaying an encrypted request</td>
+</tr>
+<tr>
+<td>Server uniqueness checks (e.g. unique email)</td>
+<td>The same data from two tabs or devices</td>
+</tr>
+</tbody></table>
+<h3 id="281-idempotency-keys">28.1 Idempotency keys<a class="anchor" href="#281-idempotency-keys" aria-label="Link to this section">#</a></h3>
+<p>Each logical submission carries an <code>Idempotency-Key</code> header. <code>form.idempotencyKey</code> stays the same when the user retries
+the same values, including re-typing passwords after a failed attempt. It changes after the user edits a non-secret
+field, after a successful submit, and after <code>reset()</code>. The <code>action</code> option sends it automatically. With your own
+<code>onSubmit</code>, pass it to <code>secureSubmit</code>:</p>
+<pre><code class="language-ts">onSubmit: async (values, form) =&gt; {
+  const body = await form.serialize({ encryptionKey });
+  const res = await secureSubmit(&#39;/api/orders&#39;, body, { csrfToken, idempotencyKey: form.idempotencyKey });
+  return res.json();
+},
+</code></pre>
+<p>On the server, remember each key, scoped to the session or user, together with a hash of the request body and the
+response:</p>
+<ul>
+<li><strong>Same key, same body:</strong> return the stored response; don&#39;t process again.</li>
+<li><strong>Same key, different body:</strong> <code>422</code>.</li>
+<li><strong>Same key while the first request is still running:</strong> <code>409</code> with <code>Idempotency-Status: in-progress</code>. The <code>action</code>
+option tells the user to wait.</li>
+<li><strong>5xx responses:</strong> don&#39;t store them, so the request can be retried.</li>
+</ul>
+<p>When hashing the body, treat encrypted <code>pfe1.…</code> values as equal, because every envelope is unique even for the same
+password. The reference server implements all of this (<code>applyIdempotency()</code> in <code>server/server.ts</code>)
+for registration, OTP and passkey endpoints, and marks replays with <code>Idempotency-Replayed: true</code>. Run it <strong>before</strong>
+consuming single-use challenges, so a retried registration gets its original answer.</p>
+<h3 id="282-form-options">28.2 Form options<a class="anchor" href="#282-form-options" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-ts">form: { once: true }          // lock fields and the submit button after success; form.unlock() re-enables
+form: { cooldownMs: 3000 }    // block resubmits for 3 s after an attempt (blocked event, code &#39;cooldown&#39;)
+</code></pre>
+<p>For the two-tabs case, enforce uniqueness where the data lives: a unique email, &quot;one booking per slot&quot;, an order
+number, or a database unique constraint.</p>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/autofill-and-passkeys/"><small>Previous</small>Autofill and passkeys</a><a rel="next" href="/docs/guide/protecting-forms-from-bots/"><small>Next</small>Protecting forms from bots</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

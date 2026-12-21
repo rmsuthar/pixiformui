@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forms in the visitor&#39;s language · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Show PixiFormUI forms in the visitor&#39;s language: collect the config&#39;s texts, translate them through an endpoint, and fall back to the original on failure." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Forms in the visitor&#39;s language · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Show PixiFormUI forms in the visitor&#39;s language: collect the config&#39;s texts, translate them through an endpoint, and fall back to the original on failure." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Forms in the visitor's language","item":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/","name":"Forms in the visitor's language · PixiFormUI Developer Guide","description":"Show PixiFormUI forms in the visitor's language: collect the config's texts, translate them through an endpoint, and fall back to the original on failure.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/#article","headline":"Forms in the visitor's language","description":"Show PixiFormUI forms in the visitor's language: collect the config's texts, translate them through an endpoint, and fall back to the original on failure.","url":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/forms-in-the-visitors-language/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#built-in-chrome-locale-packs-pixiformuilocales">Built-in chrome locale packs (pixiformui/locales)</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/" aria-current="page"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Forms in the visitor&#39;s language</li></ol></nav>
+        <p class="eyebrow">Chapter 33</p>
+        <h1 id="33-forms-in-the-visitors-language">Forms in the visitor&#39;s language</h1>
+<p><code>translateConfig()</code> (from <code>pixiformui/translate</code>, about 1.6 KB, also included in the standalone scripts) returns a copy
+of your config in the visitor&#39;s language. It collects every text people read: the title and subtitle, labels,
+placeholders, help, tooltips, options, group titles, headings, paragraphs, buttons and &quot;is required&quot; messages. It
+then asks a translation endpoint for the browser&#39;s preferred language, and swaps them in.</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+import { translateConfig } from &#39;pixiformui/translate&#39;;
+
+const config = { title: &#39;Apply&#39;, fields: [/* … */], onSubmit };
+mountPixiForm(host, await translateConfig(config, { url: &#39;https://cloud.pixiformui.lets.gen.in/f/&lt;formId&gt;/translate&#39; }));
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>url</code></td>
+<td></td>
+<td>An endpoint: <code>POST { source, target, strings }</code> → <code>{ translations }</code> (same order). PixiFormUI Cloud provides one per form.</td>
+</tr>
+<tr>
+<td><code>translate</code></td>
+<td></td>
+<td>Or your own function: <code>(strings, target, source) =&gt; Promise&lt;string[]&gt;</code>, for DeepL, Google, a fixed table…</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>the browser&#39;s language</td>
+<td>A BCP 47 tag such as <code>&#39;hi&#39;</code>, <code>&#39;fr-CA&#39;</code> or <code>&#39;pt-BR&#39;</code>. Pass your site&#39;s language switcher value here.</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>&#39;en&#39;</code></td>
+<td>The language your config is written in.</td>
+</tr>
+<tr>
+<td><code>timeoutMs</code></td>
+<td>4000</td>
+<td>After this the form shows in the original language.</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Only your form&#39;s texts are sent</strong>, never anything visitors type. Field names and values stay as they are, so
+your server code doesn&#39;t change.</li>
+<li><strong>It never blocks the form.</strong> Same language, an unknown tag, a slow or failed endpoint, or a missing translation:
+the original text is used.</li>
+<li><strong>The default &quot;Full name is required.&quot;</strong> is translated as a template (<code>{label} is required.</code>) and filled with the
+translated label. A translation that drops <code>{label}</code> is ignored.</li>
+<li><strong>PixiFormUI Cloud</strong> translates with Workers AI and caches each text per language, so a form is translated once and
+then served from the cache. A form can add a limited number of new texts per day.</li>
+<li><strong>Right-to-left layout:</strong> RTL mirroring is not automatic yet. For RTL languages, configure <code>a11y.label</code> and custom labels explicitly.</li>
+</ul>
+<h3 id="built-in-chrome-locale-packs-pixiformuilocales">Built-in chrome locale packs (<code>pixiformui/locales</code>)<a class="anchor" href="#built-in-chrome-locale-packs-pixiformuilocales" aria-label="Link to this section">#</a></h3>
+<p>For the library&#39;s own built-in chrome (Submit / Next / Back buttons, step counter, required message template,
+calendar <code>locale</code>, date/select placeholders, human-check prompt, and common preset error messages), use
+<code>applyLocale()</code> from <code>pixiformui/locales</code> (built-in packs: <code>en</code>, <code>es</code>, <code>fr</code>, <code>de</code>, <code>pt</code>, <code>hi</code>, <code>ja</code>, <code>zh</code>):</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+import { applyLocale } from &#39;pixiformui/locales&#39;;
+
+mountPixiForm(host, applyLocale(config, &#39;es&#39;));
+// Or extend/register your own community pack:
+// registerLocalePack(&#39;it&#39;, { submitText: &#39;Invia&#39;, required: &#39;{label} è obbligatorio.&#39; });
+</code></pre>
+<p>Custom texts you already put in <code>config</code> (such as custom <code>requiredMessage</code>, <code>prompt</code>, or <code>submitText</code>) are preserved.</p>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/encrypted-file-uploads/"><small>Previous</small>Encrypted file uploads</a><a rel="next" href="/docs/guide/multi-step-forms/"><small>Next</small>Multi-step forms</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

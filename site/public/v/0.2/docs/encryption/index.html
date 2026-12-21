@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PFE1 Encryption Spec: Encrypted Password Fields · PixiFormUI</title>
+    <meta name="description" content="PixiFormUI encrypts password fields in the browser with the server&#39;s public key before they are sent. This is defence in depth on top of HTTPS. TLS protects…" />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/encryption/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="PFE1 Encryption Spec: Encrypted Password Fields · PixiFormUI" />
+    <meta property="og:description" content="PixiFormUI encrypts password fields in the browser with the server&#39;s public key before they are sent. This is defence in depth on top of HTTPS. TLS protects…" />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/encryption/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/encryption/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Encryption (PFE1)","item":"https://pixiformui.lets.gen.in/docs/encryption/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/encryption/#webpage","url":"https://pixiformui.lets.gen.in/docs/encryption/","name":"PFE1 Encryption Spec: Encrypted Password Fields · PixiFormUI","description":"PixiFormUI encrypts password fields in the browser with the server's public key before they are sent. This is defence in depth on top of HTTPS. TLS protects…","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/encryption/#breadcrumb"},"datePublished":"2026-11-23","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/encryption/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/encryption/#article","headline":"Encryption (PFE1)","description":"PixiFormUI encrypts password fields in the browser with the server's public key before they are sent. This is defence in depth on top of HTTPS. TLS protects…","url":"https://pixiformui.lets.gen.in/docs/encryption/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/encryption/#webpage"},"inLanguage":"en","datePublished":"2026-11-23","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/" aria-current="page">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#why-this-design">Why this design</a></li><li><a href="#envelope-format">Envelope format</a></li><li><a href="#algorithm">Algorithm</a></li><li><a href="#protocol">Protocol</a></li><li><a href="#keys-and-rotation">Keys and rotation</a></li><li><a href="#after-decryption-hashing">After decryption: hashing</a></li><li><a href="#decryptors-in-other-languages">Decryptors in other languages</a></li><li><a href="#files-pff1">Files (PFF1)</a></li><li><a href="#threat-model-what-pfe1-does-and-doesnt-do">Threat model: what PFE1 does and doesn&#39;t do</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li aria-current="page">Encryption (PFE1)</li></ol></nav>
+        
+<h1 id="pfe1-encrypted-secret-fields">PFE1: encrypted secret fields</h1>
+<p>PixiFormUI encrypts password fields <strong>in the browser</strong> with the server&#39;s public key before they are sent.
+This is defence in depth <strong>on top of HTTPS</strong>. TLS protects the connection; PFE1 keeps passwords unreadable to
+everything between the browser and the code that hashes them: TLS-terminating proxies, CDNs, load balancers,
+API gateways, request/body logging, APM and crash reporters.</p>
+<h2 id="why-this-design">Why this design<a class="anchor" href="#why-this-design" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ECDH P-256 + HKDF-SHA256 + AES-256-GCM</td>
+<td>The ECIES / HPKE-base construction. Every major language ships all three in its standard crypto library: Web Crypto, Node, Python <code>cryptography</code>, Go, .NET, Java JCA, PHP OpenSSL, Ruby OpenSSL.</td>
+</tr>
+<tr>
+<td>Fresh ephemeral key per secret</td>
+<td>Forward secrecy per envelope. Identical passwords produce unrelated envelopes.</td>
+</tr>
+<tr>
+<td>Challenge + field name in the AAD</td>
+<td>A captured envelope can&#39;t be replayed (the challenge is single-use) or moved to another field.</td>
+</tr>
+<tr>
+<td>Encrypt from <code>SecureBuffer</code></td>
+<td>The browser never creates a JS string of the password: code points → UTF-8 bytes → encrypt → zero the bytes.</td>
+</tr>
+</tbody></table>
+<p><strong>Even stronger option:</strong> a PAKE such as <strong>OPAQUE</strong> (RFC 9807) means the server never learns the password at all,
+not even at registration. It needs a dedicated library on both ends and a different login protocol, so PFE1 is the
+portable, dependency-free default here.</p>
+<h2 id="envelope-format">Envelope format<a class="anchor" href="#envelope-format" aria-label="Link to this section">#</a></h2>
+<pre><code>envelope = &quot;pfe1.&quot; kid &quot;.&quot; B64U(epk) &quot;.&quot; B64U(iv) &quot;.&quot; B64U(ciphertext || tag)
+
+kid      = first 16 chars of B64U(SHA-256(server public key, SPKI DER))
+epk      = ephemeral P-256 public key, uncompressed point (65 bytes, starts with 0x04)
+iv       = 12 random bytes
+tag      = 16-byte GCM tag (appended to the ciphertext)
+B64U     = base64url without padding
+</code></pre>
+<h2 id="algorithm">Algorithm<a class="anchor" href="#algorithm" aria-label="Link to this section">#</a></h2>
+<pre><code>shared = ECDH(serverPrivateKey, epk)                       32-byte X coordinate
+key    = HKDF-SHA256(IKM = shared, salt = epk (65 bytes), info = &quot;pixiform/pfe1/aes-256-gcm&quot;, L = 32)
+header = &quot;pfe1.&quot; kid &quot;.&quot; B64U(epk) &quot;.&quot; B64U(iv)
+aad    = UTF-8( header &quot;|&quot; challenge &quot;|&quot; fieldName )
+plain  = AES-256-GCM-Decrypt(key, iv, ciphertext, tag, aad)
+</code></pre>
+<p>Decryptors <strong>must</strong>:</p>
+<ol>
+<li>Match <code>^pfe1\.([A-Za-z0-9_-]{16})\.([A-Za-z0-9_-]{87})\.([A-Za-z0-9_-]{16})\.([A-Za-z0-9_-]{22,})$</code>
+and cap the last group at 1400 chars.</li>
+<li>Reject unknown <code>kid</code>s, check <code>len(epk) == 65</code>, <code>epk[0] == 0x04</code>, <code>len(iv) == 12</code>, <code>len(ct) &gt;= 17</code>.</li>
+<li>Validate that <code>epk</code> is on the curve. Every listed library does this when importing the point.</li>
+<li>Use the challenge <strong>they</strong> issued, never one sent by the client. Consume it on every attempt.</li>
+<li>Return one generic error for all failures, and zero the shared secret, AES key and plaintext after use.</li>
+</ol>
+<h2 id="protocol">Protocol<a class="anchor" href="#protocol" aria-label="Link to this section">#</a></h2>
+<pre><code>GET  /api/session   -&gt; { csrfToken, encryption: { alg: &quot;PFE1&quot;, kid, spki, challenge } }
+POST /api/register  &lt;- { ..., password: &quot;pfe1....&quot;, confirmPassword: &quot;pfe1....&quot; }   (X-CSRF-Token header)
+                    -&gt; { ok, message, fieldErrors?, challenge: &lt;next single-use challenge&gt; }
+</code></pre>
+<p>The server refuses non-envelope values for any field whose rule type is <code>secret</code>.</p>
+<h2 id="keys-and-rotation">Keys and rotation<a class="anchor" href="#keys-and-rotation" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Private key: EC P-256, PKCS#8 PEM. Dev mode generates <code>.keys/pfe-current.pem</code> (mode 600, git-ignored).</li>
+<li>Production: create the key yourself and point <code>PFE_KEY_FILE</code> at it. Keep it in a secrets manager or KMS.<pre><code class="language-bash">openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out pfe-current.pem
+</code></pre>
+</li>
+<li>Rotation: deploy the new key as <code>PFE_KEY_FILE</code> and list old keys in <code>PFE_RETIRED_KEY_FILES</code> (comma-separated)
+until in-flight sessions expire (30 min). Envelopes name their <code>kid</code>, so both keys work during the overlap.</li>
+<li><code>PFE_REQUIRE_KEY=1</code> makes the server refuse to start without a key file (no auto-generation).</li>
+</ul>
+<h2 id="after-decryption-hashing">After decryption: hashing<a class="anchor" href="#after-decryption-hashing" aria-label="Link to this section">#</a></h2>
+<p>The Node server mixes in a <strong>pepper</strong> (<code>HMAC-SHA256(PASSWORD_PEPPER, password)</code>) and then hashes with
+<strong>scrypt N=2^17, r=8, p=1</strong> (OWASP minimum), a 16-byte random salt, stored as
+<code>scrypt$v1$N$r$p$salt$hash</code>. <code>verifyPassword()</code> compares in constant time. Keep the pepper outside the database:
+a stolen database alone then can&#39;t be brute-forced. Argon2id (where available) is an equally good choice.</p>
+<h2 id="decryptors-in-other-languages">Decryptors in other languages<a class="anchor" href="#decryptors-in-other-languages" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>File</th>
+<th>Dependency</th>
+<th>Verified by <code>npm run test:pfe</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node.js 22</td>
+<td><code>server/pfe.ts</code></td>
+<td>built-in <code>node:crypto</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Python 3.9+</td>
+<td><code>server/decrypt/python/pfe.py</code></td>
+<td><code>cryptography</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Go 1.26.11+</td>
+<td><code>server/decrypt/go/pfe.go</code></td>
+<td>standard library</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>C# / .NET 8+</td>
+<td><code>server/decrypt/csharp/Pfe.cs</code></td>
+<td>standard library</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Ruby 3+</td>
+<td><code>server/decrypt/ruby/pfe.rb</code></td>
+<td><code>openssl</code> gem</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>PHP 8.1+</td>
+<td><code>server/decrypt/php/pfe.php</code></td>
+<td><code>ext-openssl</code></td>
+<td>Shared conformance vectors (see below)</td>
+</tr>
+<tr>
+<td>Java 17+</td>
+<td><code>server/decrypt/java/Pfe.java</code></td>
+<td>JCA (standard library only)</td>
+<td>Shared conformance vectors (see below)</td>
+</tr>
+</tbody></table>
+<p><code>npm run test:pfe</code> generates a fresh key and envelopes <strong>with the browser code</strong> (3 valid, including multi-byte UTF-8,
+and 5 that must be rejected: wrong field, replayed challenge, tampered ciphertext, unknown key, malformed). It then
+runs every decryptor whose toolchain is installed and reports PASS/FAIL. The PHP and Java decryptors implement the
+same specification and are checked against the same shared vectors wherever their toolchains are available;
+the per-language notes below include the exact commands to run that check.</p>
+<h3 id="php-serverdecryptphppfephp">PHP (<code>server/decrypt/php/pfe.php</code>)<a class="anchor" href="#php-serverdecryptphppfephp" aria-label="Link to this section">#</a></h3>
+<p>Requires <strong>PHP 8.1+</strong> with <strong>ext-openssl</strong> (bundled with PHP). No Composer dependency. The file defines two
+functions and a <code>PfeException</code>:</p>
+<pre><code class="language-php">require __DIR__ . &#39;/pfe.php&#39;;
+
+// At boot: one entry per key — the current key plus any retired keys still in
+// rotation — each registered under its own kid, so both work during key overlap.
+$keys = [];
+foreach (array_filter([getenv(&#39;PFE_KEY_FILE&#39;), ...explode(&#39;,&#39;, getenv(&#39;PFE_RETIRED_KEY_FILES&#39;) ?: &#39;&#39;)]) as $path) {
+    [$key, $kid] = pfe_load_key(file_get_contents($path));
+    $keys[$kid] = $key;
+}
+
+// Per request. $challenge is the single-use challenge YOU issued for this session
+// (never one sent by the client); consume it on every attempt, success or failure.
+try {
+    $password = pfe_open_envelope($_POST[&#39;password&#39;] ?? &#39;&#39;, $keys, &quot;$challenge|password&quot;);
+} catch (PfeException) {
+    // One generic error for every failure — do not distinguish them.
+}
+try {
+    $hash = password_hash($password, PASSWORD_ARGON2ID);
+} finally {
+    sodium_memzero($password); // ext-sodium; otherwise overwrite: $password = str_repeat(&quot;\0&quot;, strlen($password));
+}
+</code></pre>
+<p>Good to know:</p>
+<ul>
+<li><code>pfe_load_key()</code> rejects non-P-256 keys (<code>prime256v1</code> only) and derives the <code>kid</code> from the public key exactly
+as the browser does — an &quot;unknown key id&quot; error almost always means the PEM on disk isn&#39;t the key whose public
+half you hand out from <code>/api/session</code>.</li>
+<li><code>pfe_open_envelope()</code> imports the ephemeral point through OpenSSL (which validates it&#39;s on the curve), uses
+<code>openssl_pkey_derive()</code> for the ECDH X coordinate, <code>hash_hkdf()</code> for the key, and <code>openssl_decrypt()</code> with
+<code>aes-256-gcm</code> — the 16-byte GCM tag is the <em>last</em> 16 bytes of the decoded ciphertext and is passed separately.</li>
+<li>The context string must be exactly <code>&quot;{challenge}|{fieldName}&quot;</code> — the field name as it appears in your form
+config. A mismatch (or a challenge from a previous request) gives a generic decryption failure, by design.</li>
+<li>Files (PFF1): open the manifest envelope with context <code>&quot;{challenge}|{field}[{index}]&quot;</code> as above, then verify
+<code>hash_equals($manifestHash, hash(&#39;sha256&#39;, $blob, true))</code>, take <code>$ct = substr($blob, 16)</code>, and decrypt with
+<code>openssl_decrypt(substr($ct, 0, -16), &#39;aes-256-gcm&#39;, $fileKey, OPENSSL_RAW_DATA, substr($blob, 4, 12), substr($ct, -16), &#39;pff1&#39;)</code>.</li>
+<li>Verify your copy: <code>npm run test:pfe</code> (auto-detects <code>php</code> on PATH), or directly against a vectors file,
+<code>php server/decrypt/php/pfe.php vectors.json</code>, which prints <code>PASS</code> or the failing vector names.</li>
+</ul>
+<h3 id="java-serverdecryptjavapfejava">Java (<code>server/decrypt/java/Pfe.java</code>)<a class="anchor" href="#java-serverdecryptjavapfejava" aria-label="Link to this section">#</a></h3>
+<p>Requires a <strong>JDK 17+</strong>. Everything is JCA standard library — no Maven/Gradle dependency — and the decryptor is a
+single file you can copy into your project (or run in place). Note that JCA has no HKDF, so <code>Pfe</code> implements
+HKDF-SHA256 by hand on <code>HmacSHA256</code>; ECDH uses <code>KeyAgreement</code> (your provider validates the ephemeral point),
+AES-GCM uses <code>Cipher</code> with <code>GCMParameterSpec(128, iv)</code> and <code>updateAAD(...)</code> before <code>doFinal(...)</code>.</p>
+<pre><code class="language-java">// At startup: one entry per key — current plus retired — each under its own kid.
+Map&lt;String, PrivateKey&gt; keys = new HashMap&lt;&gt;();
+for (Path p : keyFiles) {
+    Pfe.LoadedKey k = Pfe.loadKey(Files.readString(p));
+    keys.put(k.kid(), k.key());
+}
+
+// Per request. `challenge` is the single-use challenge YOU issued; consume it on every attempt.
+byte[] pt;
+try {
+    pt = Pfe.open(envelope, keys, challenge + &quot;|&quot; + fieldName);
+} catch (Pfe.PfeException e) {
+    // One generic error for every failure — do not distinguish them.
+}
+try {
+    hash(pt); // e.g. BCrypt/Argon2 from Spring Security, or PBKDF2WithHmacSHA256 from the JDK
+} finally {
+    Arrays.fill(pt, (byte) 0);
+}
+</code></pre>
+<p>Good to know:</p>
+<ul>
+<li><code>Pfe.loadKey()</code> takes a PKCS#8 P-256 PEM (the same file Node uses) and returns the key together with its
+<code>kid</code>, computed from the derived public point — keep the map keyed by that <code>kid</code>, not by file name.</li>
+<li><code>Pfe.open(...)</code> returns <code>byte[]</code>, never a <code>String</code>, so you can zero it after hashing (it already zeroes the
+shared secret and AES key internally). Convert to <code>char[]</code> only if your password hasher requires it, and zero
+that copy too.</li>
+<li>Retired keys during rotation are just more entries in the map; drop each one once in-flight sessions
+(30 minutes) have expired.</li>
+<li>Files (PFF1): open the manifest envelope with context <code>challenge + &quot;|&quot; + field + &quot;[&quot; + index + &quot;]&quot;</code>, verify
+the blob&#39;s SHA-256 with <code>MessageDigest.isEqual(...)</code> (constant-time), then AES-256-GCM-decrypt with the file
+key, IV <code>blob[4..16]</code>, AAD <code>&quot;pff1&quot;</code>, and ciphertext <code>blob[16..]</code>.</li>
+<li>Verify your copy: <code>npm run test:pfe</code> (auto-detects <code>java</code> on PATH), or directly with the single-file source
+launcher, <code>java server/decrypt/java/Pfe.java vectors.json</code> — no build step needed. It prints <code>PASS</code> or the
+failing vector names.</li>
+</ul>
+<h2 id="files-pff1">Files (PFF1)<a class="anchor" href="#files-pff1" aria-label="Link to this section">#</a></h2>
+<p>File fields (<code>pixiformui/file</code>) encrypt each file in the browser before it is uploaded. Every file gets its own key,
+and that key travels inside an ordinary PFE1 envelope, so any PFE1 decryptor can open it.</p>
+<pre><code>fileKey  = 32 random bytes          iv = 12 random bytes            (fresh for every file)
+blob     = &quot;PFF1&quot; ‖ iv ‖ AES-256-GCM(fileKey, iv, file bytes, aad = &quot;pff1&quot;)      ← uploaded (POST, octet-stream)
+manifest = {&quot;v&quot;:1,&quot;k&quot;:b64u(fileKey),&quot;name&quot;:…,&quot;type&quot;:…,&quot;size&quot;:…,&quot;sha256&quot;:b64u(SHA-256(blob))}
+key      = PFE1 envelope of the manifest, context = challenge &quot;|&quot; field &quot;[&quot; index &quot;]&quot;   ← submitted
+</code></pre>
+<p><strong>Upload, then submit.</strong> The form POSTs each <code>blob</code> to its upload URL (<code>config.upload</code>, with the CSRF header and the
+same origin rules as submits). The server stores the bytes and answers <code>{ &quot;id&quot;: &quot;…&quot; }</code>, an opaque id of 8-128
+characters <code>[A-Za-z0-9_-]</code>. The submitted JSON then carries, for the field, <code>[{ &quot;id&quot;: &quot;…&quot;, &quot;key&quot;: &quot;pfe1.…&quot; }, …]</code>.</p>
+<p><strong>Opening a file.</strong> Open <code>key</code> like any envelope, with the context <code>&quot;{challenge}|{field}[{index}]&quot;</code>. Parse the
+manifest, check that SHA-256 of the stored blob equals <code>sha256</code> (constant-time), then decrypt
+<code>blob[16:]</code> with <code>fileKey</code>, IV <code>blob[4:16]</code> and AAD <code>&quot;pff1&quot;</code>. The manifest&#39;s <code>name</code>, <code>type</code> and <code>size</code> describe the
+original file; treat them as untrusted input (sanitize the name before using it in a path or a header).</p>
+<table>
+<thead>
+<tr>
+<th>What it protects</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>File content and name in transit, in storage and in logs</td>
+<td>Encrypted in the browser; the upload is opaque bytes with a size</td>
+</tr>
+<tr>
+<td>Swapping one upload for another</td>
+<td>The manifest pins the blob&#39;s SHA-256</td>
+</tr>
+<tr>
+<td>Moving a file to another field or slot, or replaying it</td>
+<td>The envelope is bound to the challenge, field and index</td>
+</tr>
+<tr>
+<td>Tampering</td>
+<td>AES-GCM authentication on both the envelope and the blob</td>
+</tr>
+</tbody></table>
+<p>Decryptors with file support: Node (<code>openFile</code> in <code>server/pfe.ts</code>) and Python (<code>open_file</code> in
+<code>server/decrypt/python/pfe.py</code>), both checked by <code>npm run test:pfe</code>. For other languages, combine their PFE1
+decryptor with the four steps above (SHA-256, then AES-256-GCM).</p>
+<p><strong>Size.</strong> The whole file is encrypted in memory, so set a sensible <code>maxSize</code> (default 10 MB, and enforce the same
+limit on the server&#39;s upload endpoint).</p>
+<h2 id="threat-model-what-pfe1-does-and-doesnt-do">Threat model: what PFE1 does and doesn&#39;t do<a class="anchor" href="#threat-model-what-pfe1-does-and-doesnt-do" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>✅ Passwords stay unreadable in proxy/CDN/gateway logs, request-body logging, and TLS-inspection boxes.</li>
+<li>✅ Captured requests can&#39;t be replayed, and envelopes can&#39;t be swapped between fields.</li>
+<li>✅ No plaintext password string is ever created in the browser.</li>
+<li>❌ It does <strong>not</strong> replace HTTPS. Without TLS an attacker could swap the public key in <code>/api/session</code>.</li>
+<li>❌ It doesn&#39;t protect against malicious JavaScript running in your own page (XSS). That&#39;s why the CSP stays strict.</li>
+<li>❌ The server still sees the plaintext briefly in order to hash it. Only a PAKE (OPAQUE) avoids that.</li>
+</ul>
+
+        
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

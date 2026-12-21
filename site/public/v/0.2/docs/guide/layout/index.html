@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Layout · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Lay out PixiFormUI forms with Column, Row, ScrollView and FieldGroup: responsive rows, titled and collapsible sections." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/layout/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Layout · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Lay out PixiFormUI forms with Column, Row, ScrollView and FieldGroup: responsive rows, titled and collapsible sections." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/layout/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/layout/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Layout","item":"https://pixiformui.lets.gen.in/docs/guide/layout/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/layout/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/layout/","name":"Layout · PixiFormUI Developer Guide","description":"Lay out PixiFormUI forms with Column, Row, ScrollView and FieldGroup: responsive rows, titled and collapsible sections.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/layout/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/layout/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/layout/#article","headline":"Layout","description":"Lay out PixiFormUI forms with Column, Row, ScrollView and FieldGroup: responsive rows, titled and collapsible sections.","url":"https://pixiformui.lets.gen.in/docs/guide/layout/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/layout/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#columnitems-gap--16-padding--insets0">Column(items, gap = 16, padding = insets(0))</a></li><li><a href="#rowitems-gap--16-breakpoint--480">Row(items, gap = 16, breakpoint = 480)</a></li><li><a href="#scrollviewui-content">ScrollView(ui, content)</a></li><li><a href="#fieldgroupui-options-titled-optionally-collapsible-sections">FieldGroup(ui, options): titled, optionally collapsible sections</a></li><li><a href="#insetsvertical-horizontal--vertical-bottom--vertical-left--horizontal">insets(vertical, horizontal = vertical, bottom = vertical, left = horizontal)</a></li><li><a href="#custom-layout-containers">Custom layout containers</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/" aria-current="page"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Layout</li></ol></nav>
+        <p class="eyebrow">Chapter 10</p>
+        <h1 id="10-layout">Layout</h1>
+<p>PixiFormUI layouts are deliberately small and Flutter-like. Anything with <code>layout(width)</code> and <code>layoutHeight</code> can
+take part (<code>Layoutable</code>).</p>
+<h3 id="columnitems-gap--16-padding--insets0"><code>Column(items, gap = 16, padding = insets(0))</code><a class="anchor" href="#columnitems-gap--16-padding--insets0" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/layout/column.png" width="502" height="348" loading="lazy" decoding="async" alt="A column of three full-width fields with the gaps between them highlighted"><p>Vertical stack. Re-lays out automatically when a child emits <code>resize</code> (e.g. an error message appears).
+<code>column.add(...items)</code>, <code>Column.spacer(height)</code>. Hidden children (<code>visible = false</code>) are skipped.</p>
+<h3 id="rowitems-gap--16-breakpoint--480"><code>Row(items, gap = 16, breakpoint = 480)</code><a class="anchor" href="#rowitems-gap--16-breakpoint--480" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/layout/row.png" width="964" height="272" loading="lazy" decoding="async" alt="The same row at 560 pixels, side by side, and at 340 pixels, stacked below the breakpoint"><p>Equal-width children side by side; <strong>stacks vertically below <code>breakpoint</code></strong> px. Use <code>breakpoint = 0</code> to never stack.</p>
+<pre><code class="language-ts">new Column([
+  new Row([firstName, lastName], 16, 520),
+  email,
+  new Row([cancel, save], 12, 0),
+], 20, insets(24, 16));
+</code></pre>
+<h3 id="scrollviewui-content"><code>ScrollView(ui, content)</code><a class="anchor" href="#scrollviewui-content" aria-label="Link to this section">#</a></h3>
+<p>Clipped viewport with wheel, touch drag with momentum, and a scrollbar. It keeps the <strong>keyboard-focused</strong> control
+in view and re-reveals the focused field when the viewport shrinks (mobile keyboard).
+Methods: <code>setViewport(w, h)</code>, <code>scrollTo(y)</code>, <code>reveal(container)</code>.</p>
+<h3 id="fieldgroupui-options-titled-optionally-collapsible-sections"><code>FieldGroup(ui, options)</code>: titled, optionally collapsible sections<a class="anchor" href="#fieldgroupui-options-titled-optionally-collapsible-sections" aria-label="Link to this section">#</a></h3>
+<img src="/docs/images/layout/groups.png" width="582" height="598" loading="lazy" decoding="async" alt="Field group variants outline, card and plain, each with city and postcode fields"><img src="/docs/images/layout/group-states.png" width="784" height="278" loading="lazy" decoding="async" alt="A folded collapsible group, and a group with a required field error showing a 1 to fix badge and a red border"><p>The canvas equivalent of <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>. Create it, <code>add()</code> fields (or rows, labels, nested groups),
+and put the group in your layout. Grouping is visual and for accessibility only: register the fields with the
+<code>Form</code> as usual, and they submit with their own flat names.</p>
+<pre><code class="language-ts">const contact = new FieldGroup(ui, {
+  title: &#39;Contact&#39;,
+  description: &#39;How we reach you.&#39;,
+  info: &#39;Shown in a tooltip from the ⓘ icon.&#39;,
+  collapsible: true,      // header becomes a button with a chevron
+  collapsed: false,
+  variant: &#39;outline&#39;,     // &#39;outline&#39; (default) | &#39;card&#39; | &#39;plain&#39; (heading + divider)
+}).add(new Row([email, phone], 16, 520), address);
+
+form.add(email, phone, address);
+column.add(contact);
+contact.on(&#39;toggle&#39;, (expanded: boolean) =&gt; { /* … */ });
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>add(...items)</code></td>
+<td>Append layout items.</td>
+</tr>
+<tr>
+<td><code>expanded</code>, <code>setExpanded(b)</code>, <code>toggle()</code></td>
+<td>Fold state (non-collapsible groups are always open).</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>description</code></td>
+<td>Live-editable header text.</td>
+</tr>
+<tr>
+<td><code>controls()</code></td>
+<td>Every control inside, including nested groups.</td>
+</tr>
+<tr>
+<td><code>errorCount</code></td>
+<td>Fields inside that currently show an error.</td>
+</tr>
+<tr>
+<td><code>setDisabled(b)</code></td>
+<td>Disable or enable every control inside.</td>
+</tr>
+</tbody></table>
+<p>Behaviour:</p>
+<ul>
+<li><strong>Keyboard:</strong> a collapsible header is a tab stop (<code>role=&quot;button&quot;</code>, <code>aria-expanded</code>). Enter or Space toggles it,
+→ opens it, ← folds it. Folded fields are skipped by Tab.</li>
+<li><strong>Errors are never hidden:</strong> the header shows an &quot;N to fix&quot; badge and a red border. A folded group opens by
+itself when a field inside fails validation, so <code>Form.submit()</code> can focus the first invalid field.</li>
+<li><strong>Screen readers</strong> hear &quot;Contact group&quot; when focus first moves into the group, like a fieldset legend.</li>
+<li><strong>Tab order</strong> follows the on-screen tree order (then <code>tabIndex</code>), so it doesn&#39;t matter whether you create the group
+before or after its fields.</li>
+</ul>
+<h3 id="insetsvertical-horizontal--vertical-bottom--vertical-left--horizontal"><code>insets(vertical, horizontal = vertical, bottom = vertical, left = horizontal)</code><a class="anchor" href="#insetsvertical-horizontal--vertical-bottom--vertical-left--horizontal" aria-label="Link to this section">#</a></h3>
+<p>Padding helper in the order top/right/bottom/left, like CSS shorthand.</p>
+<h3 id="custom-layout-containers">Custom layout containers<a class="anchor" href="#custom-layout-containers" aria-label="Link to this section">#</a></h3>
+<p>Implement <code>layout(width)</code> and a <code>layoutHeight</code> getter, emit <code>resize</code> when your height changes, and guard against
+re-entrancy. Children emit <code>resize</code> while you lay them out:</p>
+<pre><code class="language-ts">class Card extends Container {
+  private laying = false; private h = 0;
+  constructor(private child: Column) { super(); this.addChild(child); child.on(&#39;resize&#39;, () =&gt; !this.laying &amp;&amp; this.emit(&#39;resize&#39;, this)); }
+  get layoutHeight() { return this.h; }
+  layout(w: number) { this.laying = true; this.child.layout(w - 48); this.laying = false; this.child.position.set(24, 24); this.h = this.child.layoutHeight + 48; }
+}
+</code></pre>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/styling-and-theming/"><small>Previous</small>Styling and theming</a><a rel="next" href="/docs/guide/widgets/"><small>Next</small>Widgets</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

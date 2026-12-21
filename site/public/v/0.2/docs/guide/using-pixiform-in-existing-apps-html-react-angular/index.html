@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Using PixiFormUI in existing apps · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Embed PixiFormUI in existing apps: the &lt;pixi-form&gt; web component for HTML, React and Angular wrappers, and mountPixiForm()." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Using PixiFormUI in existing apps · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Embed PixiFormUI in existing apps: the &lt;pixi-form&gt; web component for HTML, React and Angular wrappers, and mountPixiForm()." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Using PixiFormUI in existing apps","item":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/","name":"Using PixiFormUI in existing apps · PixiFormUI Developer Guide","description":"Embed PixiFormUI in existing apps: the \u003cpixi-form> web component for HTML, React and Angular wrappers, and mountPixiForm().","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/#article","headline":"Using PixiFormUI in existing apps","description":"Embed PixiFormUI in existing apps: the \u003cpixi-form> web component for HTML, React and Angular wrappers, and mountPixiForm().","url":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/using-pixiform-in-existing-apps-html-react-angular/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#231-install">23.1 Install</a></li><li><a href="#232-the-config-object">23.2 The config object</a></li><li><a href="#233-plain-html-no-build-tools">23.3 Plain HTML (no build tools)</a></li><li><a href="#234-react">23.4 React</a></li><li><a href="#235-angular">23.5 Angular</a></li><li><a href="#236-other-frameworks">23.6 Other frameworks</a></li><li><a href="#237-host-page-requirements">23.7 Host page requirements</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/" aria-current="page"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Using PixiFormUI in existing apps</li></ol></nav>
+        <p class="eyebrow">Chapter 23</p>
+        <h1 id="23-using-pixiform-in-existing-apps-html-react-angular-">Using PixiFormUI in existing apps (HTML, React, Angular, …)</h1>
+<p>You don&#39;t need to write canvas code to embed a form. Describe the fields as data and PixiFormUI builds the controls,
+layout, validation and submit handling.</p>
+<table>
+<thead>
+<tr>
+<th>You have</th>
+<th>Use</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A plain HTML page (no build step)</td>
+<td><code>&lt;pixi-form&gt;</code> + <code>pixiformui.standalone.js</code></td>
+<td><code>examples/html/</code></td>
+</tr>
+<tr>
+<td>React</td>
+<td><code>&lt;PixiFormUI&gt;</code> &amp; <code>usePixiForm</code> (<code>pixiformui/react</code>)</td>
+<td><code>examples/react/</code></td>
+</tr>
+<tr>
+<td>Angular</td>
+<td><code>PixiFormComponent</code> (copy one file)</td>
+<td><code>examples/angular/</code></td>
+</tr>
+<tr>
+<td>Adobe Experience Manager (Sites)</td>
+<td>Secure Form component: dialog, Sling Model, session and submit servlets</td>
+<td><code>examples/aem/</code></td>
+</tr>
+<tr>
+<td>Vue, Svelte, Solid, Lit, …</td>
+<td><code>&lt;pixi-form&gt;</code> element, or <code>mountPixiForm()</code> in a mount hook</td>
+<td>§23.6</td>
+</tr>
+</tbody></table>
+<h3 id="231-install">23.1 Install<a class="anchor" href="#231-install" aria-label="Link to this section">#</a></h3>
+<p>From npm (bundlers: React, Angular, Vue, Svelte, Vite, webpack…):</p>
+<pre><code class="language-bash">npm install pixiformui    # or: pnpm add pixiformui · yarn add pixiformui · bun add pixiformui
+</code></pre>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;            // ES module + TypeScript types (ESM only; no CommonJS build)
+import &#39;pixiformui/standalone&#39;;                         // or: registers &lt;pixi-form&gt; as a side effect
+</code></pre>
+<p>The types for this surface are exported too: the config is a <code>PixiFormConfig</code>, each entry in
+<code>fields</code> is a <code>FieldConfig</code>, <code>theme</code> accepts a <code>ThemeInput</code>, and <code>mountPixiForm()</code> resolves to a
+<code>PixiFormHandle</code>. The <code>&lt;pixi-form&gt;</code> element class is <code>PixiFormElement</code> (register it yourself with
+<code>definePixiFormElement()</code> instead of importing the standalone bundle); its <code>config</code> property takes a
+<code>PixiFormElementConfig</code>, and a submit without <code>onSubmit</code>/<code>action</code> arrives as a <code>pixiform-submit</code>
+event whose detail is a <code>PixiFormSubmitDetail</code>. Add-on packages register new field types with
+<code>registerFieldType()</code> (§32 uses it for <code>file</code>).</p>
+<p>Without a build step, load the standalone bundle from a CDN, or better, download it and serve it from your own
+origin so a strict <code>script-src &#39;self&#39;</code> policy keeps working. Pin the version and add the integrity hash shown on the
+<a href="https://pixiformui.lets.gen.in/docs/install/" rel="noopener noreferrer">install page</a>:</p>
+<pre><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;/vendor/pixiformui.standalone.js&quot;&gt;&lt;/script&gt;
+&lt;!-- or: https://cdn.jsdelivr.net/npm/pixiformui@VERSION/pixiformui.standalone.js (the install page has the current version) --&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pixiformui.js</code></td>
+<td>ESM, no dependencies (your bundler minifies it)</td>
+<td>Apps with a bundler</td>
+</tr>
+<tr>
+<td><code>pixiformui.standalone.js</code></td>
+<td>Minified ESM (about 69 KB gzipped; the install page has the exact size); registers <code>&lt;pixi-form&gt;</code> and exports only the embedding surface (<code>mountPixiForm</code>, the element, <code>registerFieldType</code>, translate helpers) — import the full API from <code>pixiformui</code></td>
+<td>Plain HTML pages</td>
+</tr>
+<tr>
+<td><code>types/</code></td>
+<td>TypeScript declarations</td>
+<td>Editors and type checking</td>
+</tr>
+</tbody></table>
+<p>To build it yourself from the repository: <code>npm run build:lib</code> writes the same package to <code>dist-lib/</code>.</p>
+<h3 id="232-the-config-object">23.2 The config object<a class="anchor" href="#232-the-config-object" aria-label="Link to this section">#</a></h3>
+<p>The object below is a <code>PixiFormConfig</code>; <code>mountPixiForm()</code> returns a <code>Promise&lt;PixiFormHandle&gt;</code>, and
+every entry in <code>fields</code> is a <code>FieldConfig</code>.</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+
+const handle = await mountPixiForm(document.getElementById(&#39;signup&#39;)!, {
+  title: &#39;Create account&#39;,
+  subtitle: &#39;It takes a minute.&#39;,
+  theme: &#39;teal&#39;,                 // preset name, a palette { theme, text, accent }, or a full Theme
+  mode: &#39;auto&#39;,                  // &#39;light&#39; | &#39;dark&#39; | &#39;auto&#39; (follows the OS live)
+  layout: &#39;auto&#39;,                // &#39;auto&#39;: grows with content, the page scrolls | &#39;fill&#39;: fills the host
+  maxWidth: 560,
+  fields: [
+    { type: &#39;text&#39;, name: &#39;firstName&#39;, label: &#39;First name&#39;, required: true, row: &#39;name&#39; },
+    { type: &#39;text&#39;, name: &#39;lastName&#39;, label: &#39;Last name&#39;, required: true, row: &#39;name&#39; },
+    { type: &#39;email&#39;, name: &#39;email&#39;, label: &#39;Email&#39;, required: true, info: &#39;Used to sign in.&#39; },
+    { type: &#39;password&#39;, name: &#39;password&#39;, label: &#39;Password&#39;, required: true, strengthMeter: true },
+    { type: &#39;select&#39;, name: &#39;country&#39;, label: &#39;Country&#39;, options: [{ value: &#39;IN&#39;, label: &#39;India&#39; }] },
+    { type: &#39;otp&#39;, name: &#39;code&#39;, label: &#39;Code&#39;, length: 6, groupSize: 3 },
+    { type: &#39;date&#39;, name: &#39;dob&#39;, label: &#39;Date of birth&#39;, max: &#39;today&#39;, row: &#39;more&#39; },
+    { type: &#39;phone&#39;, name: &#39;mobile&#39;, label: &#39;Mobile&#39;, defaultCountry: &#39;IN&#39;, row: &#39;more&#39; },
+    { type: &#39;date&#39;, name: &#39;call&#39;, label: &#39;Call me at&#39;, time: { step: 30 }, min: &#39;today&#39; },
+    { type: &#39;checkbox&#39;, name: &#39;terms&#39;, label: &#39;I accept the terms&#39;, required: true },
+  ],
+  submitText: &#39;Create account&#39;,
+  resetText: &#39;Clear&#39;,
+  form: { idleTimeoutMs: 180_000, botGuard: { minFillMs: 1500 } },
+  onSubmit: async (values) =&gt; ({ ok: true, message: &#39;Welcome!&#39; }),
+});
+</code></pre>
+<p><strong>Field types:</strong> <code>text</code>, <code>email</code>, <code>tel</code>, <code>url</code>, <code>number</code>, <code>textarea</code>, <code>password</code> (plus <code>strengthMeter</code>), <code>otp</code>,
+<code>date</code> (DatePicker), <code>phone</code> (PhoneInput), <code>checkbox</code>, <code>switch</code>, <code>radio</code>, <code>select</code>, <code>slider</code>, and
+<code>heading</code>/<code>paragraph</code> for static text, and <code>group</code> for a titled section with its own <code>fields</code> (see below). Each accepts the
+same options as its control (<a href="/docs/guide/controls-reference/">§5</a>): <code>required</code>, <code>validators</code>, <code>info</code>, <code>formatters</code>, and so on.
+Fields with the same <code>row</code> key sit side by side and stack below 520 px.</p>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>layout</code></td>
+<td><code>&#39;auto&#39;</code></td>
+<td><code>&#39;auto&#39;</code>: the host takes the form&#39;s height and the page scrolls natively (<code>touch-action: pan-y</code>). Forms taller than about two screens use a canvas &quot;window&quot; that follows the page scroll, so any length stays within mobile canvas limits. <code>&#39;fill&#39;</code>: the canvas fills the host and scrolls internally, so give the host a height.</td>
+</tr>
+<tr>
+<td><code>transparent</code></td>
+<td><code>true</code> in <code>auto</code></td>
+<td>The page background shows through around the card.</td>
+</tr>
+<tr>
+<td><code>card</code></td>
+<td><code>true</code></td>
+<td>Rounded surface behind the form.</td>
+</tr>
+<tr>
+<td><code>maxPixelRatio</code></td>
+<td>—</td>
+<td>Highest canvas pixel density, 1–3. The canvas holds 4 bytes per pixel, so this sets its memory. Unset: up to 2 when the form loads and up to 3 after the browser is zoomed in, so text is sharp at any zoom. <code>1.5</code> uses about 44% less canvas memory on Retina screens, with slightly softer text; <code>1</code> uses the least. When set, it caps every zoom level too.</td>
+</tr>
+<tr>
+<td><code>privacyScreen</code></td>
+<td><code>true</code></td>
+<td>Covers the form when the window loses focus.</td>
+</tr>
+<tr>
+<td><code>popout</code></td>
+<td><code>false</code></td>
+<td><code>true</code> adds a button at the form&#39;s top-right corner that opens it in a larger dialog over the page and puts it back, keeping everything typed (<a href="#pop-out-a-larger-view-without-losing-anything">below</a>). <code>{ label }</code> names the dialog for screen readers (default: the title).</td>
+</tr>
+<tr>
+<td><code>toasts</code></td>
+<td><code>true</code></td>
+<td>Built-in success/failure toasts. Set <code>false</code> to show messages in your own UI via events.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>—</td>
+<td>Form identifier (analytics <code>formId</code>).</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>—</td>
+<td>Submit without code: POST the serialized form here (<a href="/docs/guide/serialization-ajax-and-mcp/#252-ajax-without-code-action">§25.2</a>). <code>onSubmit</code> becomes optional.</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>—</td>
+<td>URL returning <code>{ csrfToken, encryption }</code>, fetched before the first submit and after a 403.</td>
+</tr>
+<tr>
+<td><code>csrfToken</code>, <code>encryptionKey</code>, <code>submitOptions</code></td>
+<td>—</td>
+<td>Static alternatives to <code>session</code>, plus extra <code>secureSubmit</code> options.</td>
+</tr>
+<tr>
+<td><code>a11y</code></td>
+<td>follows the OS</td>
+<td><code>label</code>, <code>textScale</code>, <code>highContrast</code>, <code>reducedMotion</code>, <code>forcedColors</code>, <code>followZoom</code>, <code>outline</code> (<a href="/docs/guide/accessibility/">§18</a>).</td>
+</tr>
+<tr>
+<td><code>analytics</code></td>
+<td>off</td>
+<td><code>onEvent</code>, <code>consent</code>, <code>sampleRate</code>, <code>events</code>, <code>excludeFields</code>, <code>trackAbandon</code> (<a href="/docs/guide/analytics/">§24</a>).</td>
+</tr>
+</tbody></table>
+<p><strong>Groups:</strong> wrap related fields in <code>{ type: &#39;group&#39;, title, fields: [...] }</code>. Options: <code>name</code>, <code>description</code>,
+<code>info</code>, <code>collapsible</code>, <code>collapsed</code>, <code>variant</code> (<code>&#39;outline&#39;</code> | <code>&#39;card&#39;</code> | <code>&#39;plain&#39;</code>), <code>gap</code>, <code>disabled</code>, and <code>row</code>
+(two groups side by side). Groups nest up to four levels. Values still submit flat, with no group prefix, so
+your server rules don&#39;t change. Access them via <code>handle.groups[name]</code> (unnamed groups are <code>group1</code>, <code>group2</code>, …):</p>
+<pre><code class="language-ts">fields: [
+  { type: &#39;group&#39;, title: &#39;Contact&#39;, description: &#39;How we reach you.&#39;, fields: [
+    { type: &#39;email&#39;, name: &#39;email&#39;, label: &#39;Email&#39;, required: true },
+    { type: &#39;phone&#39;, name: &#39;mobile&#39;, label: &#39;Mobile&#39; },
+  ] },
+  { type: &#39;group&#39;, name: &#39;prefs&#39;, title: &#39;Preferences&#39;, collapsible: true, collapsed: true, fields: [
+    { type: &#39;switch&#39;, name: &#39;paperless&#39;, label: &#39;Paperless statements&#39;, value: true },
+  ] },
+]
+// handle.groups.prefs.setExpanded(true)
+</code></pre>
+<p><strong>The handle:</strong> <code>values()</code>, <code>submit()</code>, <code>reset()</code>, <code>get(name)</code>, <code>controls</code>, <code>groups</code>, <code>analytics</code>, <code>setTheme(theme, mode?)</code>,
+<code>toast(msg, kind)</code>, <code>on(type, fn)</code> / <code>once(type, fn)</code> → unsubscribe (typed events, <a href="/docs/guide/events-and-loading/">§26</a>),
+<code>state</code>, <code>loaded</code>, <code>isDirty()</code>, <code>setVisible()</code> / <code>isVisible()</code>, <code>popOut()</code> / <code>popIn()</code> / <code>poppedOut</code>, plus <code>form</code>, <code>ui</code>
+and <code>app</code> for advanced use, and <code>destroy()</code>.</p>
+<h4 id="pop-out-a-larger-view-without-losing-anything">Pop-out: a larger view without losing anything<a class="anchor" href="#pop-out-a-larger-view-without-losing-anything" aria-label="Link to this section">#</a></h4>
+<p>Long or detailed forms are easier to fill in a focused view. With <code>popout: true</code> the form gets a small button at its
+top-right corner. It opens the <strong>same form</strong> in a dialog over the page: the form&#39;s element moves into the dialog, so
+values, errors, focus, passwords and the human check all stay exactly as they were, and nothing is rebuilt. A
+placeholder keeps the page layout from jumping. The button (or Escape, or a click outside the form) puts it back.</p>
+<pre><code class="language-ts">const handle = await mountPixiForm(host, { title: &#39;Create your account&#39;, fields, popout: true, onSubmit });
+
+// Or drive it from your own code, with or without the button:
+handle.popOut();                 // open in the dialog
+handle.popIn();                  // back to its place
+handle.poppedOut;                // true while open
+handle.on(&#39;popout&#39;, () =&gt; track(&#39;form_expanded&#39;));
+handle.on(&#39;popin&#39;, () =&gt; track(&#39;form_restored&#39;));
+</code></pre>
+<p>While it&#39;s open, the rest of the page is inert (keyboard and screen readers stay in the dialog) and doesn&#39;t scroll.
+An open list or calendar handles Escape first, so Escape closes the dialog only when nothing else needs it. The
+button follows the theme, and only uses CSSOM styles, so a strict Content-Security-Policy needs no changes.
+<code>&lt;pixi-form&gt;</code> has the same <code>popOut()</code> and <code>popIn()</code> methods, and fires <code>pixiform-popout</code> and <code>pixiform-popin</code>.</p>
+<p>Always call <code>destroy()</code> when the form goes away: it wipes secrets, removes listeners and releases the canvas.</p>
+<h3 id="233-plain-html-no-build-tools">23.3 Plain HTML (no build tools)<a class="anchor" href="#233-plain-html-no-build-tools" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;script type=&quot;module&quot; src=&quot;/vendor/pixiformui.standalone.js&quot;&gt;&lt;/script&gt;
+  &lt;script type=&quot;module&quot; src=&quot;/js/contact-form.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;section class=&quot;sidebar&quot;&gt;
+    &lt;pixi-form id=&quot;contact&quot;&gt;&lt;/pixi-form&gt;     &lt;!-- width comes from your CSS --&gt;
+  &lt;/section&gt;
+&lt;/body&gt;
+</code></pre>
+<pre><code class="language-js">// /js/contact-form.js
+await customElements.whenDefined(&#39;pixi-form&#39;);
+const el = document.getElementById(&#39;contact&#39;);
+el.config = { title: &#39;Contact&#39;, fields: [/* … */], submitText: &#39;Save&#39; };
+
+// Without config.onSubmit, the element asks you via an event:
+el.addEventListener(&#39;pixiform-submit&#39;, (e) =&gt; {
+  e.detail.respondWith(fetch(&#39;/api/contact&#39;, { /* … */ }).then((r) =&gt; ({ ok: r.ok, message: &#39;Saved.&#39; })));
+});
+el.addEventListener(&#39;pixiform-success&#39;, (e) =&gt; console.log(e.detail.result));
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Element event</th>
+<th><code>detail</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pixiform-ready</code></td>
+<td><code>{ handle }</code></td>
+</tr>
+<tr>
+<td><code>pixiform-submit</code></td>
+<td><code>{ values, respondWith(result | Promise) }</code> (only when <code>config.onSubmit</code> is not set)</td>
+</tr>
+<tr>
+<td><code>pixiform-success</code> / <code>pixiform-failure</code></td>
+<td><code>{ result }</code></td>
+</tr>
+<tr>
+<td><code>pixiform-invalid</code></td>
+<td><code>{ errors }</code></td>
+</tr>
+<tr>
+<td><code>pixiform-change</code></td>
+<td><code>{ name, value }</code> (secret fields carry a <code>Secret</code> handle)</td>
+</tr>
+</tbody></table>
+<h4 id="methods-on-">Methods on <code>&lt;pixi-form&gt;</code><a class="anchor" href="#methods-on-" aria-label="Link to this section">#</a></h4>
+<p>The custom element forwards the main form methods directly, so you can interact with it via <code>document.querySelector(&#39;pixi-form&#39;)</code>:</p>
+<pre><code class="language-js">const form = document.querySelector(&#39;pixi-form&#39;);
+
+form.values()                 // Record&lt;string, unknown&gt; (all fields; passwords are Secret handles)
+form.setValues({ ... })       // Updates non-secret fields, re-validates and repaints the canvas
+form.get(&#39;email&#39;)             // Returns the individual Control instance (e.g. form.get(&#39;email&#39;).setValue(&#39;...&#39;))
+form.submit()                 // Programmatically triggers validation and onSubmit
+form.reset()                  // Restores initial empty state
+</code></pre>
+<blockquote>
+<p><strong>Note on DOM scraping:</strong> Native <code>&lt;input&gt;</code> selectors like <code>document.querySelector(&#39;input&#39;)</code> will <strong>not</strong> find form fields, because every control is rendered on a <code>&lt;canvas&gt;</code>. Always use the <code>&lt;pixi-form&gt;</code> element methods or its <code>.handle</code> property.</p>
+</blockquote>
+<p>Setting <code>el.config</code> again rebuilds the form. <code>el.handle</code> gives the live handle, and removing the element from the
+DOM destroys it. Run the example with <code>npm run build:lib &amp;&amp; npm run dev</code>, then open
+<code>http://localhost:8787/examples/html/index.html</code>.</p>
+<h3 id="234-react">23.4 React<a class="anchor" href="#234-react" aria-label="Link to this section">#</a></h3>
+<p>Import the published <code>&lt;PixiFormUI&gt;</code> component (or <code>usePixiForm()</code> hook) from <code>pixiformui/react</code>:</p>
+<pre><code class="language-tsx">import { useMemo, useRef } from &#39;react&#39;;
+import type { PixiFormConfig, PixiFormHandle } from &#39;pixiformui&#39;;
+import { PixiFormUI } from &#39;pixiformui/react&#39;;
+
+const config = useMemo&lt;PixiFormConfig&gt;(() =&gt; ({
+  fields: [/* … */],
+  onSubmit: async (values) =&gt; { await api.save(values); return { ok: true }; },
+}), []);                                          // memoise: a new object rebuilds the form
+
+&lt;PixiFormUI config={config} theme={accent} mode=&quot;auto&quot; onReady={(h) =&gt; (handleRef.current = h)} /&gt;
+</code></pre>
+<ul>
+<li>Safe under <code>&lt;StrictMode&gt;</code>: the double mount leaves exactly one canvas (verified in <code>examples/react/</code>).</li>
+<li>Changing <code>theme</code>/<code>mode</code> props re-themes live; only a new <code>config</code> object rebuilds.</li>
+<li>Event props (<code>onLoad</code>, <code>onChange</code>, <code>onSuccess</code>, <code>onFailure</code>, <code>onInvalid</code>, <code>onBlocked</code>, <code>onError</code>, <code>onReset</code>, <code>onStep</code>) stay reactive without rebuilding the canvas.</li>
+<li>Keep form values out of React state. Read them in <code>onSubmit</code>, or call <code>handle.values()</code> when needed.
+Secrets stay <code>Secret</code> handles.</li>
+<li>Next.js / SSR: <code>pixiformui/react</code> includes <code>&#39;use client&#39;</code> and accepts <code>skeleton</code> for SSR placeholders (§31).</li>
+</ul>
+<h3 id="235-angular">23.5 Angular<a class="anchor" href="#235-angular" aria-label="Link to this section">#</a></h3>
+<p>Copy <code>examples/angular/src/app/pixi-form.component.ts</code> (standalone, Angular 16+):</p>
+<pre><code class="language-ts">@Component({
+  imports: [PixiFormComponent],
+  template: `&lt;pixi-form [config]=&quot;config&quot; [theme]=&quot;accent()&quot; (success)=&quot;saved($event)&quot; (ready)=&quot;handle = $event&quot; /&gt;`,
+})
+export class SignupComponent {
+  readonly accent = signal&lt;&#39;indigo&#39; | &#39;teal&#39;&gt;(&#39;indigo&#39;);
+  readonly config: PixiFormConfig = { fields: [/* … */], onSubmit: async (v) =&gt; ({ ok: true }) };
+}
+</code></pre>
+<ul>
+<li>The component mounts the form <strong>outside the Angular zone</strong>, so animation frames don&#39;t trigger change detection.
+<code>onSubmit</code> and all outputs re-enter the zone.</li>
+<li>Outputs: <code>ready</code>, <code>success</code>, <code>failure</code>, <code>invalid</code>, <code>valueChange</code>.</li>
+<li>Alternative: use the <code>&lt;pixi-form&gt;</code> web component with <code>schemas: [CUSTOM_ELEMENTS_SCHEMA]</code> and bind <code>[config]</code>.</li>
+<li>Verified here: the component typechecks with TypeScript 6 against <code>@angular/core</code> 22 and the published types
+(<code>cd examples/angular &amp;&amp; npm install &amp;&amp; npm run typecheck</code>). Run it in your own Angular app to test it end to end.</li>
+</ul>
+<h3 id="236-other-frameworks">23.6 Other frameworks<a class="anchor" href="#236-other-frameworks" aria-label="Link to this section">#</a></h3>
+<p>Any framework works with either approach:</p>
+<pre><code class="language-js">// Vue 3
+onMounted(async () =&gt; { handle = await mountPixiForm(host.value, config); });
+onBeforeUnmount(() =&gt; handle?.destroy());
+
+// Svelte
+onMount(() =&gt; { let h; mountPixiForm(node, config).then((x) =&gt; (h = x)); return () =&gt; h?.destroy(); });
+</code></pre>
+<p>…or render <code>&lt;pixi-form&gt;</code> and set its <code>config</code> property (Vue: <code>:config.prop=&quot;config&quot;</code>; Svelte: <code>bind:this</code> then assign).</p>
+<h3 id="237-host-page-requirements">23.7 Host page requirements<a class="anchor" href="#237-host-page-requirements" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>CSP:</strong> <code>script-src &#39;self&#39;</code> for the bundle is all it needs. No <code>&#39;unsafe-eval&#39;</code>, no workers (<code>worker-src &#39;none&#39;</code>
+is fine), no <code>blob:</code> URLs.</li>
+<li><strong>Secure context:</strong> HTTPS or localhost (Web Crypto, used by <code>sealSecret</code>).</li>
+<li><strong>Width:</strong> the form takes its container&#39;s width; set it with your CSS. Heights are automatic in <code>auto</code> layout.</li>
+<li><strong>Multiple forms per page</strong> are fine (there is no WebGL context limit to hit). Each has its own canvas, and keyboard focus moves only within its form.</li>
+<li><strong>Sticky or scrolling containers:</strong> focused fields are scrolled into view inside whatever element scrolls, and the
+hidden keyboard proxy follows page scrolls (IME candidate windows stay aligned).</li>
+</ul>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/api-quick-reference/"><small>Previous</small>API quick reference</a><a rel="next" href="/docs/guide/analytics/"><small>Next</small>Analytics</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

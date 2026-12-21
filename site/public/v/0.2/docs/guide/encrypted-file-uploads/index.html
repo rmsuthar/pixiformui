@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Encrypted file uploads · PixiFormUI Developer Guide</title>
+    <meta name="description" content="Encrypted file uploads with PixiFormUI: files sealed in the browser (PFF1), uploaded separately, and decrypted on your server." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="Encrypted file uploads · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="Encrypted file uploads with PixiFormUI: files sealed in the browser (PFF1), uploaded separately, and decrypted on your server." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"Encrypted file uploads","item":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/","name":"Encrypted file uploads · PixiFormUI Developer Guide","description":"Encrypted file uploads with PixiFormUI: files sealed in the browser (PFF1), uploaded separately, and decrypted on your server.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/#article","headline":"Encrypted file uploads","description":"Encrypted file uploads with PixiFormUI: files sealed in the browser (PFF1), uploaded separately, and decrypted on your server.","url":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/encrypted-file-uploads/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/" aria-current="page"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">Encrypted file uploads</li></ol></nav>
+        <p class="eyebrow">Chapter 32</p>
+        <h1 id="32-encrypted-file-uploads">Encrypted file uploads</h1>
+<p>File fields live in a separate import, <code>pixiformui/file</code> (about 5 KB gzipped), so forms without files don&#39;t load
+them. Each file is <strong>encrypted in the browser</strong> with its own key before it is uploaded, so the upload (and every
+proxy, log and storage bucket on the way) only ever sees opaque bytes. The file&#39;s name and type are encrypted too.</p>
+<pre><code class="language-ts">import { mountPixiForm } from &#39;pixiformui&#39;;
+import { fileField } from &#39;pixiformui/file&#39;;
+
+mountPixiForm(host, {
+  title: &#39;Apply for the role&#39;,
+  action: &#39;/api/apply&#39;,      // the form, as JSON
+  session: &#39;/api/session&#39;,   // CSRF token + encryption key (as for passwords)
+  upload: &#39;/api/upload&#39;,     // where each encrypted file is POSTed first
+  fields: [
+    { type: &#39;text&#39;, name: &#39;name&#39;, label: &#39;Full name&#39;, required: true },
+    fileField({ name: &#39;cv&#39;, label: &#39;CV&#39;, accept: [&#39;.pdf&#39;, &#39;.docx&#39;], maxSize: 10 * 1024 * 1024, required: true }),
+    fileField({ name: &#39;samples&#39;, label: &#39;Work samples&#39;, accept: [&#39;image/*&#39;, &#39;.pdf&#39;], maxFiles: 5, row: &#39;extra&#39; }),
+  ],
+});
+</code></pre>
+<p><strong>Plain configs and HTML pages.</strong> Importing <code>pixiformui/file</code> also enables <code>{ type: &#39;file&#39;, name, label, … }</code> in
+plain configs (JSON, <code>&lt;pixi-form&gt;</code>). For a page without a bundler, load the all-in-one script that includes files
+instead of the standard one: <code>pixiformui-file.standalone.js</code> (about 70 KB gzipped), which registers <code>&lt;pixi-form&gt;</code> and
+the <code>file</code> type with one copy of the library.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>accept</code></td>
+<td>any</td>
+<td>Extensions (<code>&#39;.pdf&#39;</code>) and MIME types (<code>&#39;image/*&#39;</code>, <code>&#39;application/pdf&#39;</code>), as for <code>&lt;input accept&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>maxSize</code></td>
+<td>10 MB</td>
+<td>Largest file, in bytes. Enforce the same limit on the server.</td>
+</tr>
+<tr>
+<td><code>maxFiles</code></td>
+<td>1</td>
+<td>More than 1 lets people choose or drop several files.</td>
+</tr>
+<tr>
+<td><code>acceptLabel</code></td>
+<td>from <code>accept</code></td>
+<td>What the drop zone says is accepted, e.g. <code>&#39;PDF or Word&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>required</code>, <code>label</code>, <code>info</code>, <code>helperText</code>, <code>validators</code>, <code>row</code>, <code>showIf</code></td>
+<td></td>
+<td>As for every field.</td>
+</tr>
+</tbody></table>
+<p><strong>What people see.</strong> A drop zone drawn on the canvas (&quot;Choose a file or drop it here&quot;, with the accepted types and
+size), and a chip for each attached file with its size and a remove button. Enter or Space opens the system file
+picker; Backspace or Delete removes the last file. Files that are too big, of the wrong type or over the limit are
+refused with a message on the field. Like every value, file names never go into the page: the accessibility outline
+says &quot;2 files attached (1.4 MB)&quot;, and messages don&#39;t name files.</p>
+<p><strong>What your server receives.</strong> For each file, first an upload: <code>POST /api/upload</code> with
+<code>Content-Type: application/octet-stream</code>, the CSRF header and <code>X-Upload-Field: cv</code>. Store the bytes and answer
+<code>{ &quot;id&quot;: &quot;&lt;random id&gt;&quot; }</code>. Then the form, where the field&#39;s value is a list of references:</p>
+<pre><code class="language-json">{ &quot;name&quot;: &quot;Ada Lovelace&quot;, &quot;cv&quot;: [{ &quot;id&quot;: &quot;u_8c1f…&quot;, &quot;key&quot;: &quot;pfe1.…&quot; }] }
+</code></pre>
+<p>Open each file with the same private key as your passwords:</p>
+<pre><code class="language-ts">import { openFile } from &#39;./pfe&#39;; // server/pfe.ts (Python: open_file in server/decrypt/python/pfe.py)
+
+for (const [i, ref] of body.cv.entries()) {
+  const blob = await uploads.read(ref.id); // the bytes you stored for that id
+  const { manifest, data } = openFile(ref.key, blob, keyRing, `${challenge}|cv[${i}]`);
+  // manifest: { name, type, size } (untrusted: sanitize the name). data: the original file.
+}
+</code></pre>
+<p><code>openFile</code> refuses a file whose upload doesn&#39;t match its key (so ids can&#39;t be swapped), a key moved to another
+field, and anything tampered with. The format is in <a href="/docs/encryption/">ENCRYPTION.md</a>.</p>
+<p><strong>With your own <code>onSubmit</code></strong> pass an uploader to <code>serialize()</code>:</p>
+<pre><code class="language-ts">onSubmit: async (_values, form) =&gt; {
+  const body = await form.serialize({
+    encryptionKey: session.encryption,
+    upload: (bytes, { field }) =&gt; secureUpload(&#39;/api/upload&#39;, bytes, field), // resolves with the server&#39;s id
+  });
+  // …POST body as usual
+},
+</code></pre>
+<p>Files are always encrypted: <code>serialize()</code> refuses a form with files when there&#39;s no <code>encryptionKey</code> or no <code>upload</code>.
+Server support in the reference server and <code>create-pixiformui</code> is coming next, and PixiFormUI Cloud will store
+encrypted files for paid plans.</p>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><small>Previous</small>Server-side rendering</a><a rel="next" href="/docs/guide/forms-in-the-visitors-language/"><small>Next</small>Forms in the visitor&#39;s language</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

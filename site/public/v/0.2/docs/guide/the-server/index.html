@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The server · PixiFormUI Developer Guide</title>
+    <meta name="description" content="The PixiFormUI reference server: sessions, CSRF tokens, strict CSP, rate limits, password hashing with scrypt and pepper, and OTP." />
+    <link rel="canonical" href="https://pixiformui.lets.gen.in/docs/guide/the-server/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PixiFormUI" />
+    <meta property="og:title" content="The server · PixiFormUI Developer Guide" />
+    <meta property="og:description" content="The PixiFormUI reference server: sessions, CSRF tokens, strict CSP, rate limits, password hashing with scrypt and pepper, and OTP." />
+    <meta property="og:url" content="https://pixiformui.lets.gen.in/docs/guide/the-server/" />
+    <meta property="og:image" content="https://pixiformui.lets.gen.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pixiformui.lets.gen.in/#organization","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","logo":{"@type":"ImageObject","url":"https://pixiformui.lets.gen.in/icon-512.png","width":512,"height":512},"sameAs":["https://github.com/rmsuthar/pixiformui","https://www.npmjs.com/package/pixiformui"]},{"@type":"WebSite","@id":"https://pixiformui.lets.gen.in/#website","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/","inLanguage":"en","publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"}},{"@type":"BreadcrumbList","@id":"https://pixiformui.lets.gen.in/docs/guide/the-server/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pixiformui.lets.gen.in/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://pixiformui.lets.gen.in/docs/"},{"@type":"ListItem","position":3,"name":"Developer guide","item":"https://pixiformui.lets.gen.in/docs/guide/"},{"@type":"ListItem","position":4,"name":"The server","item":"https://pixiformui.lets.gen.in/docs/guide/the-server/"}]},{"@type":"WebPage","@id":"https://pixiformui.lets.gen.in/docs/guide/the-server/#webpage","url":"https://pixiformui.lets.gen.in/docs/guide/the-server/","name":"The server · PixiFormUI Developer Guide","description":"The PixiFormUI reference server: sessions, CSRF tokens, strict CSP, rate limits, password hashing with scrypt and pepper, and OTP.","inLanguage":"en","isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"breadcrumb":{"@id":"https://pixiformui.lets.gen.in/docs/guide/the-server/#breadcrumb"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntity":{"@id":"https://pixiformui.lets.gen.in/docs/guide/the-server/#article"}},{"@type":"TechArticle","@id":"https://pixiformui.lets.gen.in/docs/guide/the-server/#article","headline":"The server","description":"The PixiFormUI reference server: sessions, CSRF tokens, strict CSP, rate limits, password hashing with scrypt and pepper, and OTP.","url":"https://pixiformui.lets.gen.in/docs/guide/the-server/","mainEntityOfPage":{"@id":"https://pixiformui.lets.gen.in/docs/guide/the-server/#webpage"},"inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","image":"https://pixiformui.lets.gen.in/og-image.png","author":{"@id":"https://pixiformui.lets.gen.in/#organization"},"publisher":{"@id":"https://pixiformui.lets.gen.in/#organization"},"isPartOf":{"@id":"https://pixiformui.lets.gen.in/#website"},"about":{"@type":"SoftwareApplication","@id":"https://pixiformui.lets.gen.in/#software","name":"PixiFormUI","url":"https://pixiformui.lets.gen.in/"}}]}</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="PixiFormUI home"><img src="/favicon.svg" alt="" width="28" height="28" /><span>PixiForm<b>UI</b></span></a>
+        <a class="version" href="/releases/" title="Release notes" aria-label="Version 0.2.0: release notes">v0.2.0</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" hidden>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#demo">Demo</a>
+          <a href="/playground/">Playground</a>
+          <a href="/pro/">Pro</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap docs">
+      <aside class="docs-side" aria-label="Documentation">
+        <h2>Docs</h2>
+        <ul><li><a href="/docs/install/">Install</a></li><li><a href="/releases/">Release notes</a></li><li><a href="/docs/guide/">Developer guide</a></li><li><a href="/docs/encryption/">Encryption (PFE1)</a></li><li><a href="/docs/renderer/">Renderer</a></li><li><a href="/docs/accessibility/">Accessibility (VPAT)</a></li><li><a href="/docs/stability/">Stability & SemVer</a></li><li><a href="/docs/migrations/">Migration guides</a></li><li><a href="/docs/cookbook/">Cookbook</a></li></ul>
+        <div class="toc"><h2>On this page</h2><ul><li><a href="#141-endpoints">14.1 Endpoints</a></li><li><a href="#142-what-every-request-goes-through">14.2 What every request goes through</a></li><li><a href="#143-password-storage">14.3 Password storage</a></li><li><a href="#144-adding-an-endpoint-sign-in">14.4 Adding an endpoint: sign-in</a></li><li><a href="#145-sending-real-codes">14.5 Sending real codes</a></li><li><a href="#146-replacing-the-in-memory-store">14.6 Replacing the in-memory store</a></li><li><a href="#147-running-with-docker">14.7 Running with Docker</a></li></ul></div>
+        <div class="chapters-nav">
+          <h2>Guide chapters</h2>
+          <ul class="chapters"><li><a href="/docs/guide/what-pixiform-is-and-when-to-use-it/"><span class="num">1</span>What PixiFormUI is</a></li><li><a href="/docs/guide/getting-started/"><span class="num">2</span>Getting started</a></li><li><a href="/docs/guide/architecture-and-core-concepts/"><span class="num">3</span>Architecture and core concepts</a></li><li><a href="/docs/guide/tutorial-build-a-sign-in-form/"><span class="num">4</span>Tutorial: build a sign-in form</a></li><li><a href="/docs/guide/controls-reference/"><span class="num">5</span>Controls reference</a></li><li><a href="/docs/guide/the-form-controller/"><span class="num">6</span>The Form controller</a></li><li><a href="/docs/guide/validation/"><span class="num">7</span>Validation</a></li><li><a href="/docs/guide/input-formatting-and-sanitisation/"><span class="num">8</span>Input formatting and sanitisation</a></li><li><a href="/docs/guide/styling-and-theming/"><span class="num">9</span>Styling and theming</a></li><li><a href="/docs/guide/layout/"><span class="num">10</span>Layout</a></li><li><a href="/docs/guide/widgets/"><span class="num">11</span>Widgets</a></li><li><a href="/docs/guide/extending-pixiform/"><span class="num">12</span>Extending PixiFormUI</a></li><li><a href="/docs/guide/shared-rules/"><span class="num">13</span>Shared rules</a></li><li><a href="/docs/guide/the-server/" aria-current="page"><span class="num">14</span>The server</a></li><li><a href="/docs/guide/encrypted-password-fields-pfe1/"><span class="num">15</span>Encrypted password fields</a></li><li><a href="/docs/guide/security-model/"><span class="num">16</span>Security model</a></li><li><a href="/docs/guide/mobile/"><span class="num">17</span>Mobile</a></li><li><a href="/docs/guide/accessibility/"><span class="num">18</span>Accessibility</a></li><li><a href="/docs/guide/testing/"><span class="num">19</span>Testing</a></li><li><a href="/docs/guide/deployment-checklist/"><span class="num">20</span>Deployment checklist</a></li><li><a href="/docs/guide/troubleshooting-and-faq/"><span class="num">21</span>Troubleshooting and FAQ</a></li><li><a href="/docs/guide/api-quick-reference/"><span class="num">22</span>API quick reference</a></li><li><a href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/"><span class="num">23</span>Using PixiFormUI in existing apps</a></li><li><a href="/docs/guide/analytics/"><span class="num">24</span>Analytics</a></li><li><a href="/docs/guide/serialization-ajax-and-mcp/"><span class="num">25</span>Serialization, AJAX and MCP</a></li><li><a href="/docs/guide/events-and-loading/"><span class="num">26</span>Events and loading</a></li><li><a href="/docs/guide/autofill-and-passkeys/"><span class="num">27</span>Autofill and passkeys</a></li><li><a href="/docs/guide/preventing-duplicate-submissions/"><span class="num">28</span>Preventing duplicate submissions</a></li><li><a href="/docs/guide/protecting-forms-from-bots/"><span class="num">29</span>Protecting forms from bots</a></li><li><a href="/docs/guide/conditional-and-hidden-fields/"><span class="num">30</span>Conditional and hidden fields</a></li><li><a href="/docs/guide/server-side-rendering-nextjs-remix-astro/"><span class="num">31</span>Server-side rendering</a></li><li><a href="/docs/guide/encrypted-file-uploads/"><span class="num">32</span>Encrypted file uploads</a></li><li><a href="/docs/guide/forms-in-the-visitors-language/"><span class="num">33</span>Forms in the visitor&#39;s language</a></li><li><a href="/docs/guide/multi-step-forms/"><span class="num">34</span>Multi-step forms</a></li><li><a href="/docs/guide/exams-and-quizzes/"><span class="num">35</span>Exams and quizzes</a></li></ul>
+        </div>
+      </aside>
+      <main id="content" class="prose">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/guide/">Developer guide</a></li><li aria-current="page">The server</li></ol></nav>
+        <p class="eyebrow">Chapter 14</p>
+        <h1 id="14-the-server">The server</h1>
+<p><code>server/server.ts</code> is a single-file Node server with no runtime dependencies. In dev it embeds Vite (one port,
+hot reload); in production it serves <code>dist/</code>.</p>
+<h3 id="141-endpoints">14.1 Endpoints<a class="anchor" href="#141-endpoints" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method and path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/session</code></td>
+<td>Creates or refreshes the session cookie. Returns <code>{ csrfToken, encryption: { alg, kid, spki, challenge } }</code>.</td>
+</tr>
+<tr>
+<td><code>POST /api/register</code></td>
+<td>Registration (sample). Responds <code>201</code>, <code>400</code>, <code>403</code>, <code>409</code>, <code>413</code>, <code>415</code>, <code>422</code> or <code>429</code>; every reply includes the next <code>challenge</code>.</td>
+</tr>
+<tr>
+<td><code>POST /api/otp/send</code></td>
+<td>Generates a 6-digit code (CSPRNG) for the session and stores only an HMAC of it, valid 5 minutes. Dev mode prints the code in the server console in place of an SMS. 3/min per IP.</td>
+</tr>
+<tr>
+<td><code>POST /api/otp/verify</code></td>
+<td><code>{ code }</code>. Constant-time check; 5 wrong attempts burn the code; single use; 10/min per IP. Wrong codes return <code>fieldErrors.code</code> with the attempts left.</td>
+</tr>
+<tr>
+<td><code>GET /api/health</code></td>
+<td>Liveness check</td>
+</tr>
+</tbody></table>
+<h3 id="142-what-every-request-goes-through">14.2 What every request goes through<a class="anchor" href="#142-what-every-request-goes-through" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Security headers (strict CSP, <code>nosniff</code>, <code>DENY</code> framing, <code>no-referrer</code>, COOP/CORP, Permissions-Policy).</li>
+<li><strong>Host allow-list</strong> (DNS-rebinding defence): <code>localhost</code>, <code>127.0.0.1</code>, <code>[::1]</code>, plus <code>EXTRA_ALLOWED_HOSTS</code>.</li>
+<li>Global per-IP rate limit: 120 requests/minute.</li>
+</ol>
+<p>State-changing endpoints additionally check:</p>
+<ol start="4">
+<li><code>Origin</code> equals the host, and <code>Sec-Fetch-Site</code> (when sent) is <code>same-origin</code>.</li>
+<li><code>Content-Type: application/json</code>; body ≤ 16 KB (checked both by declared length and while streaming).</li>
+<li>Session cookie (<code>HttpOnly; SameSite=Strict</code>, 30-minute idle expiry) and a matching <code>X-CSRF-Token</code>
+(HMAC of the session id, compared in constant time).</li>
+<li>Route rate limit: 5/minute per IP, then exponential lockout (1 min, doubling, max 30 min).</li>
+<li>Single-use challenge consumed; PFE1 decryption of secret fields.</li>
+<li><code>validatePayload()</code>: unknown fields, wrong types and <code>__proto__</code> keys are rejected.</li>
+</ol>
+<p>Timeouts: 10 s for headers, 15 s per request. Error responses never echo submitted values.</p>
+<h3 id="143-password-storage">14.3 Password storage<a class="anchor" href="#143-password-storage" aria-label="Link to this section">#</a></h3>
+<p><code>hashPassword(bytes)</code> computes <code>HMAC-SHA256(pepper, password)</code>, then <strong>scrypt N=2¹⁷, r=8, p=1</strong> with a 16-byte
+salt, stored as <code>scrypt$v1$N$r$p$salt$hash</code>. <code>verifyPassword(bytes, stored)</code> compares in constant time and reads
+the parameters from the stored string, so you can raise the cost later without breaking old hashes.
+Expect about 0.5–1 s per hash. That&#39;s intentional, and the route rate limits stop it being abused.</p>
+<h3 id="144-adding-an-endpoint-sign-in">14.4 Adding an endpoint: sign-in<a class="anchor" href="#144-adding-an-endpoint-sign-in" aria-label="Link to this section">#</a></h3>
+<p>Add this inside <code>handleApi</code> in <code>server/server.ts</code>. It reuses the same building blocks as <code>/api/register</code>:</p>
+<pre><code class="language-ts">if (path === &#39;/api/login&#39; &amp;&amp; req.method === &#39;POST&#39;) {
+  if (!sameOrigin(req)) return json(res, 403, { ok: false, message: &#39;Cross-origin request blocked.&#39; });
+  const current = getSession(req);
+  const token = req.headers[&#39;x-csrf-token&#39;];
+  if (!current || typeof token !== &#39;string&#39; || !safeEqual(token, csrfFor(current.sid))) {
+    return json(res, 403, { ok: false, message: &#39;Your session expired. Please reload the page.&#39; });
+  }
+  const challenge = current.session.challenge;
+  current.session.challenge = newChallenge();                        // single use
+  const reply = (s: number, b: Record&lt;string, unknown&gt;) =&gt; json(res, s, { ...b, challenge: current.session.challenge });
+
+  const limit = rateLimit(`login:${clientIp(req)}`, 10, 60_000);
+  if (!limit.ok) return reply(429, { ok: false, message: `Too many attempts. Try again in ${limit.retryAfter}s.` });
+
+  let body: { email?: unknown; password?: unknown };
+  try { body = JSON.parse(await readBody(req)); } catch { return reply(400, { ok: false, message: &#39;Malformed JSON.&#39; }); }
+
+  let pw: Buffer;
+  try { pw = openEnvelope(body.password, pfe.byKid, `${challenge}|password`); }
+  catch { return reply(400, { ok: false, message: &#39;Please type your password again.&#39; }); }
+
+  try {
+    const user = typeof body.email === &#39;string&#39; ? users.get(body.email.toLowerCase()) : undefined;
+    // Always run the hash so response timing doesn&#39;t reveal whether the email exists.
+    const ok = user ? await verifyPassword(pw, user.passwordHash) : (await hashPassword(pw), false);
+    if (!ok) return reply(401, { ok: false, message: &#39;Email or password is incorrect.&#39; });
+    // Rotate the session id on login (prevents session fixation), then set auth state.
+    return reply(200, { ok: true, message: `Welcome back, ${user!.username}!` });
+  } finally {
+    pw.fill(0);
+  }
+}
+</code></pre>
+<h3 id="145-sending-real-codes">14.5 Sending real codes<a class="anchor" href="#145-sending-real-codes" aria-label="Link to this section">#</a></h3>
+<p>Replace the <code>console.log</code> in <code>/api/otp/send</code> with your SMS or email provider. For Android WebOTP, end the SMS with
+<code>@your.domain #123456</code> on its own line. Set <code>OTP_DEV_LOG=1</code> only for local testing of a production build.
+State-changing endpoints share <code>guardStateChange(req, res)</code> (POST, same origin, JSON, session + CSRF); use it for
+your own endpoints too.</p>
+<h3 id="146-replacing-the-in-memory-store">14.6 Replacing the in-memory store<a class="anchor" href="#146-replacing-the-in-memory-store" aria-label="Link to this section">#</a></h3>
+<p><code>users</code> is a <code>Map</code> for demonstration. Swap it for your database and keep these properties:</p>
+<ul>
+<li>Unique indexes on email and username; normalise emails to lowercase.</li>
+<li>Store only the hash string; never the plaintext or the envelope.</li>
+<li>Use parameterised queries (validation is not a substitute for that).</li>
+<li>Move sessions and rate-limit buckets to a shared store (e.g. Redis) when you run more than one instance.</li>
+</ul>
+<h3 id="147-running-with-docker">14.7 Running with Docker<a class="anchor" href="#147-running-with-docker" aria-label="Link to this section">#</a></h3>
+<p>A multi-stage <code>Dockerfile</code> is included at the repository root. The production image copies only the compiled front-end
+(<code>dist/</code>) plus <code>server/</code> and <code>shared/</code>, runs on <code>node:22-alpine</code> as the non-root <code>node</code> user with zero
+<code>node_modules</code> at runtime, and exposes <code>/api/health</code> for health checks:</p>
+<pre><code class="language-bash">docker build -t pixiform-server .
+docker run -p 8787:8787 \
+  -e SESSION_SECRET=&quot;$(openssl rand -base64 32)&quot; \
+  -e HTTPS=1 \
+  -e EXTRA_ALLOWED_HOSTS=example.com \
+  -v pixiform-keys:/app/.keys \
+  pixiform-server
+</code></pre>
+<hr>
+
+        <nav class="pager" aria-label="Chapters"><a rel="prev" href="/docs/guide/shared-rules/"><small>Previous</small>Shared rules</a><a rel="next" href="/docs/guide/encrypted-password-fields-pfe1/"><small>Next</small>Encrypted password fields</a></nav>
+      </main>
+    </div>
+    <footer class="footer"><div class="wrap footer-inner"><span>© 2026 PixiFormUI</span><nav aria-label="Footer"><a href="/">Home</a><a href="/docs/">Docs</a><a href="/#demo">Demo</a><a href="/releases/">Releases</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:ravindra.suthar@me.com">ravindra.suthar@me.com</a><a href="https://www.linkedin.com/in/ravindrasuthar/" rel="me noopener noreferrer">LinkedIn</a><a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a></nav></div></footer>
+  </body>
+</html>

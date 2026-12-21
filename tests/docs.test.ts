@@ -103,5 +103,14 @@ test('built site (when present) includes llms.txt, search-index.json and SRI int
   const llmsFull = readFileSync(join(distSite, 'llms-full.txt'), 'utf8');
   assert.ok(llmsFull.length > 50_000);
   const searchIndex = JSON.parse(readFileSync(join(distSite, 'docs/search-index.json'), 'utf8'));
-  assert.ok(Array.isArray(searchIndex) && searchIndex.length >= 38);
+  assert.ok(Array.isArray(searchIndex) && searchIndex.length >= 40);
+  assert.ok(existsSync(join(distSite, 'docs/accessibility/index.html')), 'VPAT page built');
+  assert.ok(existsSync(join(distSite, 'docs/stability/index.html')), 'Stability policy page built');
+});
+
+test('VPAT and API stability policy docs exist and are indexed', () => {
+  const vpat = readFileSync(join(root, 'docs/VPAT.md'), 'utf8');
+  assert.ok(vpat.includes('WCAG 2.2 Level A') && vpat.includes('WCAG 2.2 Level AA') && vpat.includes('Partially Supports'));
+  const stability = readFileSync(join(root, 'docs/STABILITY.md'), 'utf8');
+  assert.ok(stability.includes('Semantic Versioning') && stability.includes('Deprecation Policy') && stability.includes('PFE1'));
 });

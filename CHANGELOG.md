@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.1.23
+
+- **`pixiformui/react` (`PixiForm`, `usePixiForm`):** Published React component and hook with StrictMode mount cancellation,
+  reactive event callbacks, live `theme`/`mode` updates, `'use client'` Next.js directive, and SSR `skeleton` support.
+- **`pixiformui/signature` (`SignaturePad`):** Handwritten canvas signature field (`{ type: 'signature' }`, `signatureField()`)
+  with smooth quadratic Bézier strokes, touch drag capture, Undo (`Ctrl/⌘+Z`), Clear (`Backspace`/`Delete`), and SVG, PNG,
+  or JSON vector export. Featured in the homepage live demo.
+- **`pixiformui/locales`:** Eight built-in chrome locale packs (`en`, `es`, `fr`, `de`, `pt`, `hi`, `ja`, `zh`) with
+  `applyLocale()` and `createLocalePack()`.
+- **`pixiformui/drafts`:** AES-256-GCM encrypted `localStorage` draft autosave and PFE1 draft sealing (`enableDraftAutosave()`,
+  `sealDraftSnapshot()`, `loadEncryptedDraft()`).
+- **Package & supply chain:** Tree-shakeable main entry (`sideEffects` updated), exported `./skills/*` and `./integrity.json`
+  (SHA-384 SRI manifest), NodeNext `.d.ts` relative `.js` imports verified by `publint` and `@arethetypeswrong/cli`, plus a
+  `server/Dockerfile` for self-hosting the reference server.
+- **Security & accessibility:** WebAuthn `authData` bounds fix, randomized fuzz tests for `PFE1`/`PFF1`/CBOR, and new
+  [VPAT 2.5 accessibility conformance report](docs/VPAT.md) (`/docs/accessibility/`) and
+  [API stability & deprecation policy](docs/STABILITY.md) (`/docs/stability/`).
+- **Docs & site:** Developer guide split into 35 chapter pages with generated TypeScript signatures (§22), static site
+  search, and `/llms.txt` + `/llms-full.txt`.
+
 ## 0.1.22
 
 - **`maxPixelRatio`:** caps the canvas pixel density (1–3) to save memory. The canvas holds 4 bytes per pixel, so on a

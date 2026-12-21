@@ -99,7 +99,9 @@ async function demo(): Promise<void> {
   });
 
   // ---- Source tab: the file above, exactly as it runs (read-only)
-  $('#demo-source').textContent = demoSource.replace("from '../src/lib'", "from 'pixiformui'");
+  $('#demo-source').textContent = demoSource
+    .replace("from '../src/lib'", "from 'pixiformui'")
+    .replace("import '../src/lib/signature'", "import 'pixiformui/signature'");
 
   // ---- appearance toolbar
   const swatches = $('#swatches');

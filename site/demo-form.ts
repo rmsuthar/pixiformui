@@ -5,6 +5,7 @@
  * The page passes in `hooks` only to fill its side panels (events, analytics and the payload).
  */
 import { mountPixiForm, type EncryptionKey, type FieldConfig, type PixiFormConfig, type PixiFormHandle, type SubmitResult } from '../src/lib';
+import '../src/lib/signature';
 
 /** Business rule, checked on submit (in a real app, ask your server): names nobody may take. */
 const RESERVED_USERNAMES = new Set(['admin', 'root', 'support', 'help', 'pixiform']);
@@ -68,6 +69,14 @@ export const demoFields: FieldConfig[] = [
       { type: 'slider', name: 'experience', label: 'Years of experience', min: 0, max: 40, value: 3 },
       { type: 'switch', name: 'newsletter', label: 'Product updates' },
     ],
+  },
+  {
+    type: 'signature',
+    name: 'signature',
+    label: 'Signature',
+    placeholder: 'Draw your signature',
+    height: 112,
+    info: 'Drawn directly on the canvas. Submitted as SVG; press Ctrl/⌘+Z to undo.',
   },
   { type: 'checkbox', name: 'terms', label: 'I accept the terms (demo)', required: true, requiredMessage: 'Please accept the terms.' },
   // Slide-to-the-mark human check: the mark is random and drawn only on the canvas; not sent with the form.

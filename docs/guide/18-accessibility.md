@@ -81,3 +81,5 @@ await page.$eval('.pixiform-a11y [aria-label="Email"]', (el) => el.focus());
 Remaining limitation: screen readers can't read back what was typed into text fields, because values never enter
 the DOM. Labels, states and errors are all available. If your audience needs read-back, consider an HTML
 alternative for non-sensitive forms.
+
+For full WCAG 2.2 Level A & AA criteria tables and evaluation details, see the [Accessibility Conformance Report (VPAT)](VPAT.md).

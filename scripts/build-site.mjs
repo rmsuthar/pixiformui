@@ -123,7 +123,7 @@ const CHAPTER_DESCRIPTIONS = {
 const pages = [];
 /** heading id → page url (for cross-page #anchor links) */
 const anchorPage = new Map();
-const docFile = { 'DEVELOPER_GUIDE.md': '/docs/guide/', 'ENCRYPTION.md': '/docs/encryption/', 'RENDERER.md': '/docs/renderer/', 'PRIVACY.md': '/privacy/', 'TERMS.md': '/terms/' };
+const docFile = { 'DEVELOPER_GUIDE.md': '/docs/guide/', 'ENCRYPTION.md': '/docs/encryption/', 'RENDERER.md': '/docs/renderer/', 'VPAT.md': '/docs/accessibility/', 'STABILITY.md': '/docs/stability/', 'PRIVACY.md': '/privacy/', 'TERMS.md': '/terms/' };
 
 function lex(md) {
   const marked = new Marked({ gfm: true });
@@ -287,10 +287,14 @@ function buildSingle(src, url, nav, title, opts = {}) {
 const chapters = buildGuide();
 const encryption = buildSingle('docs/ENCRYPTION.md', '/docs/encryption/', 'Encryption (PFE1)', 'PFE1 Encryption Spec: Encrypted Password Fields · PixiFormUI');
 const rendererDoc = buildSingle('docs/RENDERER.md', '/docs/renderer/', 'Renderer', 'Canvas 2D renderer · PixiFormUI');
+const vpatDoc = buildSingle('docs/VPAT.md', '/docs/accessibility/', 'Accessibility (VPAT)', 'Accessibility Conformance Report (VPAT 2.5 · WCAG 2.2 AA) · PixiFormUI');
+const stabilityDoc = buildSingle('docs/STABILITY.md', '/docs/stability/', 'Stability & SemVer', 'API Stability, Versioning & Deprecation Policy · PixiFormUI');
 const privacyDoc = buildSingle('docs/PRIVACY.md', '/privacy/', 'Privacy policy', 'Privacy policy · PixiFormUI and PixiForm Cloud', { raw: true, kind: 'legal', crumbs: [{ name: 'Privacy policy', url: '/privacy/' }] });
 const termsDoc = buildSingle('docs/TERMS.md', '/terms/', 'Terms of service', 'Terms of service · PixiForm Cloud', { raw: true, kind: 'legal', crumbs: [{ name: 'Terms of service', url: '/terms/' }] });
 encryption();
 rendererDoc();
+vpatDoc();
+stabilityDoc();
 privacyDoc();
 termsDoc();
 // ------------------------------------------------------------------ install page + versioned downloads
@@ -607,6 +611,8 @@ pages.push({
   <li><a href="/docs/guide/"><b>Developer guide</b><span>Setup, every control, theming, the server, accessibility, analytics, events and MCP, in ${chapters.length} chapters.</span></a></li>
   <li><a href="/docs/encryption/"><b>Encryption spec (PFE1)</b><span>How password fields are encrypted in the browser and decrypted on your server in seven languages.</span></a></li>
   <li><a href="/docs/renderer/"><b>Renderer</b><span>The Canvas 2D scene graph behind every control, and its API for custom controls.</span></a></li>
+  <li><a href="/docs/accessibility/"><b>Accessibility (VPAT)</b><span>WCAG 2.2 Level A &amp; AA conformance statement, screen-reader architecture and known limitations.</span></a></li>
+  <li><a href="/docs/stability/"><b>Stability &amp; SemVer</b><span>Public API tiers, envelope versioning guarantees, deprecation rules and the 1.0 roadmap.</span></a></li>
 </ul>`,
   toc: [],
   kind: 'index',
@@ -616,6 +622,8 @@ pages.push({
     { name: 'Developer guide', url: '/docs/guide/' },
     { name: 'Encryption spec (PFE1)', url: '/docs/encryption/' },
     { name: 'Renderer', url: '/docs/renderer/' },
+    { name: 'Accessibility (VPAT)', url: '/docs/accessibility/' },
+    { name: 'Stability & SemVer', url: '/docs/stability/' },
   ],
   crumbs: [{ name: 'Docs', url: '/docs/' }],
 });
@@ -628,6 +636,8 @@ function sidebar(current) {
     ['/docs/guide/', 'Developer guide'],
     ['/docs/encryption/', 'Encryption (PFE1)'],
     ['/docs/renderer/', 'Renderer'],
+    ['/docs/accessibility/', 'Accessibility (VPAT)'],
+    ['/docs/stability/', 'Stability & SemVer'],
   ];
   const chapterLinks = chapters
     .map((c) => {
@@ -817,6 +827,8 @@ writeFileSync(join(out, 'docs', 'search-index.json'), JSON.stringify(searchIndex
 const guideMd = brand(readFileSync(join(root, 'docs', 'DEVELOPER_GUIDE.md'), 'utf8'));
 const encMd = brand(readFileSync(join(root, 'docs', 'ENCRYPTION.md'), 'utf8'));
 const renMd = brand(readFileSync(join(root, 'docs', 'RENDERER.md'), 'utf8'));
+const vpatMd = brand(readFileSync(join(root, 'docs', 'VPAT.md'), 'utf8'));
+const stabilityMd = brand(readFileSync(join(root, 'docs', 'STABILITY.md'), 'utf8'));
 const llmsTxt = [
   '# PixiFormUI',
   '',
@@ -836,6 +848,8 @@ const llmsTxt = [
   `- [Developer guide overview](${SITE}/docs/guide/): ${chapters.length}-chapter guide to building and securing forms`,
   `- [Encryption spec (PFE1)](${SITE}/docs/encryption/): ECDH P-256 + HKDF-SHA-256 + AES-256-GCM envelope format`,
   `- [Canvas 2D renderer](${SITE}/docs/renderer/): Retained-mode scene graph and custom controls`,
+  `- [Accessibility (VPAT)](${SITE}/docs/accessibility/): WCAG 2.2 AA conformance report and limitations`,
+  `- [Stability & SemVer](${SITE}/docs/stability/): API tiers, deprecation policy, and 1.0 roadmap`,
   `- [Release notes](${SITE}/releases/): Version history and changelog`,
   '',
   '## Developer guide chapters',
@@ -847,7 +861,7 @@ const llmsTxt = [
   '',
 ].join('\n');
 writeFileSync(join(out, 'llms.txt'), llmsTxt);
-writeFileSync(join(out, 'llms-full.txt'), `${guideMd.trimEnd()}\n\n---\n\n${encMd.trimEnd()}\n\n---\n\n${renMd.trimEnd()}\n`);
+writeFileSync(join(out, 'llms-full.txt'), `${guideMd.trimEnd()}\n\n---\n\n${encMd.trimEnd()}\n\n---\n\n${renMd.trimEnd()}\n\n---\n\n${vpatMd.trimEnd()}\n\n---\n\n${stabilityMd.trimEnd()}\n`);
 
 // Atom feed of releases (published versions only, newest first).
 const feedEntries = releases.filter((r) => r.onNpm);

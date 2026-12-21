@@ -85,6 +85,6 @@ PixiFormUI will move from `0.x` to `1.0.0` once all of the following milestones 
 | Playwright regression coverage | Done | Full e2e suite (Chromium, WebKit, Firefox) runs per release; 166 passing at 0.2.0 |
 | Accessibility conformance | Published; external verification pending | [VPAT](/docs/accessibility/) is published from in-house evaluation; independent verification remains an explicit pre-1.0 item |
 | Stability policy & migration paths | Done | This policy; every breaking change (e.g. 0.2.0 standalone exports) carries a migration note in `CHANGELOG.md` |
-| Independent PFE1 security review | Pending | Fuzz/property-tested in-repo (PFE1/PFF1/CBOR); a third-party review remains an explicit pre-1.0 item |
+| Independent PFE1 security review | Pending | Fuzz/property-tested in-repo (PFE1/PFF1/CBOR); reviewer packet ready: [SECURITY-REVIEW.md](https://github.com/rmsuthar/pixiformui/blob/main/docs/SECURITY-REVIEW.md) (scope, design decisions, conformance commands) |
 
 Security reports: ravindra.suthar@me.com.

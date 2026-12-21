@@ -79,6 +79,19 @@ test('every guide chapter has a hand-written description for the site', () => {
   for (const ch of chapters()) assert.ok(keys.has(ch.slug), `no CHAPTER_DESCRIPTIONS entry for "${ch.slug}"`);
 });
 
+test('the docs name every public function/class/const of the subpath entries', () => {
+  const docs = ['docs/STABILITY.md', 'docs/COOKBOOK.md', 'docs/MIGRATIONS.md', 'docs/ENCRYPTION.md'];
+  for (const f of readdirSync(join(root, 'docs/guide'))) docs.push(`docs/guide/${f}`);
+  const allDocs = docs.map((f) => readFileSync(join(root, f), 'utf8')).join('\n');
+  const entries = ['src/lib/signature.ts', 'src/lib/locales/index.ts', 'src/lib/drafts.ts', 'src/lib/react.ts', 'src/lib/ssr.ts', 'src/lib/file/index.ts', 'src/lib/exam/index.ts'];
+  for (const entry of entries) {
+    const src = readFileSync(join(root, entry), 'utf8');
+    for (const m of src.matchAll(/^export (?:async )?(?:function|class|const) (\w+)/gm)) {
+      assert.ok(allDocs.includes(m[1]), `${m[1]} (${entry}) is never named in the docs`);
+    }
+  }
+});
+
 test('the guide names the declarative-config API exported by the library', () => {
   const index = readFileSync(join(root, 'src/lib/index.ts'), 'utf8');
   const names = ['PixiFormConfig', 'FieldConfig', 'PixiFormHandle', 'ThemeInput', 'registerFieldType', 'PixiFormElement', 'definePixiFormElement', 'PixiFormElementConfig', 'PixiFormSubmitDetail'];

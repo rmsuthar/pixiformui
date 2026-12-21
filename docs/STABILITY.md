@@ -76,4 +76,15 @@ PixiFormUI will move from `0.x` to `1.0.0` once all of the following milestones 
 2. Automated Playwright regression coverage on core forms plus verified accessibility outline conformance ([Accessibility VPAT](/docs/accessibility/)).
 3. Published stability commitment (this policy), documented [VPAT](/docs/accessibility/), and clean migration paths from `0.1.x` in `CHANGELOG.md`.
 
+**Status, audited at 0.2.0:**
+
+| Milestone | Status | Evidence |
+| --- | --- | --- |
+| Entry-point freeze (10 subpaths) | Audited | Every public function/class/const of every subpath is named in the docs — enforced by `tests/docs.test.ts`; the 0.2.0 standalone export trim was the last planned surface reduction |
+| Soak: `locales`, `drafts`, `signature`, `react` | In progress | Shipped 0.1.23–0.2.0 and marked Experimental above until real-world feedback accumulates; each has dedicated unit tests, and `signature` also has Playwright touch coverage |
+| Playwright regression coverage | Done | Full e2e suite (Chromium, WebKit, Firefox) runs per release; 166 passing at 0.2.0 |
+| Accessibility conformance | Published; external verification pending | [VPAT](/docs/accessibility/) is published from in-house evaluation; independent verification remains an explicit pre-1.0 item |
+| Stability policy & migration paths | Done | This policy; every breaking change (e.g. 0.2.0 standalone exports) carries a migration note in `CHANGELOG.md` |
+| Independent PFE1 security review | Pending | Fuzz/property-tested in-repo (PFE1/PFF1/CBOR); a third-party review remains an explicit pre-1.0 item |
+
 Security reports: ravindra.suthar@me.com.

@@ -674,6 +674,43 @@ Behaviour:
 Members: `countryField` (a `Select`), `numberField` (a `TextInput`), `getParts()`. Exported data:
 `PHONE_COUNTRIES`, `PHONE_RULES`, `formatNational()`, `flagEmoji()`, `phoneNumberError()`, `validatePhone()`.
 
+### 5.14 `SignaturePad` (handwritten canvas signature, `pixiformui/signature`)
+
+Separate subpath export so forms without signatures don't load it. Importing `pixiformui/signature` registers the
+`'signature'` field type for declarative configs and `<pixi-form>`:
+
+```ts
+import { mountPixiForm } from 'pixiformui';
+import { signatureField } from 'pixiformui/signature';
+
+await mountPixiForm(host, {
+  fields: [
+    { type: 'text', name: 'name', label: 'Full name', required: true },
+    signatureField({ name: 'signature', label: 'Signature', required: true, format: 'svg' }),
+  ],
+  onSubmit: async (values) => ({ ok: true }),
+});
+```
+
+| Option | Default | Notes |
+| --- | --- | --- |
+| `height` | `140` | Signature box height in CSS pixels (minimum `88`). |
+| `penWidth` | `2.2` | Ink stroke thickness in CSS pixels. |
+| `penColor` | theme text | 24-bit RGB hex (`0x111827`). Adapts to light/dark themes when omitted. |
+| `format` | `'svg'` | Value returned by `getValue()` and `form.serialize()`: `'svg'`, `'png'` (data URL), or `'json'` (vector strokes). |
+| `placeholder` | `'Sign here'` | Hint text shown while empty. |
+| `backgroundColor` | transparent | CSS background used by `toDataURL()` and `format: 'png'`. |
+| `value` | `''` | Initial SVG or JSON signature. |
+
+Behaviour:
+
+- **Smooth curves & touch lock:** draws quadratic Bézier ink strokes and captures active pointer drags so touch
+  signing on phones does not scroll the page.
+- **Undo & Clear:** built-in `Undo` (`Ctrl/⌘+Z`) and `Clear` (`Backspace`/`Delete`) actions inside the box, with
+  screen-reader announcements.
+- **Members:** `undo()`, `clear()`, `getStrokes()`, `setStrokes()`, `toSvg()`, `toJSON()`, `toDataURL(type?, quality?)`,
+  and standalone helpers `strokesToSvg()`, `parseSignatureValue()`, `signatureField()`.
+
 ---
 
 ## 6. The Form controller
@@ -1903,7 +1940,7 @@ openEnvelope(envelope, keysByKid, context)  loadKey(pem)  loadKeyRing(opts)     
 // Declarative config (§23): describe a form as data instead of writing canvas code
 mountPixiForm(host, config: PixiFormConfig) → Promise<PixiFormHandle>   // PixiFormHandle: values() get() on() submit() setVisible() destroy(); handle.form.setValues()
 config.fields: FieldConfig[]   config.theme: ThemeInput   // preset name, palette, or full Theme
-registerFieldType(type, create)                         // add a field type usable in plain configs (§32 does this for 'file')
+registerFieldType(type, create)                         // add a field type usable in plain configs (§32 does this for 'file', §5.14 for 'signature')
 PixiFormElement (the <pixi-form> element)  definePixiFormElement(tag?)  // 'pixiformui/standalone' registers it on import
 el.config: PixiFormElementConfig   el.handle: PixiFormHandle | null   pixiform-submit detail: PixiFormSubmitDetail
 ```
@@ -2089,6 +2126,16 @@ sealDraftSnapshot(handle, encryptionKey, field?) → Promise<string>
 PixiForm(__0) → unknown
 usePixiForm(config, options?) → UsePixiFormResult
 // types: PixiFormEventProps, PixiFormProps, UsePixiFormOptions, UsePixiFormResult
+```
+
+#### `pixiformui/signature` (4 exports, 4 types)
+
+```ts
+new SignaturePad(ui, opts)
+parseSignatureValue(value) → { strokes: SignaturePoint[][]; width?: number; height?: number; } | null
+signatureField(opts) → FieldConfig
+strokesToSvg(strokes, width, height, options?) → string
+// types: SignatureFormat, SignaturePadOptions, SignaturePoint, SignatureStroke
 ```
 
 #### `pixiformui/exam` (1 exports, 5 types)

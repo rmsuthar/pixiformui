@@ -31,6 +31,7 @@ const ENTRIES = [
   { pkg: 'pixiformui/locales', file: 'src/lib/locales/index.ts' },
   { pkg: 'pixiformui/drafts', file: 'src/lib/drafts.ts' },
   { pkg: 'pixiformui/react', file: 'src/lib/react.ts' },
+  { pkg: 'pixiformui/signature', file: 'src/lib/signature.ts' },
   { pkg: 'pixiformui/exam', file: 'src/lib/exam/index.ts' },
 ];
 

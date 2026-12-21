@@ -113,6 +113,8 @@ export type FieldConfig =
   | WithRow<{ type: 'custom'; create: (ui: FormUI) => Control<any> }>
   /** Encrypted file upload; needs pixiformui/file loaded (it registers this type). */
   | WithRow<{ type: 'file'; accept?: string[]; maxSize?: number; maxFiles?: number; acceptLabel?: string } & Omit<ControlOptions<unknown>, 'validators'>>
+  /** Handwritten signature pad; needs pixiformui/signature loaded (it registers this type). */
+  | WithRow<{ type: 'signature'; height?: number; penColor?: number; penWidth?: number; format?: 'svg' | 'png' | 'json'; value?: string; placeholder?: string; backgroundColor?: string } & Omit<ControlOptions<string>, 'validators'>>
   | WithRow<GroupConfig>;
 
 /** A titled section of fields (a fieldset). Values still submit with flat field names. */
@@ -544,7 +546,10 @@ async function mountInner(
           break;
         default: {
           const make = fieldTypes.get(String(type));
-          if (!make) throw new Error(`mountPixiForm: unknown field type "${String(type)}"${type === 'file' ? ' (import pixiformui/file to enable file fields)' : ''}`);
+          if (!make) {
+            const hint = type === 'file' ? ' (import pixiformui/file to enable file fields)' : type === 'signature' ? ' (import pixiformui/signature to enable signature fields)' : '';
+            throw new Error(`mountPixiForm: unknown field type "${String(type)}"${hint}`);
+          }
           c = make(ui, opts as unknown as Record<string, unknown>);
           break;
         }

@@ -12,6 +12,7 @@ import { resolve } from 'node:path';
  *   dist-lib/pixiformui-locales.js     pixiformui/locales: built-in chrome locale packs (no dependencies)
  *   dist-lib/pixiformui-drafts.js      pixiformui/drafts: encrypted save-and-resume drafts (imports the core)
  *   dist-lib/pixiformui-react.js       pixiformui/react: React component & usePixiForm hook (react peer, imports core + ssr)
+ *   dist-lib/pixiformui-signature.js   pixiformui/signature: canvas signature pad control (imports the core)
  *   dist-lib/pixiformui-exam.js        pixiformui/exam: timed exams, one question per screen; imports the core from 'pixiformui'
  */
 export default defineConfig(({ mode }) => {
@@ -23,12 +24,13 @@ export default defineConfig(({ mode }) => {
   const locales = mode === 'locales';
   const drafts = mode === 'drafts';
   const react = mode === 'react';
+  const signature = mode === 'signature';
   const exam = mode === 'exam';
-  // pixiformui/file, pixiformui/exam and pixiformui/react share the app's copy of the core (one Control class, one renderer).
+  // pixiformui/file, pixiformui/exam, pixiformui/react and pixiformui/signature share the app's copy of the core (one Control class, one renderer).
   const isCore = (id: string) => id === '../index' || id === './index' || /[\\/]src[\\/]lib[\\/]index(\.ts)?$/.test(id);
   const isSsr = (id: string) => id === './ssr' || /[\\/]src[\\/]lib[\\/]ssr(\.ts)?$/.test(id);
   const externalPlugin =
-    file || exam || react
+    file || exam || react || signature
       ? [
           {
             name: 'pixiformui-core-external',
@@ -55,9 +57,9 @@ export default defineConfig(({ mode }) => {
       minify: 'terser',
       terserOptions: standalone ? { compress: { passes: 2, ecma: 2022 } } : { compress: false, mangle: false, format: { comments: /@__PURE__|#__PURE__/ } },
       lib: {
-        entry: resolve(__dirname, exam ? 'src/lib/exam/index.ts' : react ? 'src/lib/react.ts' : locales ? 'src/lib/locales/index.ts' : drafts ? 'src/lib/drafts.ts' : translate ? 'src/lib/translate.ts' : file ? 'src/lib/file/index.ts' : ssr ? 'src/lib/ssr.ts' : standaloneFile ? 'src/lib/standalone-file.ts' : standalone ? 'src/lib/standalone.ts' : 'src/lib/index.ts'),
+        entry: resolve(__dirname, exam ? 'src/lib/exam/index.ts' : signature ? 'src/lib/signature.ts' : react ? 'src/lib/react.ts' : locales ? 'src/lib/locales/index.ts' : drafts ? 'src/lib/drafts.ts' : translate ? 'src/lib/translate.ts' : file ? 'src/lib/file/index.ts' : ssr ? 'src/lib/ssr.ts' : standaloneFile ? 'src/lib/standalone-file.ts' : standalone ? 'src/lib/standalone.ts' : 'src/lib/index.ts'),
         formats: ['es'],
-        fileName: () => (exam ? 'pixiformui-exam.js' : react ? 'pixiformui-react.js' : locales ? 'pixiformui-locales.js' : drafts ? 'pixiformui-drafts.js' : translate ? 'pixiformui-translate.js' : file ? 'pixiformui-file.js' : ssr ? 'pixiformui-ssr.js' : standaloneFile ? 'pixiformui-file.standalone.js' : standalone ? 'pixiformui.standalone.js' : 'pixiformui.js'),
+        fileName: () => (exam ? 'pixiformui-exam.js' : signature ? 'pixiformui-signature.js' : react ? 'pixiformui-react.js' : locales ? 'pixiformui-locales.js' : drafts ? 'pixiformui-drafts.js' : translate ? 'pixiformui-translate.js' : file ? 'pixiformui-file.js' : ssr ? 'pixiformui-ssr.js' : standaloneFile ? 'pixiformui-file.standalone.js' : standalone ? 'pixiformui.standalone.js' : 'pixiformui.js'),
       },
       rollupOptions: {
         output: {

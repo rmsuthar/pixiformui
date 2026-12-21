@@ -49,7 +49,7 @@ openEnvelope(envelope, keysByKid, context)  loadKey(pem)  loadKeyRing(opts)     
 // Declarative config (§23): describe a form as data instead of writing canvas code
 mountPixiForm(host, config: PixiFormConfig) → Promise<PixiFormHandle>   // PixiFormHandle: values() get() on() submit() setVisible() destroy(); handle.form.setValues()
 config.fields: FieldConfig[]   config.theme: ThemeInput   // preset name, palette, or full Theme
-registerFieldType(type, create)                         // add a field type usable in plain configs (§32 does this for 'file')
+registerFieldType(type, create)                         // add a field type usable in plain configs (§32 does this for 'file', §5.14 for 'signature')
 PixiFormElement (the <pixi-form> element)  definePixiFormElement(tag?)  // 'pixiformui/standalone' registers it on import
 el.config: PixiFormElementConfig   el.handle: PixiFormHandle | null   pixiform-submit detail: PixiFormSubmitDetail
 ```
@@ -235,6 +235,16 @@ sealDraftSnapshot(handle, encryptionKey, field?) → Promise<string>
 PixiForm(__0) → unknown
 usePixiForm(config, options?) → UsePixiFormResult
 // types: PixiFormEventProps, PixiFormProps, UsePixiFormOptions, UsePixiFormResult
+```
+
+#### `pixiformui/signature` (4 exports, 4 types)
+
+```ts
+new SignaturePad(ui, opts)
+parseSignatureValue(value) → { strokes: SignaturePoint[][]; width?: number; height?: number; } | null
+signatureField(opts) → FieldConfig
+strokesToSvg(strokes, width, height, options?) → string
+// types: SignatureFormat, SignaturePadOptions, SignaturePoint, SignatureStroke
 ```
 
 #### `pixiformui/exam` (1 exports, 5 types)

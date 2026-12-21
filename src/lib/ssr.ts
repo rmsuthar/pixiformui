@@ -117,6 +117,8 @@ function field(f: SkeletonField, values: Map<string, ConditionField>): string {
       const rows = Math.max(2, Math.min(8, Math.round(Number(f.rows) || 3)));
       return `<div class="pf-skel-field">${label(f)}<span class="pf-skel-box pf-skel-rows${rows}"></span></div>`;
     }
+    case 'signature':
+      return `<div class="pf-skel-field">${label(f)}<span class="pf-skel-box pf-skel-rows4"></span></div>`;
     case 'slider':
       return `<div class="pf-skel-field">${label(f)}<span class="pf-skel-track"></span></div>`;
     case 'humancheck':

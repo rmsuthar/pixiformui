@@ -329,3 +329,40 @@ Behaviour:
 
 Members: `countryField` (a `Select`), `numberField` (a `TextInput`), `getParts()`. Exported data:
 `PHONE_COUNTRIES`, `PHONE_RULES`, `formatNational()`, `flagEmoji()`, `phoneNumberError()`, `validatePhone()`.
+
+### 5.14 `SignaturePad` (handwritten canvas signature, `pixiformui/signature`)
+
+Separate subpath export so forms without signatures don't load it. Importing `pixiformui/signature` registers the
+`'signature'` field type for declarative configs and `<pixi-form>`:
+
+```ts
+import { mountPixiForm } from 'pixiformui';
+import { signatureField } from 'pixiformui/signature';
+
+await mountPixiForm(host, {
+  fields: [
+    { type: 'text', name: 'name', label: 'Full name', required: true },
+    signatureField({ name: 'signature', label: 'Signature', required: true, format: 'svg' }),
+  ],
+  onSubmit: async (values) => ({ ok: true }),
+});
+```
+
+| Option | Default | Notes |
+| --- | --- | --- |
+| `height` | `140` | Signature box height in CSS pixels (minimum `88`). |
+| `penWidth` | `2.2` | Ink stroke thickness in CSS pixels. |
+| `penColor` | theme text | 24-bit RGB hex (`0x111827`). Adapts to light/dark themes when omitted. |
+| `format` | `'svg'` | Value returned by `getValue()` and `form.serialize()`: `'svg'`, `'png'` (data URL), or `'json'` (vector strokes). |
+| `placeholder` | `'Sign here'` | Hint text shown while empty. |
+| `backgroundColor` | transparent | CSS background used by `toDataURL()` and `format: 'png'`. |
+| `value` | `''` | Initial SVG or JSON signature. |
+
+Behaviour:
+
+- **Smooth curves & touch lock:** draws quadratic Bézier ink strokes and captures active pointer drags so touch
+  signing on phones does not scroll the page.
+- **Undo & Clear:** built-in `Undo` (`Ctrl/⌘+Z`) and `Clear` (`Backspace`/`Delete`) actions inside the box, with
+  screen-reader announcements.
+- **Members:** `undo()`, `clear()`, `getStrokes()`, `setStrokes()`, `toSvg()`, `toJSON()`, `toDataURL(type?, quality?)`,
+  and standalone helpers `strokesToSvg()`, `parseSignatureValue()`, `signatureField()`.

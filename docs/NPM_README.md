@@ -26,6 +26,8 @@ wipeable memory, not in the page DOM. Browser extensions, session-replay scripts
 npm install pixiformui    # or: pnpm add · yarn add · bun add pixiformui
 ```
 
+ES modules only: use `import … from 'pixiformui'` (there is no CommonJS `require()` build).
+
 ## Quick start
 
 ```ts

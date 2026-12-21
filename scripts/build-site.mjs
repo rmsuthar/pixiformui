@@ -113,7 +113,11 @@ const CHAPTER_DESCRIPTIONS = {
   "conditional-and-hidden-fields": "Show and hide PixiFormUI fields and groups with showIf rules (skipped by validation and submission while hidden), setVisible(), and hidden fields that submit a value without showing it.",
   "server-side-rendering-nextjs-remix-astro": "Use PixiFormUI with server-side rendering in Next.js, Remix or Astro: an SSR-safe import, mounting in the browser, and a server-rendered placeholder that prevents layout shift.",
   "autofill-and-passkeys": "Opt-in browser autofill and password managers for PixiFormUI fields, plus passkey (WebAuthn) sign-up and sign-in with server verification.",
-  "events-and-loading": "PixiFormUI events: load lifecycle, change, dirty, validate and cancelable beforesubmit, plus lazy loading with a placeholder state."
+  "events-and-loading": "PixiFormUI events: load lifecycle, change, dirty, validate and cancelable beforesubmit, plus lazy loading with a placeholder state.",
+  "encrypted-file-uploads": "Encrypted file uploads with PixiFormUI: files sealed in the browser (PFF1), uploaded separately, and decrypted on your server.",
+  "forms-in-the-visitors-language": "Show PixiFormUI forms in the visitor's language: collect the config's texts, translate them through an endpoint, and fall back to the original on failure.",
+  "multi-step-forms": "Multi-step PixiFormUI forms: split fields into steps with Next and Back, per-step validation, and a progress indicator.",
+  "exams-and-quizzes": "Timed exams and quizzes with PixiFormUI: one question per screen, a countdown, mark-for-review, shuffling, and server-side scoring."
 };
 /** @type {{ url: string, title: string, nav: string, description: string, html: string, toc: {id:string,text:string}[], kind: 'article'|'index'|'legal', src?: string, parts?: {name:string,url:string}[], prev?: any, next?: any, crumbs: {name:string,url:string}[] }[]} */
 const pages = [];

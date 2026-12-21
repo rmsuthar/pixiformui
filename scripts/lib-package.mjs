@@ -33,10 +33,14 @@ const pkg = {
     './exam': { types: './types/src/lib/exam/index.d.ts', import: './pixiformui-exam.js' },
     './translate': { types: './types/src/lib/translate.d.ts', import: './pixiformui-translate.js' },
     './file/standalone': { types: './types/src/lib/standalone-file.d.ts', import: './pixiformui-file.standalone.js' },
+    './skills/*': './skills/*',
     './package.json': './package.json',
   },
   files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'skills', 'README.md', 'LICENSE'],
-  sideEffects: ['./pixiformui.standalone.js', './pixiformui.js', './pixiformui-file.js', './pixiformui-file.standalone.js'],
+  // Only bundles that act on import: standalone (registers <pixi-form>), file (registers the
+  // 'file' field type) and file/standalone (both). The main entry only defines classes, so
+  // leaving it out lets bundlers tree-shake `pixiformui`.
+  sideEffects: ['./pixiformui.standalone.js', './pixiformui-file.js', './pixiformui-file.standalone.js'],
   engines: { node: '>=18' },
   publishConfig: { access: 'public' },
 };

@@ -12,6 +12,8 @@ and injected scripts can't read them with `querySelector`.
 npm install pixiformui    # or: pnpm add · yarn add · bun add pixiformui
 ```
 
+ES modules only: use `import … from 'pixiformui'` (there is no CommonJS `require()` build).
+
 Docs, live demo and downloads: **https://pixiformui.lets.gen.in** · Source: **https://github.com/rmsuthar/pixiformui** · MIT licence
 
 - Controls: `TextInput`, `TextArea`, `PasswordInput`, `OtpInput`, `DatePicker` (calendar, optional time), `PhoneInput` (country code, E.164), `Checkbox`, `Switch`, `RadioGroup`, `Select`, `Slider`, `HumanCheck` (slide-to-the-mark), `Button`, each with an optional ⓘ `info` tooltip
@@ -61,7 +63,7 @@ npm run test:pfe # cross-language encryption conformance (Node, Python, Go, C#, 
 ## Use it in your app (HTML, React, Angular, …)
 
 ```bash
-npm run build:lib    # dist-lib/: pixiformui.js (ESM), pixiformui.standalone.js (minified, ≈50 KB gzip), types
+npm run build:lib    # dist-lib/: pixiformui.js (ESM), pixiformui.standalone.js (minified, ≈74 KB gzip), types
 ```
 
 ```html

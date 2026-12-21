@@ -1,9 +1,9 @@
 # PixiForm Developer Guide
 
-PixiForm is a library of secure, fully themeable form controls rendered with a small built-in **Canvas 2D** engine (no dependencies, no WebGL), plus a hardened
+PixiFormUI is a library of secure, fully themeable form controls rendered with a small built-in **Canvas 2D** engine (no dependencies, no WebGL), plus a hardened
 reference server. This guide covers everything you need to build, style, extend, test and ship forms with it.
 
-> **Audience:** front-end and full-stack developers using PixiForm in an application or extending the library.
+> **Audience:** front-end and full-stack developers using PixiFormUI in an application or extending the library.
 > You should know TypeScript. You don't need canvas experience for everyday use; Chapter 12 introduces the bits
 > you need for custom controls.
 
@@ -11,7 +11,7 @@ reference server. This guide covers everything you need to build, style, extend,
 
 ## Contents
 
-1. [What PixiForm is (and when to use it)](#1-what-pixiform-is-and-when-to-use-it)
+1. [What PixiFormUI is (and when to use it)](#1-what-pixiform-is-and-when-to-use-it)
 2. [Getting started](#2-getting-started)
 3. [Architecture and core concepts](#3-architecture-and-core-concepts)
 4. [Tutorial: build a sign-in form](#4-tutorial-build-a-sign-in-form)
@@ -22,7 +22,7 @@ reference server. This guide covers everything you need to build, style, extend,
 9. [Styling and theming](#9-styling-and-theming)
 10. [Layout](#10-layout)
 11. [Widgets](#11-widgets)
-12. [Extending PixiForm](#12-extending-pixiform)
+12. [Extending PixiFormUI](#12-extending-pixiform)
 13. [Shared rules](#13-shared-rules)
 14. [The server](#14-the-server)
 15. [Encrypted password fields (PFE1)](#15-encrypted-password-fields-pfe1)
@@ -33,7 +33,7 @@ reference server. This guide covers everything you need to build, style, extend,
 20. [Deployment checklist](#20-deployment-checklist)
 21. [Troubleshooting and FAQ](#21-troubleshooting-and-faq)
 22. [API quick reference](#22-api-quick-reference)
-23. [Using PixiForm in existing apps (HTML, React, Angular, …)](#23-using-pixiform-in-existing-apps-html-react-angular-)
+23. [Using PixiFormUI in existing apps (HTML, React, Angular, …)](#23-using-pixiform-in-existing-apps-html-react-angular-)
 24. [Analytics](#24-analytics)
 25. [Serialization, AJAX and MCP](#25-serialization-ajax-and-mcp)
 26. [Events and loading](#26-events-and-loading)
@@ -51,7 +51,7 @@ reference server. This guide covers everything you need to build, style, extend,
 
 ## 1. What PixiForm is (and when to use it)
 
-PixiForm draws every control (text fields, checkboxes, dropdowns, buttons) on a `<canvas>`, the way a Flutter
+PixiFormUI draws every control (text fields, checkboxes, dropdowns, buttons) on a `<canvas>`, the way a Flutter
 web app does. Field values live in JavaScript memory you control, **never in the page DOM**.
 
 Reach for it when:
@@ -1144,7 +1144,7 @@ export class SearchInput extends TextInput {
 
 ## 10. Layout
 
-PixiForm layouts are deliberately small and Flutter-like. Anything with `layout(width)` and `layoutHeight` can
+PixiFormUI layouts are deliberately small and Flutter-like. Anything with `layout(width)` and `layoutHeight` can
 take part (`Layoutable`).
 
 ### `Column(items, gap = 16, padding = insets(0))`
@@ -1577,11 +1577,11 @@ Never store the argument of `use()`, never log it, and never put a `Secret` into
 ### 16.3 Honest limits
 
 - **Immutable strings.** Anything that creates a JS string (`use()`, the visibility toggle, `getValue()` on normal
-  text fields) leaves a copy that only the garbage collector frees. PixiForm minimises that; it can't eliminate it.
+  text fields) leaves a copy that only the garbage collector frees. PixiFormUI minimises that; it can't eliminate it.
 - **Client checks are speed bumps.** Bot guard and the client rate limit can be bypassed by a determined attacker.
   The server is the authority. Add a CAPTCHA/Turnstile on high-value routes.
 - **XSS is still fatal.** Script running in your origin can read memory and patch functions. Keep the CSP strict
-  and keep third-party scripts off pages that use PixiForm.
+  and keep third-party scripts off pages that use PixiFormUI.
 - **Password managers.** The proxy disables autofill heuristics, so managers can't auto-fill. Pasting is allowed.
 - **Screen readers** can't browse canvas content like a DOM (see [§18](#18-accessibility)).
 
@@ -1591,7 +1591,7 @@ Never store the argument of `use()`, never log it, and never put a `Secret` into
 
 ### 17.1 Built-in behaviour
 
-| Concern | How PixiForm handles it |
+| Concern | How PixiFormUI handles it |
 | --- | --- |
 | Scroll versus tap | Controls act on **tap**. A swipe that starts on a field scrolls instead of focusing it, so the keyboard doesn't pop up mid-scroll. |
 | On-screen keyboard | `FormUI` sizes the host to `visualViewport` (`fitVisualViewport: true`), and `ScrollView` keeps the focused field visible above the keyboard. |
@@ -1633,7 +1633,7 @@ DevTools → device toolbar → choose a phone. Touch emulation sets `(pointer: 
 
 ## 18. Accessibility
 
-PixiForm exposes the form to assistive technology in two layers, and neither one ever contains a field value:
+PixiFormUI exposes the form to assistive technology in two layers, and neither one ever contains a field value:
 
 1. **The accessibility outline**: a hidden DOM copy of the form's structure (`role="form"` named after the title).
    It holds headings and paragraphs, labelled groups (`role="group"`, like `<fieldset>`/`<legend>`), and one
@@ -1656,7 +1656,7 @@ PixiForm exposes the form to assistive technology in two layers, and neither one
 
 ### 18.1 System settings (followed automatically)
 
-| OS / browser setting | What PixiForm does |
+| OS / browser setting | What PixiFormUI does |
 | --- | --- |
 | Windows High Contrast (`forced-colors: active`) | Repaints the canvas with the user's **actual system colours** (Canvas, CanvasText, Highlight, GrayText…), with thicker borders and focus rings. The browser can't recolour canvas pixels itself. |
 | More contrast (`prefers-contrast: more`) | Darker borders, secondary text and placeholders, 2 px borders, stronger focus ring. |
@@ -1801,7 +1801,7 @@ request.postData() // contains "pfe1." and not the plaintext
 | Two canvases appear in React dev mode | You mounted without the cancellation guard. Use the provided `PixiForm.tsx` wrapper. |
 | Angular app becomes slow when a form is visible | The form was mounted inside the Angular zone. Use the provided component (it uses `runOutsideAngular`). |
 
-**Can I use PixiForm without the bundled server?** Yes. The library is front-end only. Implement the session,
+**Can I use PixiFormUI without the bundled server?** Yes. The library is front-end only. Implement the session,
 CSRF and challenge endpoints in your back end and use a decryptor from `server/decrypt/`.
 
 **Can I use React/Vue/Svelte?** Yes. The simplest way is `mountPixiForm()` ([§23](#23-using-pixiform-in-existing-apps-html-react-angular-)).
@@ -1883,13 +1883,20 @@ SecureBuffer  sanitizeInput(text, opts)  Formatters.*  RateLimiter  BotGuard
 secureSubmit(url, body, { csrfToken?, allowedOrigins?, timeoutMs? })  readCsrfToken()
 sealSecret(secret, key, field)  sealBytes(bytes, key, field)                      // PFE1 browser
 openEnvelope(envelope, keysByKid, context)  loadKey(pem)  loadKeyRing(opts)       // PFE1 Node
+
+// Declarative config (§23): describe a form as data instead of writing canvas code
+mountPixiForm(host, config: PixiFormConfig) → Promise<PixiFormHandle>   // PixiFormHandle: values() get() on() submit() setVisible() destroy(); handle.form.setValues()
+config.fields: FieldConfig[]   config.theme: ThemeInput   // preset name, palette, or full Theme
+registerFieldType(type, create)                         // add a field type usable in plain configs (§32 does this for 'file')
+PixiFormElement (the <pixi-form> element)  definePixiFormElement(tag?)  // 'pixiformui/standalone' registers it on import
+el.config: PixiFormElementConfig   el.handle: PixiFormHandle | null   pixiform-submit detail: PixiFormSubmitDetail
 ```
 
 ---
 
 ## 23. Using PixiForm in existing apps (HTML, React, Angular, …)
 
-You don't need to write canvas code to embed a form. Describe the fields as data and PixiForm builds the controls,
+You don't need to write canvas code to embed a form. Describe the fields as data and PixiFormUI builds the controls,
 layout, validation and submit handling.
 
 | You have | Use | Example |
@@ -1909,9 +1916,17 @@ npm install pixiformui    # or: pnpm add pixiformui · yarn add pixiformui · bu
 ```
 
 ```ts
-import { mountPixiForm } from 'pixiformui';            // ES module + TypeScript types
+import { mountPixiForm } from 'pixiformui';            // ES module + TypeScript types (ESM only; no CommonJS build)
 import 'pixiformui/standalone';                         // or: registers <pixi-form> as a side effect
 ```
+
+The types for this surface are exported too: the config is a `PixiFormConfig`, each entry in
+`fields` is a `FieldConfig`, `theme` accepts a `ThemeInput`, and `mountPixiForm()` resolves to a
+`PixiFormHandle`. The `<pixi-form>` element class is `PixiFormElement` (register it yourself with
+`definePixiFormElement()` instead of importing the standalone bundle); its `config` property takes a
+`PixiFormElementConfig`, and a submit without `onSubmit`/`action` arrives as a `pixiform-submit`
+event whose detail is a `PixiFormSubmitDetail`. Add-on packages register new field types with
+`registerFieldType()` (§32 uses it for `file`).
 
 Without a build step, load the standalone bundle from a CDN, or better, download it and serve it from your own
 origin so a strict `script-src 'self'` policy keeps working. Pin the version and add the integrity hash shown on the
@@ -1931,6 +1946,9 @@ origin so a strict `script-src 'self'` policy keeps working. Pin the version and
 To build it yourself from the repository: `npm run build:lib` writes the same package to `dist-lib/`.
 
 ### 23.2 The config object
+
+The object below is a `PixiFormConfig`; `mountPixiForm()` returns a `Promise<PixiFormHandle>`, and
+every entry in `fields` is a `FieldConfig`.
 
 ```ts
 import { mountPixiForm } from 'pixiformui';
@@ -2268,7 +2286,7 @@ await mountPixiForm(host, {
 });
 ```
 
-On submit, PixiForm validates, serializes with password fields encrypted, and POSTs JSON via `secureSubmit`, which
+On submit, PixiFormUI validates, serializes with password fields encrypted, and POSTs JSON via `secureSubmit`, which
 enforces same origin, sends the CSRF header, and refuses redirects. After a 403 it fetches the session once and
 retries. The server replies `{ ok, message?, fieldErrors?, challenge? }`:
 

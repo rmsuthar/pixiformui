@@ -5,7 +5,7 @@ import { Icons } from './core/icons';
 import type { Secret } from './security/Secret';
 import type { Theme } from './theme';
 
-const style = (t: Theme, size: number, fill: number, weight: string = t.fontWeight, wrap = 0) => ({
+const style = (t: Theme, size: number, fill: number, weight: string = t.fontWeight, wrap = 0, rtl = false) => ({
   fontFamily: t.fontFamily.join(','),
   fontSize: size,
   fontWeight: weight as Theme['fontWeight'],
@@ -13,6 +13,7 @@ const style = (t: Theme, size: number, fill: number, weight: string = t.fontWeig
   lineHeight: Math.ceil(size * t.lineHeight),
   wordWrap: wrap > 0,
   wordWrapWidth: wrap,
+  ...(rtl ? { align: 'right' as const, direction: 'rtl' as const } : {}),
 });
 
 /** Static text block (headings, paragraphs). Content is rendered as plain text, never HTML. */
@@ -47,14 +48,15 @@ export class Label extends Container {
     this.width_ = width;
     const t = this.ui.theme;
     const c = t.colors;
+    const rtl = this.ui.rtl;
     const s =
       this.variant === 'title'
-        ? style(t, t.titleFontSize, c.text, '700', width)
+        ? style(t, t.titleFontSize, c.text, '700', width, rtl)
         : this.variant === 'subtitle'
-          ? style(t, t.fontSize, c.textMuted, t.fontWeight, width)
+          ? style(t, t.fontSize, c.textMuted, t.fontWeight, width, rtl)
           : this.variant === 'caption'
-            ? style(t, t.helperFontSize, c.textMuted, t.fontWeight, width)
-            : style(t, t.fontSize, c.text, t.fontWeight, width);
+            ? style(t, t.helperFontSize, c.textMuted, t.fontWeight, width, rtl)
+            : style(t, t.fontSize, c.text, t.fontWeight, width, rtl);
     this.txt.style = s;
     this.txt.text = this.value;
     this.emit('resize', this);

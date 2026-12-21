@@ -91,6 +91,7 @@ export class Row extends Container implements Layoutable {
     private readonly items: Layoutable[],
     readonly gap = 16,
     readonly breakpoint = 480,
+    private readonly rtl?: boolean | (() => boolean),
   ) {
     super();
     for (const it of items) {
@@ -124,10 +125,11 @@ export class Row extends Container implements Layoutable {
     } else {
       const n = Math.max(1, shown.length);
       const w = (width - this.gap * (n - 1)) / n;
+      const rev = typeof this.rtl === 'function' ? this.rtl() : !!this.rtl;
       let h = 0;
       shown.forEach((it, i) => {
         it.layout?.(w);
-        it.position.set(i * (w + this.gap), 0);
+        it.position.set((rev ? n - 1 - i : i) * (w + this.gap), 0);
         h = Math.max(h, heightOf(it));
       });
       this.height_ = h;

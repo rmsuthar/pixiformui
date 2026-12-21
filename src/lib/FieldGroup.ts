@@ -299,6 +299,8 @@ export class FieldGroup extends Control<null> {
     const reserve = chevronW + (badgeW ? badgeW + 8 : 0);
     const textW = Math.max(60, inner - reserve - this.infoIconSpace());
 
+    const rtl = this.ui.rtl;
+    const textStyleExtra = rtl ? { align: 'right' as const, direction: 'rtl' as const } : {};
     this.titleText.style = {
       fontFamily: t.fontFamily.join(','),
       fontSize: t.fontSize + 1,
@@ -307,6 +309,7 @@ export class FieldGroup extends Control<null> {
       lineHeight: Math.ceil((t.fontSize + 1) * t.lineHeight),
       wordWrap: true,
       wordWrapWidth: textW,
+      ...textStyleExtra,
     };
     this.titleText.text = this._title;
     this.descText.style = {
@@ -316,22 +319,30 @@ export class FieldGroup extends Control<null> {
       lineHeight: Math.ceil(t.helperFontSize * t.lineHeight),
       wordWrap: true,
       wordWrapWidth: textW + this.infoIconSpace(),
+      ...textStyleExtra,
     };
     this.descText.text = this._description;
     this.descText.visible = !!this._description;
 
     const hh = this.headerHeightPx();
     this.header.position.set(p.x, p.y);
-    this.titleText.position.set(0, 0);
     const titleLine = Math.ceil((t.fontSize + 1) * t.lineHeight);
-    this.descText.position.set(0, Math.ceil(this.titleText.height) + 2);
-    this.placeInfo(this.header, Math.ceil(Math.min(this.titleText.width, textW)) + 8, titleLine / 2);
+    const titleDrawnW = Math.ceil(Math.min(this.titleText.width, textW));
+    if (rtl) {
+      this.titleText.position.set(reserve + this.infoIconSpace(), 0);
+      this.descText.position.set(reserve, Math.ceil(this.titleText.height) + 2);
+      this.placeInfo(this.header, Math.max(reserve, inner - titleDrawnW - 22), titleLine / 2);
+    } else {
+      this.titleText.position.set(0, 0);
+      this.descText.position.set(0, Math.ceil(this.titleText.height) + 2);
+      this.placeInfo(this.header, titleDrawnW + 8, titleLine / 2);
+    }
 
     this.badge.clear();
     this.badge.visible = !!errors;
     if (errors) {
       const bh = Math.ceil(t.helperFontSize * t.lineHeight) + 4;
-      const bx = inner - chevronW - badgeW;
+      const bx = rtl ? chevronW : inner - chevronW - badgeW;
       const by = Math.round((titleLine - bh) / 2);
       this.badge.position.set(bx, by);
       this.badge.roundRect(0, 0, badgeW, bh, bh / 2).fill({ color: c.error, alpha: 0.12 });
@@ -341,7 +352,7 @@ export class FieldGroup extends Control<null> {
     this.chevron.clear();
     if (this.collapsible) {
       const color = this._hovered ? c.text : c.textMuted;
-      Icons.chevron(this.chevron, inner - 12, titleLine / 2, 22, color, this._expanded);
+      Icons.chevron(this.chevron, rtl ? 12 : inner - 12, titleLine / 2, 22, color, this._expanded);
     }
     this.header.hitArea = this.collapsible ? new Rectangle(-p.x, -p.y, w, hh + p.y * 2) : null;
 

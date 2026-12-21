@@ -168,6 +168,7 @@ export class RadioGroup<T extends string = string> extends Control<T | null> {
     const s = t.checkboxSize;
     const rowH = Math.max(s, Math.ceil(t.fontSize * t.lineHeight));
     const gapY = 10;
+    const rtl = this.ui.rtl;
     const gapX = 24;
     let x = 0;
     let y = 0;
@@ -182,11 +183,11 @@ export class RadioGroup<T extends string = string> extends Control<T | null> {
           x = 0;
           y += rowH + gapY;
         }
-        it.x = x;
+        it.x = rtl ? Math.max(0, this._width - x - it.w) : x;
         it.y = y;
         x += it.w + gapX;
       } else {
-        it.x = 0;
+        it.x = rtl ? Math.max(0, this._width - it.w) : 0;
         it.y = y;
         y += rowH + gapY;
       }
@@ -199,6 +200,7 @@ export class RadioGroup<T extends string = string> extends Control<T | null> {
     const t = this.theme;
     const c = t.colors;
     const s = t.checkboxSize;
+    const rtl = this.ui.rtl;
     const rowH = Math.max(s, Math.ceil(t.fontSize * t.lineHeight));
     this.focusRing.clear();
     this.items.forEach((it, i) => {
@@ -208,19 +210,20 @@ export class RadioGroup<T extends string = string> extends Control<T | null> {
       it.root.position.set(it.x, it.y);
       it.root.hitArea = new Rectangle(-4, -4, it.w + 8, rowH + 8);
       const cy = rowH / 2;
+      const rx = rtl ? it.w - s : 0;
       const accent = this._error ? c.error : c.primary;
       const border = disabled ? c.border : selected ? accent : this.hoverIndex === i ? c.borderHover : this._error ? c.error : c.border;
       it.ring
         .clear()
-        .circle(s / 2, cy, s / 2 - 1)
+        .circle(rx + s / 2, cy, s / 2 - 1)
         .fill(disabled ? c.surfaceDisabled : c.surface)
         .stroke({ width: selected ? 2 : t.borderWidth, color: border });
-      if (it.dot > 0.01) it.ring.circle(s / 2, cy, (s / 2 - 5) * it.dot).fill(disabled ? c.textDisabled : accent);
-      it.text.position.set(s + 10, (rowH - it.text.height) / 2);
+      if (it.dot > 0.01) it.ring.circle(rx + s / 2, cy, (s / 2 - 5) * it.dot).fill(disabled ? c.textDisabled : accent);
+      it.text.position.set(rtl ? 0 : s + 10, (rowH - it.text.height) / 2);
       if (i === this.active && this._focused && this._focusVisible) {
         const o2 = t.focusRingOffset + t.focusRingWidth / 2;
         this.focusRing
-          .circle(it.x + s / 2, it.y + cy, s / 2 + o2)
+          .circle(it.x + rx + s / 2, it.y + cy, s / 2 + o2)
           .stroke({ width: t.focusRingWidth, color: this._error ? c.error : c.focusRing, alpha: 0.85 });
       }
     });

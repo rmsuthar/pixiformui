@@ -510,6 +510,7 @@ export interface TextStyleOptions {
   wordWrapWidth?: number;
   breakWords?: boolean;
   align?: 'left' | 'center' | 'right';
+  direction?: 'ltr' | 'rtl';
 }
 
 const GENERIC = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui']);
@@ -640,7 +641,20 @@ export class Text extends Container {
     ctx.textBaseline = 'middle';
     const x0 = -width * this.anchor.x;
     const y0 = -h * this.anchor.y;
-    lines.forEach((line, i) => ctx.fillText(line, x0, y0 + i * lineHeight + lineHeight / 2));
+    if (s.direction) ctx.direction = s.direction;
+    if (s.align === 'right') {
+      ctx.textAlign = 'right';
+      const xR = (s.wordWrap && s.wordWrapWidth ? s.wordWrapWidth : width) * (1 - this.anchor.x);
+      lines.forEach((line, i) => ctx.fillText(line, xR, y0 + i * lineHeight + lineHeight / 2));
+    } else if (s.align === 'center') {
+      ctx.textAlign = 'center';
+      const xC = ((s.wordWrap && s.wordWrapWidth ? s.wordWrapWidth : width) / 2) - width * this.anchor.x;
+      lines.forEach((line, i) => ctx.fillText(line, xC, y0 + i * lineHeight + lineHeight / 2));
+    } else {
+      lines.forEach((line, i) => ctx.fillText(line, x0, y0 + i * lineHeight + lineHeight / 2));
+    }
+    if (s.align) ctx.textAlign = 'left';
+    if (s.direction) ctx.direction = 'inherit';
   }
 }
 

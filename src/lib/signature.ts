@@ -528,6 +528,7 @@ export class SignaturePad extends Control<string> {
       .fill(this._enabled ? c.surface : c.surfaceDisabled)
       .stroke({ width: bw, color: borderColor, alignment: 1 });
 
+    const rtl = this.ui.rtl;
     const baseY = h - 28;
     const x0 = 16;
     const x1 = Math.max(x0 + 20, w - 16);
@@ -538,18 +539,22 @@ export class SignaturePad extends Control<string> {
       .stroke({ width: 1, color: c.border, alpha: 0.7 });
 
     // Small "×" baseline anchor mark
+    const mx = rtl ? x1 - 7 : x0;
     this.guide
-      .moveTo(x0, baseY - 12)
-      .lineTo(x0 + 7, baseY - 5)
-      .moveTo(x0 + 7, baseY - 12)
-      .lineTo(x0, baseY - 5)
+      .moveTo(mx, baseY - 12)
+      .lineTo(mx + 7, baseY - 5)
+      .moveTo(mx + 7, baseY - 12)
+      .lineTo(mx, baseY - 5)
       .stroke({ width: 1.3, color: c.textMuted, alpha: 0.75, cap: 'round' });
 
     const empty = this.isEmpty();
     this.placeholderText.visible = empty;
     this.placeholderText.text = this.placeholder;
     this.placeholderText.style = this.textStyle('helper', c.textMuted);
-    this.placeholderText.position.set(x0 + 14, Math.round(baseY - this.placeholderText.height - 2));
+    this.placeholderText.position.set(
+      rtl ? Math.max(x0, x1 - 14 - this.placeholderText.width) : x0 + 14,
+      Math.round(baseY - this.placeholderText.height - 2),
+    );
 
     const showActions = !empty && this._enabled;
     this.undoBtn.visible = showActions && this.strokes.length > 0;
@@ -559,9 +564,14 @@ export class SignaturePad extends Control<string> {
       this.undoText.style = this.textStyle('helper', c.textMuted);
       const padX = 12;
       const topY = 8;
-      this.clearBtn.position.set(Math.round(w - padX - this.clearText.width), topY);
+      if (rtl) {
+        this.clearBtn.position.set(padX, topY);
+        this.undoBtn.position.set(Math.round(padX + this.clearText.width + 14), topY);
+      } else {
+        this.clearBtn.position.set(Math.round(w - padX - this.clearText.width), topY);
+        this.undoBtn.position.set(Math.round(this.clearBtn.x - 14 - this.undoText.width), topY);
+      }
       this.clearBtn.hitArea = new Rectangle(-6, -4, this.clearText.width + 12, this.clearText.height + 8);
-      this.undoBtn.position.set(Math.round(this.clearBtn.x - 14 - this.undoText.width), topY);
       this.undoBtn.hitArea = new Rectangle(-6, -4, this.undoText.width + 12, this.undoText.height + 8);
     }
 

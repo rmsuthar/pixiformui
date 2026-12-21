@@ -23,6 +23,8 @@ export interface FormUIOptions {
   a11y?: A11yOptions;
   /** Highest canvas pixel density after a zoom change (default 3, so zoomed text stays sharp). */
   maxPixelRatio?: number;
+  /** Layout and text direction ('auto' detects from the host / document `dir`). Default 'auto'. */
+  dir?: 'ltr' | 'rtl' | 'auto';
 }
 
 /**
@@ -48,6 +50,8 @@ export class FormUI extends Container {
   private readonly unwatchPrefs: () => void;
   private dprQuery: MediaQueryList | null = null;
   private readonly maxPixelRatio: number;
+  private _dirMode: 'ltr' | 'rtl' | 'auto';
+  private _rtl: boolean;
   private readonly startGuard: HTMLElement;
   private readonly endGuard: HTMLElement;
   /** Hidden DOM outline for screen readers (null when `a11y.outline` is false). */
@@ -65,6 +69,8 @@ export class FormUI extends Container {
     this.baseTheme = createTheme(opts.theme ?? lightTheme, opts.themeOverrides);
     this._theme = adaptTheme(this.baseTheme, this.prefs);
     this.host = opts.host ?? app.canvas.parentElement ?? document.body;
+    this._dirMode = opts.dir ?? 'auto';
+    this._rtl = this.resolveRtl(this._dirMode);
     this.addChild(this.content, this.overlay);
     this.overlay.label = 'pixiform-overlay';
     this.tooltip = new Tooltip(this);
@@ -113,6 +119,7 @@ export class FormUI extends Container {
     };
 
     this.outline = this.a11yOpts.outline === false ? null : new A11yTree(this, this.host, () => this.formLabel());
+    this.outline?.root.setAttribute('dir', this.dir);
     this.unwatchPrefs = watchPrefs(this.applyPrefs);
     this.watchZoom();
 
@@ -124,6 +131,32 @@ export class FormUI extends Container {
     if ((opts.fitVisualViewport ?? true) && window.visualViewport) {
       window.visualViewport.addEventListener('resize', this.onVisualViewport);
     }
+  }
+
+  get rtl(): boolean {
+    return this._rtl;
+  }
+
+  get dir(): 'ltr' | 'rtl' {
+    return this._rtl ? 'rtl' : 'ltr';
+  }
+
+  setDir(dir: 'ltr' | 'rtl' | 'auto'): void {
+    this._dirMode = dir;
+    const next = this.resolveRtl(dir);
+    if (next === this._rtl) return;
+    this._rtl = next;
+    this.outline?.root.setAttribute('dir', this.dir);
+    this.emit('dirchange', this.dir);
+    this.emit('themechange', this._theme);
+  }
+
+  private resolveRtl(mode: 'ltr' | 'rtl' | 'auto'): boolean {
+    if (mode !== 'auto') return mode === 'rtl';
+    if (typeof document === 'undefined') return false;
+    const explicit = this.host.getAttribute('dir') || document.documentElement.getAttribute('dir');
+    if (explicit === 'rtl' || explicit === 'ltr') return explicit === 'rtl';
+    return typeof getComputedStyle === 'function' && getComputedStyle(this.host).direction === 'rtl';
   }
 
   /** F1 toggles the focused control's info tooltip; Escape closes an open tooltip. */

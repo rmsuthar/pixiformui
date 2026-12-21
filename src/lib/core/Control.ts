@@ -391,12 +391,19 @@ export abstract class Control<V> extends Container implements Focusable {
       this.labelText.text = this.required ? `${this._label} *` : this._label;
       this.labelText.style = this.textStyle('label', this._enabled ? t.colors.text : t.colors.textDisabled);
       this.labelText.visible = true;
+      this.labelText.x = this.ui.rtl ? Math.max(0, this._width - this.labelText.width) : 0;
     } else if (this.labelText) {
       this.labelText.visible = false;
     }
     if (this.labelAbove) {
       const lineH = Math.ceil(t.labelFontSize * t.lineHeight);
-      const x = this.labelText?.visible ? this.labelText.x + this.labelText.width + 6 : 0;
+      const x = this.ui.rtl
+        ? this.labelText?.visible
+          ? Math.max(0, this.labelText.x - 20)
+          : Math.max(0, this._width - 14)
+        : this.labelText?.visible
+          ? this.labelText.x + this.labelText.width + 6
+          : 0;
       this.placeInfo(this, x, lineH / 2);
     }
 
@@ -457,6 +464,7 @@ export abstract class Control<V> extends Container implements Focusable {
       wordWrap: !!wrapWidth,
       wordWrapWidth: wrapWidth ?? 0,
       breakWords: !!wrapWidth,
+      ...(this.ui.rtl ? { align: 'right' as const, direction: 'rtl' as const } : {}),
     };
   }
 

@@ -47,7 +47,7 @@ sealSecret(secret, key, field)  sealBytes(bytes, key, field)                    
 openEnvelope(envelope, keysByKid, context)  loadKey(pem)  loadKeyRing(opts)       // PFE1 Node
 
 // Declarative config (§23): describe a form as data instead of writing canvas code
-mountPixiForm(host, config: PixiFormConfig) → Promise<PixiFormHandle>   // PixiFormHandle: values() get() on() submit() setVisible() destroy(); handle.form.setValues()
+mountPixiForm(host, config: PixiFormConfig) → Promise<PixiFormHandle>   // PixiFormHandle: values() get() on() submit() setVisible() setDir() destroy(); handle.form.setValues()
 config.fields: FieldConfig[]   config.theme: ThemeInput   // preset name, palette, or full Theme
 registerFieldType(type, create)                         // add a field type usable in plain configs (§32 does this for 'file', §5.14 for 'signature')
 PixiFormElement (the <pixi-form> element)  definePixiFormElement(tag?)  // 'pixiformui/standalone' registers it on import
@@ -129,7 +129,7 @@ new PrivacyScreen(ui, message)
 new RadioGroup(ui, opts)
 new RateLimiter(opts)
 new Rectangle(x, y, width, height)
-new Row(items, gap, breakpoint)
+new Row(items, gap, breakpoint, rtl)
 new ScrollView(ui, content)
 new Secret(buffer)
 new SecureBuffer(capacity)

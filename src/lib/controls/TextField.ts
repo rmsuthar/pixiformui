@@ -799,6 +799,7 @@ export abstract class TextField<V> extends Control<V> {
     if (this.placeholderText.visible) {
       this.placeholderText.text = this.placeholder;
       this.placeholderText.style = this.textStyle('body', c.placeholder);
+      this.placeholderText.x = this.ui.rtl ? Math.max(0, iw - this.placeholderText.width) : 0;
     }
 
     // lines (only visible ones are rendered)

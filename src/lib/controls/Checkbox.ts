@@ -126,31 +126,38 @@ export class Checkbox extends Control<boolean> {
     const c = t.colors;
     const s = t.checkboxSize;
     const text = this.required ? `${this._label} *` : this._label;
+    const rtl = this.ui.rtl;
+    const lw = this.labelWidth();
     this.inlineLabel.text = text;
-    this.inlineLabel.style = this.textStyle('body', this._enabled ? c.text : c.textDisabled, this.labelWidth());
+    this.inlineLabel.style = this.textStyle('body', this._enabled ? c.text : c.textDisabled, lw);
     const h = this.bodyHeight();
     const lineH = Math.ceil(t.fontSize * t.lineHeight);
     const by = Math.max(0, Math.round((Math.min(h, lineH) - s) / 2));
-    this.inlineLabel.position.set(s + 12, 0);
+    const bx = rtl ? this._width - s : 0;
+    this.inlineLabel.position.set(rtl ? this.infoIconSpace() : s + 12, 0);
 
     const on = this.checked || this.indeterminate;
     const p = this.progress;
     const accent = this._error ? c.error : c.primary;
     const border = !this._enabled ? c.border : this._error ? c.error : this._hovered ? c.borderHover : c.border;
-    this.box.clear().roundRect(0, by, s, s, Math.min(6, t.radius / 2));
+    this.box.clear().roundRect(bx, by, s, s, Math.min(6, t.radius / 2));
     if (!this._enabled) this.box.fill(on ? c.textDisabled : c.surfaceDisabled);
     else this.box.fill(on ? accent : c.surface);
     if (!on) this.box.stroke({ width: t.borderWidth, color: border, alignment: 1 });
-    if (on && this._enabled && this._hovered) this.box.roundRect(0, by, s, s, Math.min(6, t.radius / 2)).fill({ color: 0x000000, alpha: 0.08 });
+    if (on && this._enabled && this._hovered) this.box.roundRect(bx, by, s, s, Math.min(6, t.radius / 2)).fill({ color: 0x000000, alpha: 0.08 });
 
     this.mark.clear();
-    if (this.indeterminate) Icons.dash(this.mark, s / 2, by + s / 2, s, c.primaryText);
-    else if (p > 0.01) Icons.check(this.mark, s / 2, by + s / 2, s, c.primaryText, 2.2, p);
+    if (this.indeterminate) Icons.dash(this.mark, bx + s / 2, by + s / 2, s, c.primaryText);
+    else if (p > 0.01) Icons.check(this.mark, bx + s / 2, by + s / 2, s, c.primaryText, 2.2, p);
     this.mark.alpha = Math.min(1, p * 1.5);
 
-    this.drawFocus(0, by, s, s, Math.min(6, t.radius / 2));
-    this.placeInfo(this.body, this.inlineLabel.x + this.inlineLabel.width + 6, by + s / 2);
-    this.body.hitArea = new Rectangle(-4, -4, Math.min(this._width, s + 16 + this.inlineLabel.width + this.infoIconSpace()) + 8, h + 8);
+    this.drawFocus(bx, by, s, s, Math.min(6, t.radius / 2));
+    const infoX = rtl
+      ? Math.max(0, bx - 12 - Math.min(this.inlineLabel.width, lw) - 20)
+      : this.inlineLabel.x + this.inlineLabel.width + 6;
+    this.placeInfo(this.body, infoX, by + s / 2);
+    const hitW = Math.min(this._width, s + 16 + this.inlineLabel.width + this.infoIconSpace()) + 8;
+    this.body.hitArea = new Rectangle(rtl ? this._width - hitW + 4 : -4, -4, hitW, h + 8);
   }
 
   override destroy(options?: Parameters<Control<boolean>['destroy']>[0]): void {

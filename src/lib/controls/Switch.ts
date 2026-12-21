@@ -119,18 +119,21 @@ export class Switch extends Control<boolean> {
     if (!this.title) return;
     const t = this.theme;
     const c = t.colors;
+    const rtl = this.ui.rtl;
     const tw = this.textWidth();
     this.title.text = this.required ? `${this._label} *` : this._label;
     this.title.style = this.textStyle('body', this._enabled ? c.text : c.textDisabled, tw);
     this.desc.text = this.description;
     this.desc.style = this.textStyle('helper', this._enabled ? c.textMuted : c.textDisabled, tw);
     this.desc.visible = !!this.description;
-    this.desc.y = this._label ? this.title.height + 2 : 0;
 
     const h = this.bodyHeight();
     const W = t.toggleWidth;
     const H = t.toggleHeight;
-    const x = this._width - W;
+    const tx = rtl ? W + 16 + this.infoIconSpace() : 0;
+    this.title.x = tx;
+    this.desc.position.set(tx, this._label ? this.title.height + 2 : 0);
+    const x = rtl ? 0 : this._width - W;
     const y = Math.round((h - H) / 2);
     const p = this.pos;
     const offColor = this._hovered ? mix(c.track, c.borderHover, 0.35) : c.track;
@@ -150,7 +153,9 @@ export class Switch extends Control<boolean> {
       .fill(this._enabled ? c.thumb : c.textDisabled);
     this.drawFocus(x, y, W, H, H / 2);
     const lineH = Math.ceil(t.fontSize * t.lineHeight);
-    this.placeInfo(this.body, Math.min(this.title.width, this.textWidth()) + 6, Math.min(lineH, this.title.height || lineH) / 2);
+    const titleW = Math.min(this.title.width, tw);
+    const infoX = rtl ? Math.max(W + 16, this._width - titleW - 20) : titleW + 6;
+    this.placeInfo(this.body, infoX, Math.min(lineH, this.title.height || lineH) / 2);
     this.body.hitArea = new Rectangle(0, 0, this._width, h);
   }
 

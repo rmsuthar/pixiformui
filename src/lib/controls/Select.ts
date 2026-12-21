@@ -355,15 +355,16 @@ export class Select<T extends string = string> extends Control<T | null> {
       this.itemTexts.push(tx);
       this.list.addChild(tx);
     }
+    const rtl = this.ui.rtl;
     this.options.forEach((o, i) => {
       const y = 4 + i * ih - this.scrollTop;
       const selected = o.value === this.value;
       if (i === this.highlight && !o.disabled) this.itemBg.rect(4, y, w - 8, ih).fill({ color: c.primary, alpha: 0.1 });
-      if (selected) this.itemBg.rect(4, y + 8, 3, ih - 16).fill(c.primary);
+      if (selected) this.itemBg.rect(rtl ? w - 7 : 4, y + 8, 3, ih - 16).fill(c.primary);
       const tx = this.itemTexts[i];
       tx.text = this.formatOption ? this.formatOption(o) : o.label;
       tx.style = { ...this.textStyle('body', o.disabled ? c.textDisabled : selected ? c.primary : c.text), fontWeight: selected ? '600' : t.fontWeight };
-      tx.position.set(t.paddingX, y + (ih - tx.height) / 2);
+      tx.position.set(rtl ? Math.max(t.paddingX, w - t.paddingX - tx.width) : t.paddingX, y + (ih - tx.height) / 2);
       tx.visible = y + ih > 0 && y < mh;
     });
     if (this.maxScroll() > 0) {
@@ -396,12 +397,13 @@ export class Select<T extends string = string> extends Control<T | null> {
       .roundRect(0, 0, w, h, t.radius)
       .fill(!this._enabled ? c.surfaceDisabled : this._hovered && !this._focused ? c.surfaceHover : c.surface)
       .stroke({ width: this._focused ? t.borderWidth + 0.5 : t.borderWidth, color: border, alignment: 1 });
+    const rtl = this.ui.rtl;
     const cur = this.options.find((o) => o.value === this.value);
     this.valueText.text = cur ? (this.formatSelected ? this.formatSelected(cur) : cur.label) : this.placeholder;
     this.valueText.style = this.textStyle('body', !this._enabled ? c.textDisabled : cur ? c.text : c.placeholder);
-    this.valueText.position.set(t.paddingX, Math.round((h - this.valueText.height) / 2));
+    this.valueText.position.set(rtl ? Math.max(36, w - t.paddingX - this.valueText.width) : t.paddingX, Math.round((h - this.valueText.height) / 2));
     this.chevron.clear();
-    Icons.chevron(this.chevron, w - 22, h / 2, 22, this._enabled ? c.textMuted : c.textDisabled, this.open !== this.menuAbove && this.open);
+    Icons.chevron(this.chevron, rtl ? 22 : w - 22, h / 2, 22, this._enabled ? c.textMuted : c.textDisabled, this.open !== this.menuAbove && this.open);
     this.drawFocus(0, 0, w, h, t.radius);
     this.body.hitArea = new Rectangle(0, 0, w, h);
     if (this.open) this.drawMenu();

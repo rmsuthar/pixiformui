@@ -122,8 +122,9 @@ export class Slider extends Control<number> {
   private trackGeom() {
     const t = this.theme;
     const valueW = this.showValue ? 56 : 0;
-    const x0 = t.sliderThumbSize / 2;
-    const x1 = this._width - valueW - t.sliderThumbSize / 2;
+    const rtl = this.ui.rtl;
+    const x0 = (rtl ? valueW : 0) + t.sliderThumbSize / 2;
+    const x1 = this._width - (rtl ? 0 : valueW) - t.sliderThumbSize / 2;
     return { x0, x1, cy: this.bodyHeight() / 2 };
   }
 
@@ -185,7 +186,7 @@ export class Slider extends Control<number> {
     this.valueText.visible = this.showValue;
     this.valueText.text = this.format(this.value);
     this.valueText.style = this.textStyle('body', this._enabled ? c.text : c.textDisabled);
-    this.valueText.position.set(this._width - this.valueText.width, cy - this.valueText.height / 2);
+    this.valueText.position.set(this.ui.rtl ? 0 : this._width - this.valueText.width, cy - this.valueText.height / 2);
     this.body.hitArea = new Rectangle(0, 0, this._width, this.bodyHeight());
   }
 

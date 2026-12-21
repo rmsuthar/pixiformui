@@ -189,6 +189,8 @@ export interface PixiFormConfig {
   theme?: ThemeInput;
   /** 'auto' follows prefers-color-scheme live. Ignored when `theme` is a full Theme. Default 'auto'. */
   mode?: 'light' | 'dark' | 'auto';
+  /** Layout and text direction ('auto' detects host / document `dir`). Default 'auto'. */
+  dir?: 'ltr' | 'rtl' | 'auto';
   /**
    * 'auto' (default): the canvas grows with the form and the PAGE scrolls (best for embedding).
    * 'fill': the canvas fills the host element and scrolls internally (give the host a height).
@@ -249,6 +251,9 @@ export interface PixiFormHandle {
   submit(): Promise<SubmitResult | null>;
   reset(): void;
   setTheme(theme: ThemeInput, mode?: 'light' | 'dark' | 'auto'): void;
+  /** Current resolved direction ('ltr' or 'rtl'). */
+  readonly dir: 'ltr' | 'rtl';
+  setDir(dir: 'ltr' | 'rtl' | 'auto'): void;
   toast(message: string, kind?: 'info' | 'success' | 'error'): void;
   /** Subscribe to an event (typed payloads, see PixiFormEventMap). Returns an unsubscribe function. */
   on<K extends PixiFormEventType>(type: K, fn: PixiFormListener<K>): () => void;
@@ -405,6 +410,7 @@ async function mountInner(
     host,
     fitVisualViewport: !autoHeight,
     maxPixelRatio,
+    dir: config.dir,
     a11y: { label: config.title, ...(config.a11y ?? {}) },
   });
   app.stage.addChild(ui);
@@ -559,7 +565,7 @@ async function mountInner(
       addToggle(c.fieldName, [c], showIf, parent, c);
       place(row, c);
     }
-    return entries.map((e) => ('row' in e && !(e instanceof Container) ? new Row(rows.get(e.row)!, 16, 520) : (e as Layoutable)));
+    return entries.map((e) => ('row' in e && !(e instanceof Container) ? new Row(rows.get(e.row)!, 16, 520, () => ui.rtl) : (e as Layoutable)));
   };
 
   const items: Layoutable[] = [];
@@ -589,7 +595,7 @@ async function mountInner(
   const backBtn = progress ? new Button(ui, { name: 'pixiformBack', text: config.backText ?? 'Back', variant: 'outline' }) : null;
   const nextBtn = progress ? new Button(ui, { name: 'pixiformNext', text: config.nextText ?? 'Next' }) : null;
   const buttons = [backBtn, resetBtn, nextBtn, submitBtn].filter((b): b is Button => !!b);
-  items.push(buttons.length > 1 ? new Row(buttons, 12, 0) : submitBtn);
+  items.push(buttons.length > 1 ? new Row(buttons, 12, 0, () => ui.rtl) : submitBtn);
 
   const submitter = config.onSubmit ? null : actionSubmitter(config);
   const form = new Form(ui, { ...(config.form ?? {}), onSubmit: config.onSubmit ?? submitter! });
@@ -948,6 +954,10 @@ async function mountInner(
       if (mode) modeSetting = mode;
       applyTheme();
     },
+    get dir() {
+      return ui.dir;
+    },
+    setDir: (d) => ui.setDir(d),
     toast: (message, kind = 'info') => toast.show(message, kind),
     on: (type, fn) => events.on(type, fn),
     once: (type, fn) => events.once(type, fn),

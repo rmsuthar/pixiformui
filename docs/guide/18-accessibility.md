@@ -83,3 +83,18 @@ the DOM. Labels, states and errors are all available. If your audience needs rea
 alternative for non-sensitive forms.
 
 For full WCAG 2.2 Level A & AA criteria tables and evaluation details, see the [Accessibility Conformance Report (VPAT)](VPAT.md).
+
+### 18.4 Right-to-left (`dir: 'rtl'`) layouts
+
+PixiFormUI automatically mirrors multi-column `Row`s, action buttons, field labels, info icons, `FieldGroup`
+headers/chevrons, `Checkbox`, `Switch`, `RadioGroup`, `Select`, `Slider`, and `SignaturePad` chrome when the host
+or document uses `dir="rtl"` (default `dir: 'auto'`), or when set explicitly:
+
+```ts
+const form = await mountPixiForm(host, {
+  dir: 'rtl', // 'ltr' | 'rtl' | 'auto'
+  fields: [/* … */],
+  onSubmit: async (v) => save(v),
+});
+form.setDir('ltr'); // flip direction live at runtime
+```

@@ -49,6 +49,16 @@ npm test         # unit tests for the security core
 npm run test:pfe # cross-language encryption conformance (Node, Python, Go, C#, Ruby, PHP, Java)
 ```
 
+Or run the reference server in Docker (multi-stage Alpine image with zero `node_modules` at runtime):
+
+```bash
+docker build -t pixiform-server .
+docker run -p 8787:8787 \
+  -e SESSION_SECRET="$(openssl rand -base64 32)" \
+  -v pixiform-keys:/app/.keys \
+  pixiform-server
+```
+
 | Env var          | Default     | Purpose                                                      |
 | ---------------- | ----------- | ------------------------------------------------------------ |
 | `PORT`           | `8787`      | Port                                                         |

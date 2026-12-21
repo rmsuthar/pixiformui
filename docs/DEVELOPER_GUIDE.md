@@ -1511,6 +1511,22 @@ your own endpoints too.
 - Use parameterised queries (validation is not a substitute for that).
 - Move sessions and rate-limit buckets to a shared store (e.g. Redis) when you run more than one instance.
 
+### 14.7 Running with Docker
+
+A multi-stage `Dockerfile` is included at the repository root. The production image copies only the compiled front-end
+(`dist/`) plus `server/` and `shared/`, runs on `node:22-alpine` as the non-root `node` user with zero
+`node_modules` at runtime, and exposes `/api/health` for health checks:
+
+```bash
+docker build -t pixiform-server .
+docker run -p 8787:8787 \
+  -e SESSION_SECRET="$(openssl rand -base64 32)" \
+  -e HTTPS=1 \
+  -e EXTRA_ALLOWED_HOSTS=example.com \
+  -v pixiform-keys:/app/.keys \
+  pixiform-server
+```
+
 ---
 
 ## 15. Encrypted password fields (PFE1)

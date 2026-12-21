@@ -129,8 +129,10 @@ export function parseAuthData(data: Buffer): AuthData {
   };
   if (flags & 0x40) {
     let pos = 37 + 16; // AAGUID
+    if (pos + 2 > data.length) throw new Error('attested credential data truncated');
     const len = data.readUInt16BE(pos);
     pos += 2;
+    if (pos + len > data.length) throw new Error('credential ID truncated');
     out.credentialId = data.subarray(pos, pos + len);
     pos += len;
     const key = decodeCbor(data, pos).value;

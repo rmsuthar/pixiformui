@@ -44,7 +44,7 @@ origin so a strict `script-src 'self'` policy keeps working. Pin the version and
 | File | Contents | For |
 | --- | --- | --- |
 | `pixiformui.js` | ESM, no dependencies (your bundler minifies it) | Apps with a bundler |
-| `pixiformui.standalone.js` | Minified ESM (about 74 KB gzipped; the install page has the exact size); registers `<pixi-form>` | Plain HTML pages |
+| `pixiformui.standalone.js` | Minified ESM (about 69 KB gzipped; the install page has the exact size); registers `<pixi-form>` and exports only the embedding surface (`mountPixiForm`, the element, `registerFieldType`, translate helpers) — import the full API from `pixiformui` | Plain HTML pages |
 | `types/` | TypeScript declarations | Editors and type checking |
 
 To build it yourself from the repository: `npm run build:lib` writes the same package to `dist-lib/`.

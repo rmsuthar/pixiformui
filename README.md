@@ -73,7 +73,7 @@ docker run -p 8787:8787 \
 ## Use it in your app (HTML, React, Angular, …)
 
 ```bash
-npm run build:lib    # dist-lib/: pixiformui.js (ESM), pixiformui.standalone.js (minified, ≈74 KB gzip), types
+npm run build:lib    # dist-lib/: pixiformui.js (ESM), pixiformui.standalone.js (minified, ≈69 KB gzip), types
 ```
 
 ```html

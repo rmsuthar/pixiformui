@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **Standalone diet (−5.6 KB gzip):** `pixiformui.standalone.js` (74.3 → 68.7 KB) and
+  `pixiformui-file.standalone.js` (77.1 → 71.5 KB) now export only the embedding surface
+  (`mountPixiForm`, `PixiFormElement`/`definePixiFormElement`, `registerFieldType`, translate helpers)
+  instead of re-exporting the whole API, which kept passkeys, analytics adapters, JSON Schema and
+  crypto helpers alive in a script-tag bundle. Budgets lowered to bank the gain (72/75 KB).
+  **Breaking:** code that imported helpers such as `createPasskey`, `sealSecret` or control classes
+  from the standalone bundle (or `pixiformui/standalone`) must import them from `pixiformui` instead.
+  The documented standalone uses — `<script>` tag, `import 'pixiformui/standalone'`, `el.config` —
+  are unchanged.
+
 ## 0.1.25
 
 Hardening release — no new features.

@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const BUDGETS = {
-  'dist-lib/pixiformui.standalone.js': 77 * 1024, // everything, minified (≈64 KB in 0.1.6: + proof-of-work, human check; +2 KB in 0.1.12 for multi-step forms; +5 KB in 0.1.18 for preset validations and phone rules; +2 KB in 0.1.25: RTL mirroring (0.1.24) left 0.8 KB headroom — raised deliberately here rather than under feature pressure; the next growth must diet (externalize phone/preset data) instead of raising again)
+  'dist-lib/pixiformui.standalone.js': 72 * 1024, // embedding surface, minified (≈64 KB in 0.1.6: + proof-of-work, human check; +2 KB in 0.1.12 for multi-step forms; +5 KB in 0.1.18 for presets/phone; +2 KB in 0.1.25 for RTL mirroring; −5.6 KB in 0.1.26: standalone now exports only the embedding surface instead of the whole API — budget lowered to bank the diet)
   'dist-lib/pixiformui-ssr.js': 8 * 1024, // pixiformui/ssr: skeleton + its CSS
-  'dist-lib/pixiformui-file.standalone.js': 80 * 1024, // standalone + file uploads, minified (+4 KB in 0.1.18 for presets; +2 KB in 0.1.25 alongside the standalone raise — see above)
+  'dist-lib/pixiformui-file.standalone.js': 75 * 1024, // standalone + file uploads, minified (+4 KB in 0.1.18 for presets; +2 KB in 0.1.25 alongside the standalone raise; −5.6 KB in 0.1.26 from the standalone export trim — budget lowered to bank it)
   'dist-lib/pixiformui-file.js': 8 * 1024,
   'dist-lib/pixiformui-exam.js': 6 * 1024, // pixiformui/exam (the core comes from pixiformui)
   'dist-lib/pixiformui-translate.js': 4 * 1024, // pixiformui/translate (no dependencies) // pixiformui/file: file field + PFF1 encryption (the core comes from pixiformui)

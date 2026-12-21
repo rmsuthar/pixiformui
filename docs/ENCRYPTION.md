@@ -87,12 +87,103 @@ a stolen database alone then can't be brute-forced. Argon2id (where available) i
 | C# / .NET 8+ | `server/decrypt/csharp/Pfe.cs` | standard library | ✅ |
 | Ruby 3+ | `server/decrypt/ruby/pfe.rb` | `openssl` gem | ✅ |
 | PHP 8.1+ | `server/decrypt/php/pfe.php` | `ext-openssl` | ⚠️ not run yet (no PHP on the dev machine) |
-| Java 17+ | `server/decrypt/java/Pfe.java` | JCA | ⚠️ not run yet (no runnable JDK on the dev machine) |
+| Java 17+ | `server/decrypt/java/Pfe.java` | JCA (standard library only) | ⚠️ not run yet (no runnable JDK on the dev machine) |
 
 `npm run test:pfe` generates a fresh key and envelopes **with the browser code** (3 valid, including multi-byte UTF-8,
 and 5 that must be rejected: wrong field, replayed challenge, tampered ciphertext, unknown key, malformed). It then
 runs every decryptor whose toolchain is installed and reports PASS/FAIL. Run it on a machine with PHP and Java to
 verify those two.
+
+### PHP (`server/decrypt/php/pfe.php`)
+
+Requires **PHP 8.1+** with **ext-openssl** (bundled with PHP). No Composer dependency. The file defines two
+functions and a `PfeException`:
+
+```php
+require __DIR__ . '/pfe.php';
+
+// At boot: one entry per key — the current key plus any retired keys still in
+// rotation — each registered under its own kid, so both work during key overlap.
+$keys = [];
+foreach (array_filter([getenv('PFE_KEY_FILE'), ...explode(',', getenv('PFE_RETIRED_KEY_FILES') ?: '')]) as $path) {
+    [$key, $kid] = pfe_load_key(file_get_contents($path));
+    $keys[$kid] = $key;
+}
+
+// Per request. $challenge is the single-use challenge YOU issued for this session
+// (never one sent by the client); consume it on every attempt, success or failure.
+try {
+    $password = pfe_open_envelope($_POST['password'] ?? '', $keys, "$challenge|password");
+} catch (PfeException) {
+    // One generic error for every failure — do not distinguish them.
+}
+try {
+    $hash = password_hash($password, PASSWORD_ARGON2ID);
+} finally {
+    sodium_memzero($password); // ext-sodium; otherwise overwrite: $password = str_repeat("\0", strlen($password));
+}
+```
+
+Good to know:
+
+- `pfe_load_key()` rejects non-P-256 keys (`prime256v1` only) and derives the `kid` from the public key exactly
+  as the browser does — an "unknown key id" error almost always means the PEM on disk isn't the key whose public
+  half you hand out from `/api/session`.
+- `pfe_open_envelope()` imports the ephemeral point through OpenSSL (which validates it's on the curve), uses
+  `openssl_pkey_derive()` for the ECDH X coordinate, `hash_hkdf()` for the key, and `openssl_decrypt()` with
+  `aes-256-gcm` — the 16-byte GCM tag is the *last* 16 bytes of the decoded ciphertext and is passed separately.
+- The context string must be exactly `"{challenge}|{fieldName}"` — the field name as it appears in your form
+  config. A mismatch (or a challenge from a previous request) gives a generic decryption failure, by design.
+- Files (PFF1): open the manifest envelope with context `"{challenge}|{field}[{index}]"` as above, then verify
+  `hash_equals($manifestHash, hash('sha256', $blob, true))`, take `$ct = substr($blob, 16)`, and decrypt with
+  `openssl_decrypt(substr($ct, 0, -16), 'aes-256-gcm', $fileKey, OPENSSL_RAW_DATA, substr($blob, 4, 12), substr($ct, -16), 'pff1')`.
+- Verify your copy: `npm run test:pfe` (auto-detects `php` on PATH), or directly against a vectors file,
+  `php server/decrypt/php/pfe.php vectors.json`, which prints `PASS` or the failing vector names.
+
+### Java (`server/decrypt/java/Pfe.java`)
+
+Requires a **JDK 17+**. Everything is JCA standard library — no Maven/Gradle dependency — and the decryptor is a
+single file you can copy into your project (or run in place). Note that JCA has no HKDF, so `Pfe` implements
+HKDF-SHA256 by hand on `HmacSHA256`; ECDH uses `KeyAgreement` (your provider validates the ephemeral point),
+AES-GCM uses `Cipher` with `GCMParameterSpec(128, iv)` and `updateAAD(...)` before `doFinal(...)`.
+
+```java
+// At startup: one entry per key — current plus retired — each under its own kid.
+Map<String, PrivateKey> keys = new HashMap<>();
+for (Path p : keyFiles) {
+    Pfe.LoadedKey k = Pfe.loadKey(Files.readString(p));
+    keys.put(k.kid(), k.key());
+}
+
+// Per request. `challenge` is the single-use challenge YOU issued; consume it on every attempt.
+byte[] pt;
+try {
+    pt = Pfe.open(envelope, keys, challenge + "|" + fieldName);
+} catch (Pfe.PfeException e) {
+    // One generic error for every failure — do not distinguish them.
+}
+try {
+    hash(pt); // e.g. BCrypt/Argon2 from Spring Security, or PBKDF2WithHmacSHA256 from the JDK
+} finally {
+    Arrays.fill(pt, (byte) 0);
+}
+```
+
+Good to know:
+
+- `Pfe.loadKey()` takes a PKCS#8 P-256 PEM (the same file Node uses) and returns the key together with its
+  `kid`, computed from the derived public point — keep the map keyed by that `kid`, not by file name.
+- `Pfe.open(...)` returns `byte[]`, never a `String`, so you can zero it after hashing (it already zeroes the
+  shared secret and AES key internally). Convert to `char[]` only if your password hasher requires it, and zero
+  that copy too.
+- Retired keys during rotation are just more entries in the map; drop each one once in-flight sessions
+  (30 minutes) have expired.
+- Files (PFF1): open the manifest envelope with context `challenge + "|" + field + "[" + index + "]"`, verify
+  the blob's SHA-256 with `MessageDigest.isEqual(...)` (constant-time), then AES-256-GCM-decrypt with the file
+  key, IV `blob[4..16]`, AAD `"pff1"`, and ciphertext `blob[16..]`.
+- Verify your copy: `npm run test:pfe` (auto-detects `java` on PATH), or directly with the single-file source
+  launcher, `java server/decrypt/java/Pfe.java vectors.json` — no build step needed. It prints `PASS` or the
+  failing vector names.
 
 ## Files (PFF1)
 

@@ -81,7 +81,7 @@ PixiFormUI will move from `0.x` to `1.0.0` once all of the following milestones 
 | Milestone | Status | Evidence |
 | --- | --- | --- |
 | Entry-point freeze (10 subpaths) | Audited | Every public function/class/const of every subpath is named in the docs — enforced by `tests/docs.test.ts`; the 0.2.0 standalone export trim was the last planned surface reduction |
-| Soak: `locales`, `drafts`, `signature`, `react` | In progress | Shipped 0.1.23–0.2.0 and marked Experimental above until real-world feedback accumulates; each has dedicated unit tests, and `signature` also has Playwright touch coverage |
+| Soak: `locales`, `drafts`, `signature`, `react` | In progress | Shipped 0.1.23–0.2.0 and marked Experimental above until real-world feedback accumulates; each has dedicated unit tests; `signature` and `react` also have Playwright browser coverage |
 | Playwright regression coverage | Done | Full e2e suite (Chromium, WebKit, Firefox) runs per release; 166 passing at 0.2.0 |
 | Accessibility conformance | Published; external verification pending | [VPAT](/docs/accessibility/) is published from in-house evaluation; independent verification remains an explicit pre-1.0 item |
 | Stability policy & migration paths | Done | This policy; every breaking change (e.g. 0.2.0 standalone exports) carries a migration note in `CHANGELOG.md` |

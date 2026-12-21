@@ -229,6 +229,9 @@ function buildGuide() {
     crumbs: [{ name: 'Docs', url: '/docs/' }, { name: 'Developer guide', url: '/docs/guide/' }],
   });
 
+  const guideFiles = existsSync(join(root, 'docs', 'guide'))
+    ? readdirSync(join(root, 'docs', 'guide')).filter((f) => /^\d{2}-.*\.md$/.test(f) && f !== '00-intro.md').sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    : [];
   chapters.forEach((ch, i) => {
     const toc = [];
     // The chapter heading becomes the page's h1.
@@ -247,7 +250,7 @@ function buildGuide() {
       html,
       toc,
       kind: 'article',
-      src: 'docs/DEVELOPER_GUIDE.md',
+      src: guideFiles[i] ? `docs/guide/${guideFiles[i]}` : 'docs/DEVELOPER_GUIDE.md',
       prev: chapters[i - 1] ? { url: chapters[i - 1].url, name: strip(renderer(ids, '', null).parseInline(chapters[i - 1].name)) } : null,
       next: chapters[i + 1] ? { url: chapters[i + 1].url, name: strip(renderer(ids, '', null).parseInline(chapters[i + 1].name)) } : null,
       crumbs: [{ name: 'Docs', url: '/docs/' }, { name: 'Developer guide', url: '/docs/guide/' }, { name: nameText, url: ch.url }],
@@ -299,6 +302,9 @@ for (const f of files) {
   const src = join(root, 'dist-lib', f);
   if (!existsSync(src)) throw new Error(`Missing ${src}: run npm run build:lib first`);
   copyFileSync(src, join(out, 'v', lib.version, f));
+}
+if (existsSync(join(root, 'dist-lib', 'integrity.json'))) {
+  copyFileSync(join(root, 'dist-lib', 'integrity.json'), join(out, 'v', lib.version, 'integrity.json'));
 }
 // …but advertise the latest version that's actually on npm, so CDN links never 404
 // between a version bump and `npm publish`.
@@ -366,6 +372,7 @@ ${code(`<script type="module"\n  src="https://cdn.jsdelivr.net/npm/pixiformui@${
 <table><thead><tr><th>File</th><th>SHA-384 (Subresource Integrity)</th></tr></thead><tbody>
 ${downloads.map((d) => `<tr><td>${d.file}</td><td><code>${d.sri}</code></td></tr>`).join('')}
 </tbody></table>
+<p>Machine-readable SRI manifest: <a href="/v/${version}/integrity.json"><code>/v/${version}/integrity.json</code></a>.</p>
 ${olderHtml}
 <h2 id="source">Source code</h2>
 <p>The full source (library, reference server, decryptors for seven languages, MCP server, examples and docs) is on <a href="https://github.com/rmsuthar/pixiformui" rel="noopener noreferrer">GitHub</a>. Issues and pull requests are welcome.</p>
@@ -728,6 +735,7 @@ function layout(p) {
     <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
     <link rel="stylesheet" href="/css/site.css" />
     <script src="/js/menu.js" defer></script>
+    <script src="/js/search.js" defer></script>
     ${jsonLd(p)}${p.url === '/docs/guide/' ? '\n    <script src="/js/guide-anchors.js" defer></script>' : ''}
   </head>
   <body>
@@ -792,6 +800,55 @@ for (const p of pages) {
 }
 console.log(`docs: ${pages.length} pages (${chapters.length} guide chapters)`);
 
+// Search index for client-side docs search (/docs/search-index.json)
+const searchIndex = pages
+  .filter((p) => p.kind !== 'legal')
+  .map((p) => ({
+    url: p.url,
+    title: p.title,
+    nav: p.nav,
+    description: p.description,
+    headings: p.toc.map((t) => t.text),
+    text: strip(p.html).replace(/\s+/g, ' ').trim().slice(0, 2400),
+  }));
+writeFileSync(join(out, 'docs', 'search-index.json'), JSON.stringify(searchIndex));
+
+// Machine-readable AI documentation indexes (/llms.txt and /llms-full.txt)
+const guideMd = brand(readFileSync(join(root, 'docs', 'DEVELOPER_GUIDE.md'), 'utf8'));
+const encMd = brand(readFileSync(join(root, 'docs', 'ENCRYPTION.md'), 'utf8'));
+const renMd = brand(readFileSync(join(root, 'docs', 'RENDERER.md'), 'utf8'));
+const llmsTxt = [
+  '# PixiFormUI',
+  '',
+  '> Secure, zero-dependency JavaScript form library rendered on HTML5 Canvas 2D, with ECDH P-256 + AES-256-GCM encrypted password/file fields, shared client/server validation, screen-reader accessibility, and WebAuthn passkeys.',
+  '',
+  `- Version: ${version}`,
+  `- Home: ${SITE}/`,
+  `- Repository: https://github.com/rmsuthar/pixiformui`,
+  `- npm: https://www.npmjs.com/package/pixiformui`,
+  `- Integrity manifest: ${SITE}/v/${version}/integrity.json`,
+  `- Search index: ${SITE}/docs/search-index.json`,
+  `- Full Markdown docs: ${SITE}/llms-full.txt`,
+  '',
+  '## Core documentation',
+  '',
+  `- [Install](${SITE}/docs/install/): npm, CDN with SRI hashes, and self-hosted downloads`,
+  `- [Developer guide overview](${SITE}/docs/guide/): ${chapters.length}-chapter guide to building and securing forms`,
+  `- [Encryption spec (PFE1)](${SITE}/docs/encryption/): ECDH P-256 + HKDF-SHA-256 + AES-256-GCM envelope format`,
+  `- [Canvas 2D renderer](${SITE}/docs/renderer/): Retained-mode scene graph and custom controls`,
+  `- [Release notes](${SITE}/releases/): Version history and changelog`,
+  '',
+  '## Developer guide chapters',
+  '',
+  ...chapters.map((c) => {
+    const p = pages.find((x) => x.url === c.url);
+    return `- [Chapter ${c.number}: ${p?.nav ?? c.name}](${SITE}${c.url}): ${p?.description ?? ''}`;
+  }),
+  '',
+].join('\n');
+writeFileSync(join(out, 'llms.txt'), llmsTxt);
+writeFileSync(join(out, 'llms-full.txt'), `${guideMd.trimEnd()}\n\n---\n\n${encMd.trimEnd()}\n\n---\n\n${renMd.trimEnd()}\n`);
+
 // Atom feed of releases (published versions only, newest first).
 const feedEntries = releases.filter((r) => r.onNpm);
 const updated = (feedEntries[0]?.date ?? new Date()).toISOString();
@@ -845,5 +902,5 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod[u] ?? today}<
 </urlset>
 `,
 );
-writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`sitemap.xml (${urls.length} URLs), robots.txt → dist-site/`);
+writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /404.html\n\n# llms.txt: ${SITE}/llms.txt\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`sitemap.xml (${urls.length} URLs), llms.txt, search-index.json, robots.txt → dist-site/`);

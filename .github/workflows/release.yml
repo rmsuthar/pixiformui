@@ -36,6 +36,8 @@ jobs:
       - run: npm test
       - name: Build the package
         run: npm run build:lib
+      - name: Package publish hygiene (publint + attw)
+        run: npm run check:pkg
       - name: Publish to npm (with provenance)
         working-directory: dist-lib
         run: |
@@ -78,4 +80,4 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           awk -v v="## $VERSION" '$0 ~ "^## " { if (found) exit; if (index($0, v) == 1) { found = 1; next } } found' CHANGELOG.md > notes.md
           [ -s notes.md ] || echo "Release $GITHUB_REF_NAME" > notes.md
-          gh release create "$GITHUB_REF_NAME" --title "PixiFormUI $GITHUB_REF_NAME" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" dist-lib/integrity.json --title "PixiFormUI $GITHUB_REF_NAME" --notes-file notes.md

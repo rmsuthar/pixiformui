@@ -28,8 +28,11 @@ jobs:
           npm run build
           npm run build:lib
           node scripts/build-site.mjs
+          npm run check:links
       - name: Bundle size budget
         run: npm run size
+      - name: Package publish hygiene (publint + attw)
+        run: npm run check:pkg
       - name: Snyk security scan
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}

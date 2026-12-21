@@ -473,7 +473,7 @@ export const PRESETS = {
 
 export type PresetName = keyof typeof PRESETS;
 
-export const PRESET_NAMES = Object.keys(PRESETS) as PresetName[];
+export const PRESET_NAMES = /*@__PURE__*/ Object.keys(PRESETS) as PresetName[];
 
 export function isPresetName(name: unknown): name is PresetName {
   return typeof name === 'string' && Object.prototype.hasOwnProperty.call(PRESETS, name);

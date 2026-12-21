@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => {
       // Bundler entries stay unminified (the app minifies), but comments are stripped:
       // the docs live in the shipped .d.ts files, and prose cost ~7.5 KB gzip on the core.
       minify: 'terser',
-      terserOptions: standalone ? {} : { compress: false, mangle: false, format: { comments: false } },
+      terserOptions: standalone ? { compress: { passes: 2, ecma: 2022 } } : { compress: false, mangle: false, format: { comments: /@__PURE__|#__PURE__/ } },
       lib: {
         entry: resolve(__dirname, exam ? 'src/lib/exam/index.ts' : translate ? 'src/lib/translate.ts' : file ? 'src/lib/file/index.ts' : ssr ? 'src/lib/ssr.ts' : standaloneFile ? 'src/lib/standalone-file.ts' : standalone ? 'src/lib/standalone.ts' : 'src/lib/index.ts'),
         formats: ['es'],

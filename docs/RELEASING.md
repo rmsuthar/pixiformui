@@ -73,8 +73,12 @@ repository secret: `gh secret set SNYK_TOKEN` and paste a token from your Snyk a
 - The Install page advertises the latest version **on npm**, so deploying before `npm publish` never shows CDN links
   that 404; it switches to the new version on the first deploy after publishing.
 
-- Old versions stay downloadable from the website only if you keep their files: copy `dist-site/v/<old>/` forward
-  or keep them in `site/public/v/<old>/` before building a new version.
+- Old versions stay downloadable from the website (and keep a minor-version docs snapshot under `/v/<minor>/docs/`)
+  when archived in `site/public/v/`: run `npm run build:site && npm run snapshot` before cutting a new release.
+- Developer guide chapters live under `docs/guide/*.md`. After editing a chapter or changing public library exports,
+  run `npm run docs:sync` to regenerate `§22` signatures from TypeScript and assemble `docs/DEVELOPER_GUIDE.md`.
+- `npm run check:pkg` runs `publint` and `@arethetypeswrong/cli` on `dist-lib/`, and `npm run check:links` checks every
+  internal route, anchor, and asset in `dist-site/` (`--external` runs weekly in `.github/workflows/links.yml`).
 - Never unpublish a version people depend on; publish a fixed patch release instead.
 - If a release changes how controls look, regenerate the guide's pictures before deploying the site:
   `npm run build:lib && npm run docs:images` (scenes are in `scripts/doc-images/harness.js`).

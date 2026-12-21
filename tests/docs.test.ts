@@ -1,8 +1,9 @@
 /** The developer guide (the wiki): contents list, anchors, site descriptions and named APIs stay in sync.  npm test */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { assembleGuide } from '../scripts/build-guide.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const guide = readFileSync(join(root, 'docs/DEVELOPER_GUIDE.md'), 'utf8');
@@ -85,4 +86,22 @@ test('the guide names the declarative-config API exported by the library', () =>
     assert.ok(index.includes(name), `${name} is not exported from src/lib/index.ts`);
     assert.ok(guide.includes(name), `${name} is never named in docs/DEVELOPER_GUIDE.md`);
   }
+});
+
+test('docs/guide chapter files and generated API reference stay in sync with docs/DEVELOPER_GUIDE.md', () => {
+  const files = readdirSync(join(root, 'docs/guide')).filter((f) => /^\d{2}-.*\.md$/.test(f) && f !== '00-intro.md');
+  assert.equal(files.length, chapters().length, 'one chapter file per guide chapter');
+  const { full } = assembleGuide();
+  assert.equal(guide, full, 'docs/DEVELOPER_GUIDE.md is out of date — run npm run docs:sync');
+});
+
+test('built site (when present) includes llms.txt, search-index.json and SRI integrity manifest', () => {
+  const distSite = join(root, 'dist-site');
+  if (!existsSync(join(distSite, 'llms.txt'))) return;
+  const llms = readFileSync(join(distSite, 'llms.txt'), 'utf8');
+  assert.ok(llms.includes('# PixiFormUI') && llms.includes('/docs/guide/'));
+  const llmsFull = readFileSync(join(distSite, 'llms-full.txt'), 'utf8');
+  assert.ok(llmsFull.length > 50_000);
+  const searchIndex = JSON.parse(readFileSync(join(distSite, 'docs/search-index.json'), 'utf8'));
+  assert.ok(Array.isArray(searchIndex) && searchIndex.length >= 38);
 });

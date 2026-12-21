@@ -1541,3 +1541,73 @@ h1 {
 /* Checkout (PixiForm Cloud via Paddle) */
 .checkout { max-width: 640px; padding: 64px 16px; }
 .checkout h1 { margin-top: 32px; }
+
+/* Docs sidebar search */
+.docs-search {
+  position: relative;
+  margin-bottom: 14px;
+}
+.docs-search input[type="search"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: 13.5px/1.4 var(--font);
+}
+.docs-search input[type="search"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.docs-search-results {
+  position: relative;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  max-height: 360px;
+  overflow-y: auto;
+}
+.docs-search-results ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+}
+.docs-search-results li a {
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13px;
+}
+.docs-search-results li a:hover,
+.docs-search-results li a:focus-visible {
+  background: var(--accent-soft);
+}
+.docs-search-results li a span {
+  color: var(--muted);
+  font-size: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.docs-search-empty {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

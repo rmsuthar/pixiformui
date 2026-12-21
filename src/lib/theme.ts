@@ -107,7 +107,7 @@ const baseTokens: Omit<Theme, 'colors'> = {
   animationSpeed: 0.25,
 };
 
-export const lightTheme: Theme = deepFreeze({
+export const lightTheme: Theme = /*@__PURE__*/ deepFreeze({
   ...baseTokens,
   colors: {
     background: 0xeef1f6,
@@ -143,7 +143,7 @@ export const lightTheme: Theme = deepFreeze({
   },
 });
 
-export const darkTheme: Theme = deepFreeze({
+export const darkTheme: Theme = /*@__PURE__*/ deepFreeze({
   ...baseTokens,
   colors: {
     background: 0x0f1218,

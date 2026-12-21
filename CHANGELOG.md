@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - **Standalone diet (−5.6 KB gzip):** `pixiformui.standalone.js` (74.3 → 68.7 KB) and
   `pixiformui-file.standalone.js` (77.1 → 71.5 KB) now export only the embedding surface

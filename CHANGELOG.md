@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3
+
+- **Vue 3 & Svelte wrappers (`pixiformui/vue` & `pixiformui/svelte`):**
+  - `pixiformui/vue` exports `<PixiForm>` and `usePixiForm()` with reactive `config`/`theme`/`mode` props,
+    live `setTheme()` updates, SSR `skeleton` support, and event forwarding (`@ready`, `@load`, `@change`,
+    `@success`, `@failure`, `@invalid`, `@error`, `@reset`, `@step`, etc.).
+  - `pixiformui/svelte` exports the `pixiform` action (`use:pixiform={{ config, theme, mode, ...events }}`)
+    compatible with both Svelte 4 and Svelte 5 with zero runtime dependency on `svelte`.
+
 ## 0.2.2
 
 - **Web Worker file encryption (`pixiformui/file` & `pixiformui/file/standalone`):** `sealFile()` now offloads

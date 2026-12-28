@@ -2178,9 +2178,11 @@ layout, validation and submit handling.
 | --- | --- | --- |
 | A plain HTML page (no build step) | `<pixi-form>` + `pixiformui.standalone.js` | `examples/html/` |
 | React | `<PixiForm>` & `usePixiForm` (`pixiformui/react`) | `examples/react/` |
+| Vue 3 | `<PixiForm>` & `usePixiForm` (`pixiformui/vue`) | §23.6 |
+| Svelte 4 / 5 | `use:pixiform` action (`pixiformui/svelte`) | §23.7 |
 | Angular | `PixiFormComponent` (copy one file) | `examples/angular/` |
 | Adobe Experience Manager (Sites) | Secure Form component: dialog, Sling Model, session and submit servlets | `examples/aem/` |
-| Vue, Svelte, Solid, Lit, … | `<pixi-form>` element, or `mountPixiForm()` in a mount hook | §23.6 |
+| Solid, Lit, … | `<pixi-form>` element, or `mountPixiForm()` in a mount hook | §23.8 |
 
 ### 23.1 Install
 
@@ -2425,20 +2427,56 @@ export class SignupComponent {
 - Verified here: the component typechecks with TypeScript 6 against `@angular/core` 22 and the published types
   (`cd examples/angular && npm install && npm run typecheck`). Run it in your own Angular app to test it end to end.
 
-### 23.6 Other frameworks
+### 23.6 Vue 3
 
-Any framework works with either approach:
+Import `<PixiForm>` or `usePixiForm()` from `pixiformui/vue`:
 
-```js
-// Vue 3
-onMounted(async () => { handle = await mountPixiForm(host.value, config); });
-onBeforeUnmount(() => handle?.destroy());
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import type { PixiFormConfig } from 'pixiformui';
+import { PixiForm } from 'pixiformui/vue';
 
-// Svelte
-onMount(() => { let h; mountPixiForm(node, config).then((x) => (h = x)); return () => h?.destroy(); });
+const accent = ref<'indigo' | 'teal'>('indigo');
+const config: PixiFormConfig = {
+  fields: [/* … */],
+  onSubmit: async (values) => ({ ok: true }),
+};
+</script>
+
+<template>
+  <PixiForm :config="config" :theme="accent" mode="auto" @success="onSaved" />
+</template>
 ```
 
-…or render `<pixi-form>` and set its `config` property (Vue: `:config.prop="config"`; Svelte: `bind:this` then assign).
+- Live `theme` / `mode` updates re-theme the canvas without rebuilding; only a new `config` reference rebuilds.
+- Supports `skeleton` for SSR placeholders (`PIXIFORM_SKELETON_CSS`) and all `@load`, `@change`, `@success`, `@failure`, `@invalid`, `@error`, `@reset`, `@step`, and `@ready` events.
+
+### 23.7 Svelte 4 / 5
+
+Use the `pixiform` action from `pixiformui/svelte`:
+
+```svelte
+<script lang="ts">
+  import type { PixiFormConfig } from 'pixiformui';
+  import { pixiform } from 'pixiformui/svelte';
+
+  let theme = 'indigo';
+  const config: PixiFormConfig = {
+    fields: [/* … */],
+    onSubmit: async (values) => ({ ok: true }),
+  };
+</script>
+
+<div use:pixiform={{ config, theme, mode: 'auto', onSuccess: (d) => console.log(d) }} />
+```
+
+- Works in both Svelte 4 and Svelte 5 with zero runtime dependency on `svelte`.
+- Updates `theme` and `mode` live, keeps event callbacks reactive, and destroys the form on unmount.
+
+### 23.8 Other frameworks
+
+Any other framework works with `<pixi-form>` (setting its `.config` property) or `mountPixiForm()` inside the framework's mount/cleanup hooks.
 
 ### 23.7 Host page requirements
 

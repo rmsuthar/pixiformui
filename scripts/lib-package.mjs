@@ -14,7 +14,7 @@ const pkg = {
   description: root.description,
   keywords: [
     'form', 'forms', 'secure', 'security', 'canvas', 'password', 'encryption', 'validation',
-    'accessibility', 'wcag', 'vpat', 'web-component', 'react', 'nextjs', 'ssr', 'angular', 'typescript',
+    'accessibility', 'wcag', 'vpat', 'web-component', 'react', 'vue', 'svelte', 'nextjs', 'ssr', 'angular', 'typescript',
     'otp', 'date-picker', 'phone-input', 'signature', 'signature-pad', 'passkeys', 'webauthn',
     'file-upload', 'multi-step', 'drafts', 'autosave', 'rtl', 'i18n', 'locales', 'csp', 'tree-shaking',
     'form-backend', 'encrypted-forms', 'end-to-end-encryption', 'cloud', 'webhooks',
@@ -40,19 +40,21 @@ const pkg = {
     './locales': { types: './types/src/lib/locales/index.d.ts', import: './pixiformui-locales.js' },
     './drafts': { types: './types/src/lib/drafts.d.ts', import: './pixiformui-drafts.js' },
     './react': { types: './types/src/lib/react.d.ts', import: './pixiformui-react.js' },
+    './vue': { types: './types/src/lib/vue.d.ts', import: './pixiformui-vue.js' },
+    './svelte': { types: './types/src/lib/svelte.d.ts', import: './pixiformui-svelte.js' },
     './signature': { types: './types/src/lib/signature.d.ts', import: './pixiformui-signature.js' },
     './file/standalone': { types: './types/src/lib/standalone-file.d.ts', import: './pixiformui-file.standalone.js' },
     './skills/*': './skills/*',
     './integrity.json': './integrity.json',
     './package.json': './package.json',
   },
-  files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-locales.js', 'pixiformui-locales.js.map', 'pixiformui-drafts.js', 'pixiformui-drafts.js.map', 'pixiformui-react.js', 'pixiformui-react.js.map', 'pixiformui-signature.js', 'pixiformui-signature.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'skills', 'integrity.json', 'README.md', 'LICENSE'],
+  files: ['pixiformui.js', 'pixiformui.js.map', 'pixiformui.standalone.js', 'pixiformui.standalone.js.map', 'pixiformui-ssr.js', 'pixiformui-ssr.js.map', 'pixiformui-file.js', 'pixiformui-file.js.map', 'pixiformui-file.standalone.js', 'pixiformui-file.standalone.js.map', 'pixiformui-translate.js', 'pixiformui-translate.js.map', 'pixiformui-locales.js', 'pixiformui-locales.js.map', 'pixiformui-drafts.js', 'pixiformui-drafts.js.map', 'pixiformui-react.js', 'pixiformui-react.js.map', 'pixiformui-vue.js', 'pixiformui-vue.js.map', 'pixiformui-svelte.js', 'pixiformui-svelte.js.map', 'pixiformui-signature.js', 'pixiformui-signature.js.map', 'pixiformui-exam.js', 'pixiformui-exam.js.map', 'types', 'skills', 'integrity.json', 'README.md', 'LICENSE'],
   // Only bundles that act on import: standalone (registers <pixi-form>), file (registers the
   // 'file' field type), signature (registers 'signature') and file/standalone. The main entry only defines classes, so
   // leaving it out lets bundlers tree-shake `pixiformui`.
   sideEffects: ['./pixiformui.standalone.js', './pixiformui-file.js', './pixiformui-signature.js', './pixiformui-file.standalone.js'],
-  peerDependencies: { react: '>=18' },
-  peerDependenciesMeta: { react: { optional: true } },
+  peerDependencies: { react: '>=18', vue: '>=3.0' },
+  peerDependenciesMeta: { react: { optional: true }, vue: { optional: true } },
   engines: { node: '>=18' },
   publishConfig: { access: 'public' },
 };

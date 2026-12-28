@@ -21,7 +21,8 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "paths": {
-      "react": ["./src/types/react-peer.d.ts"]
+      "react": ["./src/types/react-peer.d.ts"],
+      "vue": ["./src/types/vue-peer.d.ts"]
     },
     "types": [
       "node"

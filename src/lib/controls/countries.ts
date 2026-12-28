@@ -13,48 +13,51 @@ export interface Country {
   trunk?: string;
 }
 
-export const COUNTRIES: Country[] = [
-  { iso: 'IN', name: 'India', dial: '91', pattern: '##### #####', min: 10, max: 10, trunk: '0' },
-  { iso: 'US', name: 'United States', dial: '1', pattern: '(###) ###-####', min: 10, max: 10 },
-  { iso: 'CA', name: 'Canada', dial: '1', pattern: '(###) ###-####', min: 10, max: 10 },
-  { iso: 'GB', name: 'United Kingdom', dial: '44', pattern: '#### ######', min: 9, max: 10, trunk: '0' },
-  { iso: 'AU', name: 'Australia', dial: '61', pattern: '### ### ###', min: 9, max: 9, trunk: '0' },
-  { iso: 'DE', name: 'Germany', dial: '49', pattern: '### ########', min: 6, max: 11, trunk: '0' },
-  { iso: 'FR', name: 'France', dial: '33', pattern: '# ## ## ## ##', min: 9, max: 9, trunk: '0' },
-  { iso: 'ES', name: 'Spain', dial: '34', pattern: '### ## ## ##', min: 9, max: 9 },
-  { iso: 'IT', name: 'Italy', dial: '39', pattern: '### ### ####', min: 6, max: 11 },
-  { iso: 'NL', name: 'Netherlands', dial: '31', pattern: '# ########', min: 9, max: 9, trunk: '0' },
-  { iso: 'IE', name: 'Ireland', dial: '353', pattern: '## ### ####', min: 7, max: 9, trunk: '0' },
-  { iso: 'SE', name: 'Sweden', dial: '46', pattern: '##-### ## ##', min: 7, max: 9, trunk: '0' },
-  { iso: 'CH', name: 'Switzerland', dial: '41', pattern: '## ### ## ##', min: 9, max: 9, trunk: '0' },
-  { iso: 'TR', name: 'Turkey', dial: '90', pattern: '### ### ## ##', min: 10, max: 10, trunk: '0' },
-  { iso: 'RU', name: 'Russia', dial: '7', pattern: '### ###-##-##', min: 10, max: 10, trunk: '8' },
-  { iso: 'IL', name: 'Israel', dial: '972', pattern: '##-###-####', min: 8, max: 9, trunk: '0' },
-  { iso: 'AE', name: 'United Arab Emirates', dial: '971', pattern: '## ### ####', min: 8, max: 9, trunk: '0' },
-  { iso: 'SA', name: 'Saudi Arabia', dial: '966', pattern: '## ### ####', min: 9, max: 9, trunk: '0' },
-  { iso: 'EG', name: 'Egypt', dial: '20', pattern: '### ### ####', min: 10, max: 10, trunk: '0' },
-  { iso: 'ZA', name: 'South Africa', dial: '27', pattern: '## ### ####', min: 9, max: 9, trunk: '0' },
-  { iso: 'NG', name: 'Nigeria', dial: '234', pattern: '### ### ####', min: 10, max: 10, trunk: '0' },
-  { iso: 'KE', name: 'Kenya', dial: '254', pattern: '### ######', min: 9, max: 9, trunk: '0' },
-  { iso: 'PK', name: 'Pakistan', dial: '92', pattern: '### #######', min: 10, max: 10, trunk: '0' },
-  { iso: 'BD', name: 'Bangladesh', dial: '880', pattern: '####-######', min: 10, max: 10, trunk: '0' },
-  { iso: 'LK', name: 'Sri Lanka', dial: '94', pattern: '## ### ####', min: 9, max: 9, trunk: '0' },
-  { iso: 'NP', name: 'Nepal', dial: '977', pattern: '###-#######', min: 8, max: 10, trunk: '0' },
-  { iso: 'CN', name: 'China', dial: '86', pattern: '### #### ####', min: 11, max: 11, trunk: '0' },
-  { iso: 'HK', name: 'Hong Kong', dial: '852', pattern: '#### ####', min: 8, max: 8 },
-  { iso: 'JP', name: 'Japan', dial: '81', pattern: '##-####-####', min: 9, max: 10, trunk: '0' },
-  { iso: 'KR', name: 'South Korea', dial: '82', pattern: '##-####-####', min: 9, max: 10, trunk: '0' },
-  { iso: 'SG', name: 'Singapore', dial: '65', pattern: '#### ####', min: 8, max: 8 },
-  { iso: 'MY', name: 'Malaysia', dial: '60', pattern: '##-### ####', min: 9, max: 10, trunk: '0' },
-  { iso: 'ID', name: 'Indonesia', dial: '62', pattern: '###-####-####', min: 9, max: 12, trunk: '0' },
-  { iso: 'PH', name: 'Philippines', dial: '63', pattern: '### ### ####', min: 10, max: 10, trunk: '0' },
-  { iso: 'TH', name: 'Thailand', dial: '66', pattern: '## ### ####', min: 9, max: 9, trunk: '0' },
-  { iso: 'VN', name: 'Vietnam', dial: '84', pattern: '### ### ####', min: 9, max: 10, trunk: '0' },
-  { iso: 'NZ', name: 'New Zealand', dial: '64', pattern: '## ### ####', min: 8, max: 10, trunk: '0' },
-  { iso: 'BR', name: 'Brazil', dial: '55', pattern: '(##) #####-####', min: 10, max: 11 },
-  { iso: 'MX', name: 'Mexico', dial: '52', pattern: '## #### ####', min: 10, max: 10 },
-  { iso: 'AR', name: 'Argentina', dial: '54', pattern: '## ####-####', min: 10, max: 11, trunk: '0' },
-];
+export const COUNTRIES: Country[] = (
+  'IN|India|91|##### #####|10|10|0\n' +
+  'US|United States|1|(###) ###-####|10|10\n' +
+  'CA|Canada|1|(###) ###-####|10|10\n' +
+  'GB|United Kingdom|44|#### ######|9|10|0\n' +
+  'AU|Australia|61|### ### ###|9|9|0\n' +
+  'DE|Germany|49|### ########|6|11|0\n' +
+  'FR|France|33|# ## ## ## ##|9|9|0\n' +
+  'ES|Spain|34|### ## ## ##|9|9\n' +
+  'IT|Italy|39|### ### ####|6|11\n' +
+  'NL|Netherlands|31|# ########|9|9|0\n' +
+  'IE|Ireland|353|## ### ####|7|9|0\n' +
+  'SE|Sweden|46|##-### ## ##|7|9|0\n' +
+  'CH|Switzerland|41|## ### ## ##|9|9|0\n' +
+  'TR|Turkey|90|### ### ## ##|10|10|0\n' +
+  'RU|Russia|7|### ###-##-##|10|10|8\n' +
+  'IL|Israel|972|##-###-####|8|9|0\n' +
+  'AE|United Arab Emirates|971|## ### ####|8|9|0\n' +
+  'SA|Saudi Arabia|966|## ### ####|9|9|0\n' +
+  'EG|Egypt|20|### ### ####|10|10|0\n' +
+  'ZA|South Africa|27|## ### ####|9|9|0\n' +
+  'NG|Nigeria|234|### ### ####|10|10|0\n' +
+  'KE|Kenya|254|### ######|9|9|0\n' +
+  'PK|Pakistan|92|### #######|10|10|0\n' +
+  'BD|Bangladesh|880|####-######|10|10|0\n' +
+  'LK|Sri Lanka|94|## ### ####|9|9|0\n' +
+  'NP|Nepal|977|###-#######|8|10|0\n' +
+  'CN|China|86|### #### ####|11|11|0\n' +
+  'HK|Hong Kong|852|#### ####|8|8\n' +
+  'JP|Japan|81|##-####-####|9|10|0\n' +
+  'KR|South Korea|82|##-####-####|9|10|0\n' +
+  'SG|Singapore|65|#### ####|8|8\n' +
+  'MY|Malaysia|60|##-### ####|9|10|0\n' +
+  'ID|Indonesia|62|###-####-####|9|12|0\n' +
+  'PH|Philippines|63|### ### ####|10|10|0\n' +
+  'TH|Thailand|66|## ### ####|9|9|0\n' +
+  'VN|Vietnam|84|### ### ####|9|10|0\n' +
+  'NZ|New Zealand|64|## ### ####|8|10|0\n' +
+  'BR|Brazil|55|(##) #####-####|10|11\n' +
+  'MX|Mexico|52|## #### ####|10|10\n' +
+  'AR|Argentina|54|## ####-####|10|11|0'
+).split('\n').map((row): Country => {
+  const [iso, name, dial, pattern, min, max, trunk] = row.split('|');
+  return trunk ? { iso, name, dial, pattern, min: +min, max: +max, trunk } : { iso, name, dial, pattern, min: +min, max: +max };
+});
 
 /** Regional-indicator flag emoji for an ISO code (falls back to the code where unsupported). */
 export function flagEmoji(iso: string): string {

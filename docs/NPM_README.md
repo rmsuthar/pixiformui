@@ -4,14 +4,14 @@
 wipeable memory, not in the page DOM. Browser extensions, session-replay scripts and injected code can't read it with
 `querySelector`. Passwords and uploaded files leave the browser encrypted.
 
-- 🔐 End-to-end encrypted passwords (`PFE1`: ECDH P-256 + AES-256-GCM) & files (`PFF1`), with server decryptors for Node, Python, Go, C#, Ruby, PHP and Java
+- 🔐 End-to-end encrypted passwords (`PFE1`: ECDH P-256 + AES-256-GCM) & **Web Worker** encrypted files (`PFF1`, with automatic main-thread fallback), with server decryptors for Node, Python, Go, C#, Ruby, PHP and Java
 - 🔑 WebAuthn **passkeys** (`createPasskey` / `getPasskey` conditional UI) + opt-in browser autofill
-- ⚖️ Shared validation rules for browser, server and AI agents (JSON Schema) + **32 built-in presets** (PAN, Aadhaar, SSN, IBAN, cards, postcodes…)
+- ⚖️ Shared validation rules for browser, server and AI agents (JSON Schema), declarative `values` defaults, + **32 built-in presets** (PAN, Aadhaar, SSN, IBAN, cards, postcodes…)
 - ✍️ Modular add-ons: handwritten **`SignaturePad`** (`pixiformui/signature`), AES-GCM **encrypted draft autosave** (`pixiformui/drafts`), and timed **exams** (`pixiformui/exam`)
 - 🌍 **RTL layout** (`dir: 'rtl' | 'auto'`), **8 chrome locale packs** (`pixiformui/locales`), and dynamic translation (`pixiformui/translate`)
 - ♿ WCAG 2.2 AA accessibility outline ([VPAT](https://pixiformui.lets.gen.in/docs/accessibility/)), keyboard operation, high contrast, forced colors, reduced motion, zoom
-- 🧩 Published **React** component & hook (`pixiformui/react`), **SSR skeleton** (`pixiformui/ssr`), `<pixi-form>` web component (`pixiformui/standalone`), Angular, or `mountPixiForm()` anywhere
-- 📦 ≈__PIXIFORM_SIZE_KB__ KB gzipped standalone, **zero runtime dependencies**, tree-shakeable ESM, SHA-384 `integrity.json`, strict CSP (no `unsafe-eval`, no workers)
+- 🧩 Published **React** (`pixiformui/react`), **Vue 3** (`pixiformui/vue`), **Svelte 4/5** (`pixiformui/svelte`), **SSR skeleton** (`pixiformui/ssr`), `<pixi-form>` web component (`pixiformui/standalone`), Angular, or `mountPixiForm()` anywhere
+- 📦 ≈__PIXIFORM_SIZE_KB__ KB gzipped standalone, **zero runtime dependencies**, tree-shakeable ESM, SHA-384 `integrity.json`, strict CSP (no `unsafe-eval`; optional Blob Web Worker for file encryption falls back cleanly to main thread)
 
 **Docs and live demo:** https://pixiformui.lets.gen.in · **Source:** https://github.com/rmsuthar/pixiformui
 
@@ -65,6 +65,26 @@ export function SignupForm() {
 }
 ```
 
+### Vue 3 (`pixiformui/vue`) & Svelte 4/5 (`pixiformui/svelte`)
+
+```vue
+<!-- Vue 3 -->
+<script setup lang="ts">
+import { PixiForm } from 'pixiformui/vue';
+const config = { fields: [{ type: 'email', name: 'email', label: 'Email', required: true }] };
+</script>
+<template><PixiForm :config="config" @success="(d) => console.log(d)" /></template>
+```
+
+```svelte
+<!-- Svelte 4 / 5 -->
+<script lang="ts">
+  import { pixiform } from 'pixiformui/svelte';
+  const config = { fields: [{ type: 'email', name: 'email', label: 'Email', required: true }] };
+</script>
+<div use:pixiform={{ config, onSuccess: (d) => console.log(d) }} />
+```
+
 ### Plain HTML
 
 ```html
@@ -87,9 +107,11 @@ For production, download the bundle and serve it from your own origin (see the
 | --- | --- |
 | `pixiformui` | Core ESM runtime, controls, rules, presets, `mountPixiForm()`, security & passkeys |
 | `pixiformui/react` | `<PixiForm>` component & `usePixiForm()` hook (`react >= 18` optional peer) |
+| `pixiformui/vue` | `<PixiForm>` component & `usePixiForm()` composable (`vue >= 3.0` optional peer) |
+| `pixiformui/svelte` | `pixiform` Svelte action (`use:pixiform`, Svelte 4 & 5 compatible, zero Svelte dep) |
 | `pixiformui/standalone` | Minified all-in-one bundle; auto-registers `<pixi-form>` |
 | `pixiformui/ssr` | `pixiformSkeleton()` + `PIXIFORM_SKELETON_CSS` (zero DOM required) |
-| `pixiformui/file` | `FileInput`, `fileField()`, and `PFF1` encrypted file uploads (`pixiformui/file/standalone` for HTML) |
+| `pixiformui/file` | `FileInput`, `fileField()`, and Web Worker `PFF1` encrypted file uploads (`pixiformui/file/standalone` for HTML) |
 | `pixiformui/signature` | `SignaturePad` & `signatureField()` handwritten canvas signatures (SVG / PNG / JSON) |
 | `pixiformui/drafts` | `enableDraftAutosave()` & `sealDraftSnapshot()` AES-256-GCM save-and-resume drafts |
 | `pixiformui/locales` | `applyLocale()` & 8 built-in chrome locale packs (`en`, `es`, `fr`, `de`, `pt`, `hi`, `ja`, `zh`) |

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.4
+
+- **Declarative default values (`config.values`):** `PixiFormConfig` now accepts `values?: Record<string, unknown>`,
+  applied on mount via `form.setValues()` (driving `showIf` visibility without marking the form dirty), restored
+  on `reset()`, and used by `pixiformSkeleton()` for SSR `showIf` resolution without printing values into HTML.
+- **Standalone bundle trim:** Packed `COUNTRIES` in `countries.ts` and tightened standalone Terser compression
+  (`pixiformui.standalone.js` `233.00 → 231.25 KB` min / `70.50 KB` gzip in `dist-lib`, `pixiformui-file.standalone.js`
+  `244.54 → 242.78 KB` min).
+- **npm README:** Updated `docs/NPM_README.md` with Web Worker `PFF1` encryption, `pixiformui/vue`,
+  `pixiformui/svelte`, and declarative `values` defaults.
+
 ## 0.2.3
 
 - **Vue 3 & Svelte wrappers (`pixiformui/vue` & `pixiformui/svelte`):**

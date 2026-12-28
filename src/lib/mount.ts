@@ -235,6 +235,11 @@ export interface PixiFormConfig {
   popout?: boolean | { label?: string };
   /** Privacy-safe analytics events (never values). See analyticsAdapters for GA4, GTM, Segment, PostHog… */
   analytics?: AnalyticsOptions;
+  /**
+   * Initial values for non-secret fields (applied on mount and restored on `reset()`).
+   * Passed through `form.setValues()` so sanitization, length limits, choice checks, and `showIf` rules apply.
+   */
+  values?: Record<string, unknown>;
 }
 
 export interface PixiFormHandle {
@@ -660,6 +665,10 @@ async function mountInner(
   resolveVisibility();
   visibilityReady = true;
   for (const c of Object.values(controls)) c.on('change', resolveVisibility);
+  if (config.values) {
+    form.setValues(config.values, { emit: true });
+    form.on('reset', () => form.setValues(config.values!, { emit: false }));
+  }
   form.on('reset', resolveVisibility);
 
   // ---- step navigation

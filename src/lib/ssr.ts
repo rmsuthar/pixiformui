@@ -63,11 +63,12 @@ const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 /** Initial values from the config, so showIf rules can be resolved like the first frame. */
-function initialValues(fields: readonly SkeletonField[], out = new Map<string, ConditionField>()): Map<string, ConditionField> {
+function initialValues(fields: readonly SkeletonField[], defaults?: Record<string, unknown>, out = new Map<string, ConditionField>()): Map<string, ConditionField> {
   for (const f of fields) {
-    if (f.type === 'group') initialValues(f.fields ?? [], out);
+    if (f.type === 'group') initialValues(f.fields ?? [], defaults, out);
     else if (f.name) {
-      const v = f.type === 'checkbox' || f.type === 'switch' ? !!(f.checked ?? f.value) : (f.value ?? null);
+      const raw = defaults && Object.prototype.hasOwnProperty.call(defaults, f.name) ? defaults[f.name] : undefined;
+      const v = f.type === 'checkbox' || f.type === 'switch' ? !!(raw ?? f.checked ?? f.value) : (raw ?? f.value ?? null);
       out.set(f.name, { value: v, empty: v === null || v === '' || v === false });
     }
   }
@@ -155,7 +156,7 @@ function list(fields: readonly SkeletonField[], values: Map<string, ConditionFie
 export function pixiformSkeleton(config: SkeletonConfig, opts: SkeletonOptions = {}): string {
   const step = config.steps?.[0];
   const fields = (step?.fields ?? config.fields ?? []) as readonly SkeletonField[];
-  const values = initialValues(fields);
+  const values = initialValues(fields, (config as { values?: Record<string, unknown> }).values);
   // The next width step up (a placeholder shouldn't be narrower than the real form).
   const width = WIDTHS.find((w) => w >= (config.maxWidth ?? 640)) ?? WIDTHS[WIDTHS.length - 1];
   const head =

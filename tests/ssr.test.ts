@@ -78,3 +78,9 @@ test('pixiformSkeleton shows the first step of a multi-step form, with Next', ()
   assert.ok(!html.includes('Email'), 'later steps are not in the placeholder');
   assert.match(html, /pf-skel-button">Next</);
 });
+
+test('pixiformSkeleton resolves showIf from top-level config.values without printing values', () => {
+  const html = lib.pixiformSkeleton({ ...config, values: { biz: true, name: 'Ada Lovelace' } });
+  assert.ok(html.includes('Company name'));
+  assert.ok(!html.includes('Ada Lovelace'));
+});

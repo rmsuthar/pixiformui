@@ -24,7 +24,7 @@
     <link rel="alternate" type="application/atom+xml" title="PixiFormUI releases" href="/releases/feed.xml" />
     <link rel="stylesheet" href="/css/site.css" />
     <script src="/js/menu.js" defer></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "PixiFormUI", "url": "https://pixiformui.lets.gen.in/", "inLanguage": "en"}, {"@type": "SoftwareApplication", "name": "PixiFormUI", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "JavaScript form library", "operatingSystem": "Any (web browser)", "url": "https://pixiformui.lets.gen.in/", "image": "https://pixiformui.lets.gen.in/og-image.png", "description": "Secure JavaScript form library that renders fields on a canvas, with encrypted password fields, shared validation rules, accessibility support and privacy-safe analytics.", "codeRepository":"https://github.com/rmsuthar/pixiformui","license":"https://opensource.org/licenses/MIT","softwareHelp": "https://pixiformui.lets.gen.in/docs/guide/", "featureList": ["Canvas-rendered fields: typed values never enter the DOM", "End-to-end encrypted password fields (ECDH P-256, AES-256-GCM)", "Shared validation rules for browser, server and AI agents", "Screen-reader outline, high contrast, reduced motion", "Privacy-safe analytics adapters", "Web component, React and Angular wrappers", "MCP server for AI assistants"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is PixiFormUI?", "acceptedAnswer": {"@type": "Answer", "text": "PixiFormUI is a JavaScript and TypeScript form library that draws every field on an HTML canvas. Typed values live in wipeable memory instead of the page DOM, so browser extensions, session-replay tools and injected scripts can't read them."}}, {"@type": "Question", "name": "How do I start a new project?", "acceptedAnswer": {"@type": "Answer", "text": "Run npm create pixiformui@latest my-app. It scaffolds a working app with a demo form and a secure server (templates: vanilla TypeScript, React or Next.js with server-side rendering). To add a form to an existing site without running a server, use PixiForm Cloud."}}, {"@type": "Question", "name": "How does it protect passwords?", "acceptedAnswer": {"@type": "Answer", "text": "Password fields never become JavaScript strings. On submit they are encrypted in the browser for your server's public key (ECDH P-256, HKDF-SHA256 and AES-256-GCM), bound to a single-use challenge, then wiped from memory. Decryptors are included for Node.js, Python, Go, C#, Ruby, PHP and Java."}}, {"@type": "Question", "name": "Is a canvas form accessible?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A hidden accessibility outline gives screen readers headings, labelled groups, roles, states and linked error messages, and the forms follow high contrast, forced colors, reduced motion and browser zoom."}}, {"@type": "Question", "name": "Does it work with React, Angular or plain HTML?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the \u003cpixi-form> web component in plain HTML, the provided React and Angular wrappers, or the framework-agnostic mountPixiForm() function in Vue, Svelte or anything else."}}, {"@type": "Question", "name": "How big is it, and what does it depend on?", "acceptedAnswer": {"@type": "Answer", "text": "The complete standalone bundle is about __PIXIFORM_SIZE_KB__ KB gzipped and has no runtime dependencies. It needs no WebGL, no workers and no unsafe-eval, so it runs under a strict Content Security Policy."}}, {"@type": "Question", "name": "Can AI assistants fill in the forms?", "acceptedAnswer": {"@type": "Answer", "text": "Through the included MCP server, an assistant can validate and prefill a registration with non-secret details. The person then opens a single-use link and enters the password themselves, so secrets never pass through the AI."}}]}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "PixiFormUI", "url": "https://pixiformui.lets.gen.in/", "inLanguage": "en"}, {"@type": "SoftwareApplication", "name": "PixiFormUI", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "JavaScript form library", "operatingSystem": "Any (web browser)", "url": "https://pixiformui.lets.gen.in/", "image": "https://pixiformui.lets.gen.in/og-image.png", "description": "Secure JavaScript form library that renders fields on a canvas, with encrypted password fields, Web Worker file encryption, shared validation rules, accessibility support and privacy-safe analytics.", "codeRepository":"https://github.com/rmsuthar/pixiformui","license":"https://opensource.org/licenses/MIT","softwareHelp": "https://pixiformui.lets.gen.in/docs/guide/", "featureList": ["Canvas-rendered fields: typed values never enter the DOM", "End-to-end encrypted password fields (ECDH P-256, AES-256-GCM), Web Worker file encryption, and passkeys", "Shared validation rules for browser, server and AI agents", "WCAG 2.2 AA outline, RTL layout, locale packs, high contrast, reduced motion", "SignaturePad, encrypted draft autosave, multi-step forms, and exams", "Privacy-safe analytics adapters", "Web component, React, Vue 3, Svelte 4/5 and Angular wrappers", "MCP server for AI assistants"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is PixiFormUI?", "acceptedAnswer": {"@type": "Answer", "text": "PixiFormUI is a JavaScript and TypeScript form library that draws every field on an HTML canvas. Typed values live in wipeable memory instead of the page DOM, so browser extensions, session-replay tools and injected scripts can't read them."}}, {"@type": "Question", "name": "How do I start a new project?", "acceptedAnswer": {"@type": "Answer", "text": "Run npm create pixiformui@latest my-app. It scaffolds a working app with a demo form and a secure server (templates: vanilla TypeScript, React or Next.js with server-side rendering). To add a form to an existing site without running a server, use PixiForm Cloud."}}, {"@type": "Question", "name": "How does it protect passwords?", "acceptedAnswer": {"@type": "Answer", "text": "Password fields never become JavaScript strings. On submit they are encrypted in the browser for your server's public key (ECDH P-256, HKDF-SHA256 and AES-256-GCM), bound to a single-use challenge, then wiped from memory. Decryptors are included for Node.js, Python, Go, C#, Ruby, PHP and Java."}}, {"@type": "Question", "name": "Is a canvas form accessible?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A hidden accessibility outline gives screen readers headings, labelled groups, roles, states and linked error messages, and the forms follow high contrast, forced colors, reduced motion and browser zoom."}}, {"@type": "Question", "name": "Does it work with React, Vue, Svelte, Angular or plain HTML?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the \u003cpixi-form> web component in plain HTML, the published React (pixiformui/react), Vue 3 (pixiformui/vue), and Svelte 4/5 (pixiformui/svelte) wrappers, the Angular component, or mountPixiForm() anywhere."}}, {"@type": "Question", "name": "How big is it, and what does it depend on?", "acceptedAnswer": {"@type": "Answer", "text": "The complete standalone bundle is about __PIXIFORM_SIZE_KB__ KB gzipped and has no runtime dependencies. It needs no WebGL and no unsafe-eval (optional Web Worker file encryption falls back cleanly to the main thread), so it runs under a strict Content Security Policy."}}, {"@type": "Question", "name": "Can AI assistants fill in the forms?", "acceptedAnswer": {"@type": "Answer", "text": "Through the included MCP server, an assistant can validate and prefill a registration with non-secret details. The person then opens a single-use link and enters the password themselves, so secrets never pass through the AI."}}]}]}</script>
     <script type="module" src="./main.ts"></script>
   </head>
   <body>
@@ -111,8 +111,8 @@
             </article>
             <article class="card">
               <span class="ico" aria-hidden="true">🔐</span>
-              <h3>Encrypted passwords and files</h3>
-              <p>Passwords and uploaded files are encrypted in the browser (ECDH P-256, AES-256-GCM), bound to a single-use challenge. Decryptors for Node, Python, Go, C#, Ruby, PHP and Java.</p>
+              <h3>Encrypted passwords, files &amp; passkeys</h3>
+              <p>Passwords (ECDH P-256, AES-256-GCM), Web Worker encrypted file uploads (with main-thread fallback), and WebAuthn passkeys. Server decryptors for Node, Python, Go, C#, Ruby, PHP and Java.</p>
               <a class="more" href="/docs/encryption/">Encryption spec →</a>
             </article>
             <article class="card">
@@ -135,8 +135,8 @@
             </article>
             <article class="card">
               <span class="ico" aria-hidden="true">♿︎</span>
-              <h3>Accessible by design</h3>
-              <p>A hidden outline gives screen readers headings, groups, roles and linked errors. Follows high contrast, forced colors, reduced motion and zoom.</p>
+              <h3>Accessible, RTL &amp; localized</h3>
+              <p>WCAG 2.2 AA accessibility outline (<a href="/docs/accessibility/">VPAT</a>), high contrast, forced colors, reduced motion, automatic RTL layout (<code>dir: 'auto'</code>), and 8 built-in chrome locale packs.</p>
               <a class="more" href="/docs/guide/accessibility/">Accessibility →</a>
             </article>
             <article class="card">
@@ -147,8 +147,8 @@
             </article>
             <article class="card">
               <span class="ico" aria-hidden="true">📝</span>
-              <h3>Multi-step forms and exams</h3>
-              <p>Wizards with a progress bar and steps that appear only when they apply. Exams with a countdown, a question navigator and mark for review, while the answer key stays on your server.</p>
+              <h3>Signatures, drafts, steps &amp; exams</h3>
+              <p>Canvas <code>SignaturePad</code>, AES-GCM encrypted draft autosave, declarative <code>values</code> defaults, multi-step wizards with conditional steps, and timed exams.</p>
               <a class="more" href="/exam/">Try the exam demo →</a>
             </article>
             <article class="card">
@@ -172,7 +172,7 @@
             <article class="card">
               <span class="ico" aria-hidden="true">🧩</span>
               <h3>Works anywhere</h3>
-              <p>A <code>&lt;pixi-form&gt;</code> web component for plain HTML, React, Next.js (with server-side rendering) and Angular, and a starter app for npm, pnpm, Yarn or Bun.</p>
+              <p>First-class <code>pixiformui/react</code>, <code>pixiformui/vue</code>, and <code>pixiformui/svelte</code>, Next.js SSR, <code>&lt;pixi-form&gt;</code> for plain HTML, Angular, and a starter CLI.</p>
               <a class="more" href="/docs/guide/using-pixiform-in-existing-apps-html-react-angular/">Embedding guide →</a>
             </article>
           </div>
@@ -258,6 +258,8 @@
             <div class="tabs" role="tablist" aria-label="Integration examples">
               <button role="tab" id="t-html" aria-controls="c-html" aria-selected="true">HTML</button>
               <button role="tab" id="t-react" aria-controls="c-react" aria-selected="false" tabindex="-1">React</button>
+              <button role="tab" id="t-vue" aria-controls="c-vue" aria-selected="false" tabindex="-1">Vue</button>
+              <button role="tab" id="t-svelte" aria-controls="c-svelte" aria-selected="false" tabindex="-1">Svelte</button>
               <button role="tab" id="t-angular" aria-controls="c-angular" aria-selected="false" tabindex="-1">Angular</button>
               <button role="tab" id="t-mcp" aria-controls="c-mcp" aria-selected="false" tabindex="-1">MCP</button>
             </div>
@@ -280,27 +282,58 @@
     ],
   };
 &lt;/script&gt;</code></pre>
-            <pre role="tabpanel" id="c-react" aria-labelledby="t-react" hidden><code>import { PixiForm } from './PixiForm';   // thin wrapper, StrictMode-safe
+            <pre role="tabpanel" id="c-react" aria-labelledby="t-react" hidden><code>import { useMemo } from 'react';
+import type { PixiFormConfig } from 'pixiformui';
+import { PixiForm } from 'pixiformui/react';
 
 export function Signup() {
-  return (
-    &lt;PixiForm
-      theme="indigo"
-      config={{
-        fields: [
-          { type: 'email', name: 'email', label: 'Email', required: true },
-          { type: 'phone', name: 'mobile', label: 'Mobile', defaultCountry: 'IN' },
-          { type: 'date', name: 'dob', label: 'Date of birth', max: 'today' },
-        ],
-        onSubmit: async (values, form) =&gt; {
-          const body = await form.serialize({ encryptionKey: session.encryption });
-          const res = await secureSubmit('/api/register', body, { csrfToken: session.csrfToken });
-          return res.json();   // { ok, message, fieldErrors }
-        },
-      }}
-    /&gt;
-  );
+  const config = useMemo&lt;PixiFormConfig&gt;(() =&gt; ({
+    fields: [
+      { type: 'email', name: 'email', label: 'Email', required: true },
+      { type: 'phone', name: 'mobile', label: 'Mobile', defaultCountry: 'IN' },
+      { type: 'date', name: 'dob', label: 'Date of birth', max: 'today' },
+    ],
+    values: { email: 'ada@example.com' },
+    action: '/api/register',
+    session: '/api/session',
+  }), []);
+
+  return &lt;PixiForm config={config} theme="indigo" skeleton /&gt;;
 }</code></pre>
+            <pre role="tabpanel" id="c-vue" aria-labelledby="t-vue" hidden><code>&lt;script setup lang="ts"&gt;
+import { ref } from 'vue';
+import type { PixiFormConfig } from 'pixiformui';
+import { PixiForm } from 'pixiformui/vue';
+
+const accent = ref&lt;'indigo' | 'teal'&gt;('indigo');
+const config: PixiFormConfig = {
+  fields: [
+    { type: 'email', name: 'email', label: 'Email', required: true },
+    { type: 'password', name: 'password', label: 'Password', required: true },
+  ],
+  action: '/api/register',
+  session: '/api/session',
+};
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;PixiForm :config="config" :theme="accent" @success="(d) =&gt; console.log(d)" /&gt;
+&lt;/template&gt;</code></pre>
+            <pre role="tabpanel" id="c-svelte" aria-labelledby="t-svelte" hidden><code>&lt;script lang="ts"&gt;
+  import type { PixiFormConfig } from 'pixiformui';
+  import { pixiform } from 'pixiformui/svelte';
+
+  const config: PixiFormConfig = {
+    fields: [
+      { type: 'email', name: 'email', label: 'Email', required: true },
+      { type: 'password', name: 'password', label: 'Password', required: true },
+    ],
+    action: '/api/register',
+    session: '/api/session',
+  };
+&lt;/script&gt;
+
+&lt;div use:pixiform={{ config, theme: 'teal', onSuccess: (d) =&gt; console.log(d) }} /&gt;</code></pre>
             <pre role="tabpanel" id="c-angular" aria-labelledby="t-angular" hidden><code>@Component({
   imports: [PixiFormComponent],
   template: `&lt;pixi-form [config]="config" [theme]="accent()" (success)="saved($event)" /&gt;`,
@@ -395,12 +428,12 @@ cd my-app &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
               <p>Yes. A hidden accessibility outline gives screen readers headings, labelled groups, roles, states and linked error messages, and the forms follow high contrast, forced colors, reduced motion and browser zoom.</p>
             </details>
             <details>
-              <summary>Does it work with React, Angular or plain HTML?</summary>
-              <p>Yes. Use the &lt;pixi-form&gt; web component in plain HTML, the provided React and Angular wrappers, or the framework-agnostic mountPixiForm() function in Vue, Svelte or anything else.</p>
+              <summary>Does it work with React, Vue, Svelte, Angular or plain HTML?</summary>
+              <p>Yes. Use the &lt;pixi-form&gt; web component in plain HTML, the published React (<code>pixiformui/react</code>), Vue 3 (<code>pixiformui/vue</code>), and Svelte 4/5 (<code>pixiformui/svelte</code>) wrappers, the Angular component, or <code>mountPixiForm()</code> anywhere.</p>
             </details>
             <details>
               <summary>How big is it, and what does it depend on?</summary>
-              <p>The complete standalone bundle is about __PIXIFORM_SIZE_KB__ KB gzipped and has no runtime dependencies. It needs no WebGL, no workers and no unsafe-eval, so it runs under a strict Content Security Policy.</p>
+              <p>The complete standalone bundle is about __PIXIFORM_SIZE_KB__ KB gzipped and has no runtime dependencies. It needs no WebGL and no unsafe-eval (optional Web Worker file encryption falls back cleanly to the main thread), so it runs under a strict Content Security Policy.</p>
             </details>
             <details>
               <summary>Can AI assistants fill in the forms?</summary>

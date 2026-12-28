@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.5
+
+- **`create-pixiformui` Vue 3 & Svelte 5 templates:** Added `--template vue` (Vue 3 + `pixiformui/vue` + Vite)
+  and `--template svelte` (Svelte 5 + `pixiformui/svelte` + Vite) alongside `vanilla`, `react`, and `next`.
+- **Website home page:** Updated features, stack code tabs (`pixiformui/react`, `pixiformui/vue`, `pixiformui/svelte`),
+  starter template cards, and FAQ on `pixiformui.lets.gen.in`.
+
 ## 0.2.4
 
 - **Declarative default values (`config.values`):** `PixiFormConfig` now accepts `values?: Record<string, unknown>`,

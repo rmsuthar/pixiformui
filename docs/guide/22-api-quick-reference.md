@@ -185,7 +185,7 @@ pixiformSkeleton(config, opts?) → string
 // types: SkeletonConfig, SkeletonField, SkeletonOptions
 ```
 
-#### `pixiformui/file` (6 exports, 2 types)
+#### `pixiformui/file` (6 exports, 3 types)
 
 ```ts
 fileField(opts) → FieldConfig
@@ -193,8 +193,8 @@ formatBytes(n) → string
 new FileInput(ui, opts)
 new FileSelection(files)
 PFF_MAGIC: Uint8Array<ArrayBuffer>
-sealFile(file, key, field, index) → Promise<SealedFile>
-// types: FileInputOptions, SealedFile
+sealFile(file, key, field, index, options?) → Promise<SealedFile>
+// types: FileInputOptions, SealedFile, SealFileOptions
 ```
 
 #### `pixiformui/translate` (4 exports, 1 types)

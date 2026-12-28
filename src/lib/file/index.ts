@@ -19,7 +19,7 @@ import { registerFieldType, type FieldConfig, type FormUI } from '../index';
 import { FileInput, type FileInputOptions } from './FileInput';
 
 export { FileInput, FileSelection, formatBytes, type FileInputOptions } from './FileInput';
-export { sealFile, PFF_MAGIC, type SealedFile } from './crypto';
+export { sealFile, PFF_MAGIC, type SealedFile, type SealFileOptions } from './crypto';
 
 // Importing this module enables `{ type: 'file', … }` in plain configs (e.g. <pixi-form>, JSON).
 registerFieldType('file', (ui, opts) => new FileInput(ui, opts as unknown as FileInputOptions));

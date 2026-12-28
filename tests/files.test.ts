@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 import { sealFile } from '../src/lib/file/crypto.ts';
+import { terminateFileWorker } from '../src/lib/file/worker.ts';
 import { FileSelection } from '../src/lib/file/selection.ts';
 import { loadKey, openFile, PfeError } from '../server/pfe.ts';
 
@@ -50,4 +51,71 @@ test('FileSelection serializes by encrypting and uploading each file, and refuse
   assert.deepEqual(await new FileSelection([]).serializeWith({ field: 'x' }), []);
   await assert.rejects(new FileSelection(files).serializeWith({ field: 'x', upload }), /pass encryptionKey/);
   await assert.rejects(new FileSelection(files).serializeWith({ field: 'x', encryptionKey: ek }), /pass upload/);
+});
+
+test('sealFile uses Web Worker when available and falls back cleanly on worker error or worker: false', async () => {
+  const content = new TextEncoder().encode('worker-sealed payload');
+  const file = new File([content], 'report.txt', { type: 'text/plain' });
+
+  // Explicit opt-out still seals identically on the main thread.
+  const direct = await sealFile(file, ek, 'cv', 0, { worker: false });
+  assert.equal(openFile(direct.key, Buffer.from(direct.blob), keys, ctx('cv[0]')).data.toString(), 'worker-sealed payload');
+
+  // Mock Worker + URL.createObjectURL/revokeObjectURL to verify worker delegation and fallback.
+  const origWorker = globalThis.Worker;
+  const origCreateUrl = URL.createObjectURL;
+  const origRevokeUrl = URL.revokeObjectURL;
+  let workerCalls = 0;
+  let terminated = 0;
+  let failNextWithError = false;
+
+  URL.createObjectURL = () => 'blob:mock-worker';
+  URL.revokeObjectURL = () => {};
+  class MockWorker {
+    onmessage: ((e: MessageEvent) => void) | null = null;
+    onerror: (() => void) | null = null;
+    postMessage(msg: { id: number; file: Blob & { name?: string } }) {
+      workerCalls++;
+      if (failNextWithError) {
+        queueMicrotask(() => this.onerror?.());
+        return;
+      }
+      queueMicrotask(async () => {
+        const bytes = new Uint8Array(await msg.file.arrayBuffer());
+        const fileKey = globalThis.crypto.getRandomValues(new Uint8Array(32));
+        const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
+        const aes = await globalThis.crypto.subtle.importKey('raw', fileKey, 'AES-GCM', false, ['encrypt']);
+        const ct = new Uint8Array(await globalThis.crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode('pff1'), tagLength: 128 }, aes, bytes));
+        const blob = new Uint8Array(16 + ct.length);
+        blob.set([0x50, 0x46, 0x46, 0x31]);
+        blob.set(iv, 4);
+        blob.set(ct, 16);
+        const hash = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', blob));
+        const b64u = (u: Uint8Array) => Buffer.from(u).toString('base64url');
+        const manifest = new TextEncoder().encode(JSON.stringify({ v: 1, k: b64u(fileKey), name: msg.file.name ?? 'file', type: msg.file.type || 'application/octet-stream', size: msg.file.size, sha256: b64u(hash) }));
+        this.onmessage?.({ data: { id: msg.id, blob, manifest } } as MessageEvent);
+      });
+    }
+    terminate() {
+      terminated++;
+    }
+  }
+  globalThis.Worker = MockWorker as unknown as typeof Worker;
+
+  try {
+    const viaWorker = await sealFile(file, ek, 'cv', 0);
+    assert.equal(workerCalls, 1);
+    assert.equal(openFile(viaWorker.key, Buffer.from(viaWorker.blob), keys, ctx('cv[0]')).data.toString(), 'worker-sealed payload');
+
+    failNextWithError = true;
+    const fallback = await sealFile(file, ek, 'cv', 1);
+    assert.equal(workerCalls, 2);
+    assert.equal(terminated, 1);
+    assert.equal(openFile(fallback.key, Buffer.from(fallback.blob), keys, ctx('cv[1]')).data.toString(), 'worker-sealed payload');
+  } finally {
+    terminateFileWorker();
+    globalThis.Worker = origWorker;
+    URL.createObjectURL = origCreateUrl;
+    URL.revokeObjectURL = origRevokeUrl;
+  }
 });

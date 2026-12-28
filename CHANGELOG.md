@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2
+
+- **Web Worker file encryption (`pixiformui/file` & `pixiformui/file/standalone`):** `sealFile()` now offloads
+  reading the `File`/`Blob`, AES-256-GCM encryption, and `SHA-256` hashing into an inline Blob Web Worker with
+  zero-copy `ArrayBuffer` transfers and automatic idle cleanup (`5s`), keeping the main UI thread responsive
+  during large uploads. Automatically falls back to the main thread when `Worker` is unavailable (Node/SSR) or
+  blocked by CSP, and supports opting out via `sealFile(file, key, field, index, { worker: false })`.
+
 ## 0.2.1
 
 - **npm package listings (`pixiformui` & `create-pixiformui`):** Updated npm READMEs with the `pixiformui/react`

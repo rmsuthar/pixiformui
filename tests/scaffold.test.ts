@@ -19,6 +19,8 @@ test('CLI scaffolds each template with the name filled in', () => {
   const own: Record<string, string[]> = {
     vanilla: ['server/server.mjs', 'src/main.ts', 'src/style.css', 'index.html'],
     react: ['server/server.mjs', 'src/App.tsx', 'src/PixiForm.tsx', 'vite.config.ts'],
+    vue: ['server/server.mjs', 'src/App.vue', 'src/main.ts', 'vite.config.ts'],
+    svelte: ['server/server.mjs', 'src/App.svelte', 'src/main.ts', 'vite.config.ts'],
     next: ['app/page.tsx', 'app/PixiForm.tsx', 'app/api/signup/route.ts', 'app/api/session/route.ts', 'next.config.mjs'],
   };
   try {
@@ -70,9 +72,9 @@ test('CLI refuses a non-empty folder and an unknown template', () => {
     const busy = spawnSync(process.execPath, [cli, join(dir, 'busy')], { encoding: 'utf8' });
     assert.equal(busy.status, 1);
     assert.match(busy.stderr, /isn't empty/);
-    const bad = spawnSync(process.execPath, [cli, join(dir, 'new'), '--template', 'vue'], { encoding: 'utf8' });
+    const bad = spawnSync(process.execPath, [cli, join(dir, 'new'), '--template', 'solid'], { encoding: 'utf8' });
     assert.equal(bad.status, 1);
-    assert.match(bad.stderr, /Unknown template "vue"/);
+    assert.match(bad.stderr, /Unknown template "solid"/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

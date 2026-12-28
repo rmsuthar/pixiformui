@@ -373,7 +373,7 @@ export class SignupComponent {
             <div class="starter-cmd">
               <pre><code>npm create pixiformui@latest my-app
 cd my-app &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
-              <p class="muted">Pick a template with <code>-- --template vanilla</code>, <code>react</code> or <code>next</code>. Node.js 20+, no other tools. pnpm, Yarn and Bun work too: <code>pnpm create pixiformui my-app</code>.</p>
+              <p class="muted">Pick a template with <code>-- --template vanilla</code>, <code>react</code>, <code>vue</code>, <code>svelte</code> or <code>next</code>. Node.js 20+, no other tools. pnpm, Yarn and Bun work too: <code>pnpm create pixiformui my-app</code>.</p>
               <div class="cta">
                 <a class="btn primary" href="https://www.npmjs.com/package/create-pixiformui" rel="noopener noreferrer">create-pixiformui on npm</a>
                 <a class="btn" href="https://github.com/rmsuthar/pixiformui/tree/main/packages/create-pixiformui" rel="noopener noreferrer">Templates on GitHub</a>
@@ -402,6 +402,16 @@ cd my-app &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
               <h3>next</h3>
               <p>Next.js App Router with server-side rendering: the form's placeholder renders on the server, with route handlers for the API.</p>
             </article>
+            <article class="card">
+              <span class="ico" aria-hidden="true">💚</span>
+              <h3>vue</h3>
+              <p>Vue 3 with the <code>pixiformui/vue</code> component, TypeScript and Vite, plus the same secure server.</p>
+            </article>
+            <article class="card">
+              <span class="ico" aria-hidden="true">🧡</span>
+              <h3>svelte</h3>
+              <p>Svelte 5 with the <code>pixiformui/svelte</code> action, TypeScript and Vite, plus the same secure server.</p>
+            </article>
           </div>
           <p class="muted starter-cloud">Rather not run a server? Point the form at <a href="https://cloud.pixiformui.lets.gen.in/">PixiForm Cloud</a> instead: free plan, no card.</p>
         </div>
@@ -417,7 +427,7 @@ cd my-app &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
             </details>
             <details>
               <summary>How do I start a new project?</summary>
-              <p>Run <code>npm create pixiformui@latest my-app</code>. It scaffolds a working app with a demo form and a secure server (templates: vanilla TypeScript, React, or Next.js with server-side rendering). To add a form to an existing site without running a server, use <a href="https://cloud.pixiformui.lets.gen.in/">PixiForm Cloud</a>.</p>
+              <p>Run <code>npm create pixiformui@latest my-app</code>. It scaffolds a working app with a demo form and a secure server (templates: vanilla TypeScript, React, Vue 3, Svelte 5, or Next.js with server-side rendering). To add a form to an existing site without running a server, use <a href="https://cloud.pixiformui.lets.gen.in/">PixiForm Cloud</a>.</p>
             </details>
             <details>
               <summary>How does it protect passwords?</summary>

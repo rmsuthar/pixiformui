@@ -13,9 +13,11 @@
     "secure",
     "ssr",
     "starter",
+    "svelte",
     "template",
     "typescript",
-    "vite"
+    "vite",
+    "vue"
   ],
   "type": "module",
   "bin": {

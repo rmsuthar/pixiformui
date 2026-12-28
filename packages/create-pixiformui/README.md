@@ -5,14 +5,17 @@ Start a [PixiFormUI](https://pixiformui.lets.gen.in) app: a demo sign-up form an
 ```sh
 npm create pixiformui@latest my-app
 npm create pixiformui@latest my-app -- --template react
+npm create pixiformui@latest my-app -- --template vue
+npm create pixiformui@latest my-app -- --template svelte
 npm create pixiformui@latest my-app -- --template next
 ```
 
 Works with pnpm, Yarn, and Bun too (`pnpm create pixiformui my-app`, `yarn create pixiformui my-app`,
 `bun create pixiformui my-app`) — the CLI detects the package manager and prints the matching next commands.
 
-Templates: `vanilla` (TypeScript + Vite), `react` (React 19 + TypeScript + Vite) and `next` (Next.js 16 App Router with
-server-side rendering: the page and a placeholder for the form render on the server).
+Templates: `vanilla` (TypeScript + Vite), `react` (React 19 + TypeScript + Vite), `vue` (Vue 3 + TypeScript + Vite),
+`svelte` (Svelte 5 + TypeScript + Vite), and `next` (Next.js 16 App Router with server-side rendering: the page and a
+placeholder for the form render on the server).
 
 Each starter includes conditional fields, a hidden field, encrypted passwords (`PFE1`), invisible proof-of-work, a
 human check, duplicate-submission protection, a dependency-free server sharing the same validation rules as the

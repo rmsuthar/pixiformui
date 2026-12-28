@@ -19,11 +19,13 @@ const pkg = JSON.parse(readFileSync(join(here, 'package.json'), 'utf8'));
 const TEMPLATES = {
   vanilla: 'TypeScript, no framework (Vite)',
   react: 'React 19 + TypeScript (Vite)',
+  vue: 'Vue 3 + TypeScript (Vite)',
+  svelte: 'Svelte 5 + TypeScript (Vite)',
   next: 'Next.js 16 (App Router, server-side rendering)',
 };
 /** Extra file layers per template (applied after _shared, before the template itself). */
-const LAYERS = { vanilla: ['_vite'], react: ['_vite'], next: [] };
-const TEXT = /\.(m?[jt]sx?|json|html|css|md|txt)$|^_gitignore$/;
+const LAYERS = { vanilla: ['_vite'], react: ['_vite'], vue: ['_vite'], svelte: ['_vite'], next: [] };
+const TEXT = /\.(m?[jt]sx?|vue|svelte|json|html|css|md|txt)$|^_gitignore$/;
 
 const bold = (s) => (process.stdout.isTTY ? `\x1b[1m${s}\x1b[22m` : s);
 const dim = (s) => (process.stdout.isTTY ? `\x1b[2m${s}\x1b[22m` : s);
